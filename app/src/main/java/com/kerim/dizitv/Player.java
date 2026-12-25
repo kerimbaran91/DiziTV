@@ -125,6 +125,6 @@ class Player extends FrameLayout {
   }
   /** true = nur die Einblendung geschlossen */
   boolean back() { if (prepared && over.getVisibility() == VISIBLE && video.isPlaying()) { overlay(false); return true; } return false; }
-  void stopVideo() { if (taps != null) taps.stop(); prepared = false; wanted = -1; h.removeCallbacks(commit); if (video != null) { Vid v = video; video = null; try { v.stopPlayback(); } catch (Exception e) { } removeView(v); } }
+  void stopVideo() { if (taps != null) taps.stop(); prepared = false; wanted = -1; h.removeCallbacks(commit); if (video != null) { Bild v = video; video = null; try { v.stopPlayback(); } catch (Exception e) { } removeView(v); } }
   void close() { save(false); closed = true; h.removeCallbacksAndMessages(null); if (picAt == 0 && tr.name.length() > 0) tr.at("Abgebrochen"); tr.save(act); if (web != null) { web.close(); web = null; } if (rescan != null) { rescan.stop(); rescan = null; } stopVideo(); }
 }
