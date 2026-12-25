@@ -96,7 +96,7 @@ class Scanner {
 
   // ---------------- Echte Beruehrung ----------------
   private void tap(JSONObject o) {
-    if (open || fired || hushed || web == null || eps != null && (eps.target != null || eps.running) || direct()) return; if (o.optString("k").equals("g") && eps != null && eps.auto && eps.offer() != null) return; long t = SystemClock.elapsedRealtime(); if (t - lastTap < 250) return; lastTap = t; if (firstTap == 0) firstTap = t;
+    if (open || fired || hushed || web == null || eps != null && (eps.target != null || eps.running) || direct() && (quick || !o.optString("k").equals("b"))) return; if (o.optString("k").equals("g") && eps != null && eps.auto && eps.offer() != null) return; long t = SystemClock.elapsedRealtime(); if (t - lastTap < 250) return; lastTap = t; if (firstTap == 0) firstTap = t;
     float x = (float) (o.optDouble("x") * web.getWidth()), y = (float) (o.optDouble("y") * web.getHeight()); if (!(x >= 0 && y >= 0 && x <= web.getWidth() && y <= web.getHeight())) return; tr.at("Ber\u00fchrung auf den Player"); touch(x, y);
   }
   private void touch(float x, float y) { final long t = SystemClock.uptimeMillis(); MotionEvent d = MotionEvent.obtain(t, t, MotionEvent.ACTION_DOWN, x, y, 0); d.setSource(InputDevice.SOURCE_TOUCHSCREEN); web.dispatchTouchEvent(d); d.recycle(); Net.UI.postDelayed(() -> { if (web == null) return; MotionEvent u = MotionEvent.obtain(t, SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, x, y, 0); u.setSource(InputDevice.SOURCE_TOUCHSCREEN); web.dispatchTouchEvent(u); u.recycle(); }, 45); }

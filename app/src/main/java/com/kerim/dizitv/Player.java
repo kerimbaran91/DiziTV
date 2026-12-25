@@ -41,7 +41,7 @@ class Player extends FrameLayout {
   void start(int i, int ms) { idx = i; startAt = ms; retries = 0; lastPos = ms; lastDur = act.store.dur(ep()); title.setText(s.video() ? s.name : s.name + "  \u00b7  Staffel " + ep().season + "  \u00b7  Folge " + ep().num); bNext.setVisibility(i + 1 < s.eps.size() ? VISIBLE : GONE); bPrev.setVisibility(i > 0 ? VISIBLE : GONE); find(); }
   boolean open;
   void find() {
-    stopVideo(); overlay(false); load.setVisibility(VISIBLE); spin.setVisibility(VISIBLE); loadText.setText(s.video() ? "Video wird geladen \u2026" : "Folge " + ep().num + " wird geladen \u2026"); stepAt = SystemClock.elapsedRealtime(); requestFocus();
+    stopVideo(); picAt = 0; overlay(false); load.setVisibility(VISIBLE); spin.setVisibility(VISIBLE); loadText.setText(s.video() ? "Video wird geladen \u2026" : "Folge " + ep().num + " wird geladen \u2026"); stepAt = SystemClock.elapsedRealtime(); requestFocus();
     if (web != null) { web.close(); web = null; } final int my = ++search; if (s.video() || s.web()) { findScan(my); return; } final String[] c = open || retries > 0 ? null : act.store.stream(ep());
     if (c == null) { search(my); return; } if (act.fresh(ep())) { play(c[0], Web.headers(c[0], c[1])); return; }
     step2("Gemerkte Adresse wird gepr\u00fcft"); act.verify(ep(), c, new MainActivity.Ok() { public void on(boolean ok) { if (closed || search != my) return; search++; if (ok) play(c[0], Web.headers(c[0], c[1])); else { act.store.dropStream(ep()); search(++search); } } });
@@ -78,7 +78,7 @@ class Player extends FrameLayout {
   void playPage(Scanner sc) { step2("Player der Webseite startet"); prepared = false; paused = false; final Bild[] me = new Bild[1]; rescan = null; attach(me, new WebVid(act, sc, startAt, events(me))); }
   Bild.Cb events(final Bild[] me) { return new Bild.Cb() {
       public void ready() { if (video != me[0] || closed) return; prepared = true; tr.once("Player bereit"); lastDur = video.getDuration(); android.util.Log.i("DiziTV", "bereit nach " + (SystemClock.elapsedRealtime() - stepAt) + " ms, Laenge " + lastDur); h.postDelayed(new Runnable() { public void run() { if (video == me[0] && prepared && !closed) load.setVisibility(GONE); } }, 4000); overlay(true); }
-      public void picture() { if (video != me[0] || closed) return; android.util.Log.i("DiziTV", "erstes Bild nach " + (SystemClock.elapsedRealtime() - stepAt) + " ms"); load.setVisibility(GONE); picAt = SystemClock.elapsedRealtime(); tr.once("Erstes Bild"); tr.save(act); if (rescan != null) { rescan.stop(); rescan = null; } }
+      public void picture() { if (video != me[0] || closed) return; if (picAt == 0) android.util.Log.i("DiziTV", "erstes Bild nach " + (SystemClock.elapsedRealtime() - stepAt) + " ms"); load.setVisibility(GONE); if (picAt == 0) picAt = SystemClock.elapsedRealtime(); tr.once("Erstes Bild"); tr.save(act); if (rescan != null) { rescan.stop(); rescan = null; } }
       public void buffering(boolean on) { if (video == me[0] && !closed) Player.this.buffering(on); }
       public void error(String m) { if (video != me[0] || closed) return; android.util.Log.w("DiziTV", "Player-Fehler " + m); lastError = m; tr.at("Fehler: " + m.replace('\n', ' ')); again(m); }
       public void ended() { if (video != me[0] || closed) return; if (!s.video() && lastDur > 0 && lastPos < lastDur - 180000) { again("Verbindung unterbrochen"); return; } act.store.setPos(s, ep(), 0, Math.max(1, lastDur), true); if (idx + 1 < s.eps.size()) { prepared = false; start(idx + 1, 0); } else act.back(); }

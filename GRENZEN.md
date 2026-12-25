@@ -37,8 +37,17 @@ Auf Wunsch des Nutzers. Schalter in der Quellenliste, dazu „Ohne Werbeblocker 
 - Jede Übersichtsseite wird höchstens einmal geladen, Folgenseiten erst bei Auswahl. Nach zwei Listenseiten ohne neue Folgen endet das Blättern.
 - Trailer, Fragmane und Zusammenfassungen zählen nicht als Folge. Sie bleiben über „Videos der Seite“ erreichbar.
 - Folgen ohne eigene Adresse: Die Seite wird geladen und der Knopf gedrückt. Ändert die Seite ihren Aufbau, hilft „Folgen aktualisieren“.
-- Videos unter 2 Minuten werden bei Folgen erst nach 12 s genommen, weil es oft Vorspann ist. Alle Quellen stehen unter „Quellen“.
+- Alle Quellen einer Folge stehen im Player unter „Quellen“.
 - Eingebettete Player werden alle gleich behandelt. Verschlüsselte oder versteckte Adressen werden nicht entschlüsselt.
+
+## Erkennung und Auswahl (seit 1.8)
+
+- Ereignisse statt Wartezeiten: MutationObserver, Medienereignisse, Netzwerk (fetch, XHR, WebViewClient), Media Source, Shadow DOM, offen lesbare Adressen im Quelltext.
+- Hauptvideo nach Punkten: Größe, Wiedergabe, Dauer, Art, Hinweise auf Werbung oder Trailer. Keine Mindestlänge. Bei Zweifel wartet die App höchstens 5 s auf ein besseres Video und nimmt sonst das vorhandene.
+- Play wird mit einer echten Berührung ausgelöst, je Knopf höchstens fünfmal. Links zu anderen Seiten werden nicht berührt. Führt eine solche automatische Berührung zu einer fremden Webseite oder in ein neues Fenster, bleibt die App auch ohne Werbeblocker auf der Seite.
+- Zeigt eine Seite genau ein klares Video, startet es sofort. „Nur nach Videos scannen“ zeigt immer die Liste.
+- Anfragen tragen dieselben Kopfzeilen, die der Browser für diese Seite sendet. Anmeldungen, DRM und verschleierte Adressen werden nicht umgangen.
+- Ohne direkte Quelle übernimmt der Player der Webseite im Vollbild. Spulen geht dort nur, wenn die Seite es erlaubt.
 
 ## Technische Grenzen
 
@@ -50,5 +59,6 @@ Auf Wunsch des Nutzers. Schalter in der Quellenliste, dazu „Ohne Werbeblocker 
 - **Alte WebView-Versionen** ohne Nachrichtenkanal: In fremden iFrames werden nur Netzwerkanfragen erkannt, nicht die Videoelemente selbst.
 - **Codecs** hängen vom Gerät ab (z. B. AV1 oder HEVC auf älteren Sticks).
 - **Automatisches Starten** klappt nicht auf jeder Seite. Dann „Seite anzeigen“ und mit dem Zeiger starten.
+- **Prüfung am Inhalt:** Findet die App keine Adresse, obwohl die Seite ein Video spielt, fragt sie bis zu 120 unbekannte Anfragen der Seite einmal selbst ab.
 - Ungültige Zertifikate werden aus Sicherheitsgründen nicht akzeptiert. App-Links (`intent:`, `market:`) kann eine WebView nicht laden.
 - Wartezeiten: 12 s Verbindungsaufbau, 20 s Antwort je Anfrage.
