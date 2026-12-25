@@ -9,19 +9,21 @@ import java.util.*;
   /** So lange kam vom Server nichts mehr (ms). */
   long silent() { return android.os.SystemClock.elapsedRealtime() - moved; }
   private final ExoPlayer p; private final PlayerView view; private Cb cb; private boolean ready;
-  Vid(Context c, String url, int kind, Map<String,String> headers, int startMs, boolean site, final int need, String au, int akind, Map<String,String> ahead, Cb callback) {
+  Vid(Context c, String url, int kind, Map<String,String> headers, int startMs, boolean site, final int need, String au, int akind, Map<String,String> ahead, String cap, Cb callback) {
     super(c); cb = callback; setFocusable(false);
     view = new PlayerView(c); view.setUseController(false); view.setShutterBackgroundColor(0xFF000000); view.setFocusable(false); view.setClickable(false); view.setDescendantFocusability(FOCUS_BLOCK_DESCENDANTS); addView(view, -1, -1);
     Map<String,String> h = new HashMap<String,String>(headers); String ua = h.remove("User-Agent");
     TransferListener flow = new TransferListener() { public void onTransferInitializing(DataSource s, DataSpec d, boolean n) { } public void onTransferStart(DataSource s, DataSpec d, boolean n) { moved = android.os.SystemClock.elapsedRealtime(); } public void onBytesTransferred(DataSource s, DataSpec d, boolean n, int b) { moved = android.os.SystemClock.elapsedRealtime(); } public void onTransferEnd(DataSource s, DataSpec d, boolean n) { } };
     DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setConnectTimeoutMs(10000).setReadTimeoutMs(15000).setDefaultRequestProperties(h); if (ua != null) http.setUserAgent(ua);
-    DataSource.Factory src = http; if (site) src = cookies(http);
+    DataSource.Factory src = http; if (site) src = cookies(new DefaultDataSource.Factory(c, http));
     if (site) http.setConnectTimeoutMs(8000).setTransferListener(flow);
     DefaultMediaSourceFactory msf = new DefaultMediaSourceFactory(src);
     // Abgelehnte Anfragen (4xx) nicht wiederholen, vor dem Start hoechstens ein zweiter Versuch: danach uebernimmt der Player der Webseite
     if (site) msf.setLoadErrorHandlingPolicy(new androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy() { @Override public long getRetryDelayMsFor(LoadErrorInfo i) { if (i.exception instanceof HttpDataSource.InvalidResponseCodeException && ((HttpDataSource.InvalidResponseCodeException) i.exception).responseCode / 100 == 4) return C.TIME_UNSET; return started ? super.getRetryDelayMsFor(i) : i.errorCount > 1 ? C.TIME_UNSET : 200; } @Override public int getMinimumLoadableRetryCount(int t) { return started ? 6 : 1; } });
     p = new ExoPlayer.Builder(c, new DefaultRenderersFactory(c).setEnableDecoderFallback(true)).setMediaSourceFactory(msf)
-      .setLoadControl(new DefaultLoadControl.Builder().setBufferDurationsMs(15000, 50000, site ? 600 : 1000, 2500).build()).setReleaseTimeoutMs(1500).build();
+      .setBandwidthMeter(site ? new androidx.media3.exoplayer.upstream.DefaultBandwidthMeter.Builder(c).setInitialBitrateEstimate(8000000).build() : androidx.media3.exoplayer.upstream.DefaultBandwidthMeter.getSingletonInstance(c)).setLoadControl(new DefaultLoadControl.Builder().setBufferDurationsMs(15000, 50000, site ? 600 : 1000, 2500).build()).setReleaseTimeoutMs(1500).build();
+    // Gewaehlte Aufloesung ist die Obergrenze; darunter wird nur bei langsamem Internet geschaltet
+    if (site && cap.matches("\\d+x\\d+")) { int w = Integer.parseInt(cap.split("x")[0]), g = Integer.parseInt(cap.split("x")[1]); p.setTrackSelectionParameters(p.getTrackSelectionParameters().buildUpon().setMaxVideoSize(w + 16, Math.max(g, w) + 16).build()); }
     p.setAudioAttributes(new AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true); view.setPlayer(p);
     p.addListener(new androidx.media3.common.Player.Listener() {
       @Override public void onPlaybackStateChanged(int s) { if (cb == null) return; if (s == androidx.media3.common.Player.STATE_READY) { if (need == 3 && (tracks() & 2) == 0) { cb.error("Es kommt nur Bild, kein Ton."); return; } if (need == 3 && (tracks() & 1) == 0) { cb.error("Es kommt nur Ton, kein Bild."); return; } if (!ready) { ready = started = true; cb.ready(); } if (cb != null) cb.buffering(false); } else if (s == androidx.media3.common.Player.STATE_BUFFERING && ready) cb.buffering(true); else if (s == androidx.media3.common.Player.STATE_ENDED) cb.ended(); }
@@ -38,9 +40,9 @@ import java.util.*;
   private static DataSource.Factory cookies(DataSource.Factory f) { return new ResolvingDataSource.Factory(f, d -> { String k = d.uri.toString(); String v = k.startsWith("http") ? android.webkit.CookieManager.getInstance().getCookie(k) : null; return v == null ? d : d.withAdditionalHeaders(Collections.singletonMap("Cookie", v)); }); }
   private static MediaItem item(String u, int kind) { MediaItem.Builder b = new MediaItem.Builder().setUri(Uri.parse(u)); if (kind == Probe.HLS) b.setMimeType(MimeTypes.APPLICATION_M3U8); else if (kind == Probe.DASH) b.setMimeType(MimeTypes.APPLICATION_MPD); return b.build(); }
   /** Spuren einer Quelle lesen, ohne sie abzuspielen: {Bild/Ton, Breite, Hoehe}. Laeuft nicht auf dem Hauptthread. */
-  static int[] look(String u, int kind, Map<String,String> headers) throws Exception {
+  static int[] look(Context c, String u, int kind, Map<String,String> headers) throws Exception {
     Map<String,String> h = new HashMap<String,String>(headers); String ua = h.remove("User-Agent"); DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setConnectTimeoutMs(6000).setReadTimeoutMs(6000).setDefaultRequestProperties(h); if (ua != null) http.setUserAgent(ua);
-    androidx.media3.exoplayer.source.TrackGroupArray g = androidx.media3.exoplayer.MetadataRetriever.retrieveMetadata(new DefaultMediaSourceFactory(cookies(http)), item(u, kind)).get(12, java.util.concurrent.TimeUnit.SECONDS); int[] r = new int[3];
+    androidx.media3.exoplayer.source.TrackGroupArray g = androidx.media3.exoplayer.MetadataRetriever.retrieveMetadata(new DefaultMediaSourceFactory(cookies(new DefaultDataSource.Factory(c, http))), item(u, kind)).get(12, java.util.concurrent.TimeUnit.SECONDS); int[] r = new int[3];
     for (int i = 0; i < g.length; i++) for (int j = 0; j < g.get(i).length; j++) { Format f = g.get(i).getFormat(j); int t = g.get(i).type; if (t == C.TRACK_TYPE_VIDEO || MimeTypes.getVideoMediaMimeType(f.codecs) != null) r[0] |= 1; if (t == C.TRACK_TYPE_AUDIO || MimeTypes.getAudioMediaMimeType(f.codecs) != null) r[0] |= 2; if (f.width * f.height > r[1] * r[2]) { r[1] = f.width; r[2] = f.height; } } return r;
   }
   @Override String size() { VideoSize v = p.getVideoSize(); return v.width > 0 ? v.width + "x" + v.height : ""; }

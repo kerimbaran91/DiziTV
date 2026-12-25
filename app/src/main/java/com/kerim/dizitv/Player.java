@@ -94,7 +94,7 @@ class Player extends FrameLayout {
     List<Probe.Src> l = sc.list(); String m = sc.pageError.length() > 0 ? sc.pageError : sc.eps.target != null ? "Der Knopf f\u00fcr diese Folge wurde auf der Seite nicht mehr gefunden." : sc.encrypted ? "Die Seite spielt verschl\u00fcsseltes Video (DRM)." : l.isEmpty() ? "Auf der Folgenseite wurde keine zug\u00e4ngliche Videoquelle gefunden." + (sc.frames.isEmpty() ? "" : " Der eingebettete Player gibt keine frei.") : l.get(0).ad ? "Es wurde nur Werbung gefunden." : l.get(0).error.length() > 0 ? l.get(0).error : lastError;
     android.util.Log.w("DiziTV", "Folge ohne Video: " + m); tr.at("Kein Video: " + m); tr.save(act); sc.stop(); rescan = null; problem(s.video() ? "Video nicht erreichbar" : "Kein Video f\u00fcr diese Folge", m);
   }
-  static void keep(Scanner sc, Probe.Src x, Ep e) { e.src = x.url; e.ref = x.referer; e.ua = sc.ua; e.kind = Math.max(0, x.kind); e.srcAt = System.currentTimeMillis(); e.head = new org.json.JSONObject(sc.headers(x)).toString(); if (x.kind == Probe.BOTH) { e.kind = x.base; e.au = x.sound.url; e.akind = x.sound.kind; e.ahead = new org.json.JSONObject(sc.headers(x.sound)).toString(); } else e.au = e.ahead = ""; }
+  static void keep(Scanner sc, Probe.Src x, Ep e) { e.src = x.url; e.ref = x.referer; e.ua = sc.ua; e.kind = Math.max(0, x.kind); e.srcAt = x.url.startsWith("data:") ? 0 : System.currentTimeMillis(); e.head = new org.json.JSONObject(sc.headers(x)).toString(); if (x.kind == Probe.BOTH) { e.kind = x.base; e.au = x.sound.url; e.akind = x.sound.kind; e.ahead = new org.json.JSONObject(sc.headers(x.sound)).toString(); } else e.au = e.ahead = ""; }
   String lastError = "";
   void search(final int my) {
     Web w = open ? null : act.takePre(ep()); boolean run = w != null; if (w == null) w = new Web(act, act.webHost); else stepAt = w.t0; final Web f = w; web = w; w.open = open;
@@ -104,7 +104,7 @@ class Player extends FrameLayout {
   void play(String u, Map<String,String> hd) { play(u, hd, Hls.kind(u) == 1 ? Probe.HLS : Probe.FILE); }
   void play(String u, Map<String,String> hd, int kind) {
     step2("Player startet"); prepared = false; paused = false; final Bild[] me = new Bild[1];
-    boolean site = s.web() || s.video(); if (site) tr.at("\u00dcbergabe an ExoPlayer"); final Bild v = new Vid(act, u, kind, hd, startAt, site, !test && s.pick.endsWith("|3") ? 3 : 0, site ? au : "", akind, au.length() > 0 ? Scanner.map(ahead) : hd, events(me)); attach(me, v);
+    boolean site = s.web() || s.video(); if (site) tr.at("\u00dcbergabe an ExoPlayer"); final Bild v = new Vid(act, u, kind, hd, startAt, site, !test && s.pick.endsWith("|3") ? 3 : 0, site ? au : "", akind, au.length() > 0 ? Scanner.map(ahead) : hd, !test && s.pick.contains("|") ? s.pick.split("\\|", -1)[1] : "", events(me)); attach(me, v);
   }
   /** Seite zeigt das Video selbst (keine direkte Quelle). */
   void playPage(Scanner sc) { step2("Player der Webseite startet"); prepared = false; paused = false; final Bild[] me = new Bild[1]; rescan = null; attach(me, new WebVid(act, sc, startAt, events(me))); }

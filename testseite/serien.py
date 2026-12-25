@@ -23,7 +23,7 @@ def seite(p,q):
     if p.startswith('/wf/'):  # getrennte Bild- und Tonlisten, dazu ganze Streams; bei Folge 3 fehlt 720p, Folge 4 lehnt ab, Folge 5 liefert nur Bild
         k,n=p[4:].split('/');n=int(n);l=['ton','bild'] if k=='paar' else ['ton','bild','klein','ganz'] if n==1 else ['ganz','klein','ton','bild'] if n==2 else ['bild','klein','ton'] if n==3 else ['kleinzu','ton'] if n==4 else ['kleinstumm','ton']
         return '<title>Folge</title><h1>Folge %d</h1>'%n+'<script>%s</script>'%';'.join('fetch("/w/%s.m3u8?f=%d").then(r=>r.text())'%(x,n) for x in l)
-    if p.startswith('/st'):  # oben Staffel 1 2 3 4, unten Episoden 1 2 3: fuenf Bauarten
+    if p.startswith('/st') and p[3:4].isdigit():  # oben Staffel 1 2 3 4, unten Episoden 1 2 3: fuenf Bauarten
         t=p[3:].split('/');b=t[0];cur=int(t[1]) if len(t)>1 else 1;N={1:3,2:5,3:2,4:6};A=lambda h,x,c='':'<a%s href="%s">%s</a>'%(c,h,x)
         if b=='1':return '<title>Serie Eins</title><h1>Serie Eins</h1><div class="nav"><ul><li><span><strong>Staffeln:</strong></span></li>'+''.join('<li>'+A('/st1/%d'%i,i,' class="active"' if i==cur else '')+'</li>' for i in N)+'</ul><hr><ul><li><span>Episoden:</span></li>'+''.join('<li>'+A('/stream/eins/staffel-%d/episode-%d'%(cur,i),i)+'</li>' for i in range(1,N[cur]+1))+'</ul></div>'
         if b=='2':return '<title>Serie Zwei</title><h1>Serie Zwei</h1><div>Staffel '+' '.join(A('/st2/%d'%i,i) for i in N)+'</div><div>Episoden '+' '.join(A('/zwei-%d-%d.html'%(cur,i),i) for i in range(1,N[cur]+1))+'</div>'

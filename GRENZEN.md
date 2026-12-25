@@ -50,6 +50,13 @@ Auf Wunsch des Nutzers. Schalter in der Quellenliste, dazu „Ohne Werbeblocker 
 - Spielt eine gefundene Quelle in der App nicht (abgelehnt, 6 s keine Daten, Format unbekannt), übernimmt der Player der Webseite, ohne die Seite neu zu laden. Die App merkt sich das je Serie für drei Tage und versucht es danach wieder direkt.
 - Ohne direkte Quelle übernimmt der Player der Webseite im Vollbild. Spulen geht dort nur, wenn die Seite es erlaubt.
 
+## Dynamische Quellen (seit 2.3)
+
+- Kommt 1,5 s lang keine Quelle, scrollt die App einmal im Hintergrund durch die Seite (höchstens 40 Schritte) und probiert danach bis zu 8 Auswahlknöpfe wie „Player 1“. Links zu anderen Seiten werden nicht gedrückt.
+- Offen lesbare Videoadressen in Seitendaten (JSON, Skript) werden genutzt. Verschlüsselte oder verschleierte Angaben werden nicht entschlüsselt.
+- Listen aus dem Speicher der Seite (Blob, data:, POST) spielt die App direkt. Sie werden nicht gespeichert, weil sie beim nächsten Mal neu erzeugt werden.
+- Die gewählte Auflösung ist die Obergrenze, niedriger wird nur bei langsamer Verbindung geschaltet.
+
 ## Technische Grenzen
 
 - **DRM** (Widevine, PlayReady, FairPlay): Die Quelle wird angezeigt, aber nicht abgespielt.

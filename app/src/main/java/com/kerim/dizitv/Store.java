@@ -27,7 +27,7 @@ class Store {
     } catch (JSONException e) { }
   }
   void save() {
-    try { JSONArray a = new JSONArray(); for (Series s : all) { JSONArray q = new JSONArray(); for (Ep e : s.eps) { JSONObject x = new JSONObject().put("u", e.url).put("x", e.title).put("i", e.img).put("t", e.dur).put("s", e.season).put("n", e.num); if (e.page.length() > 0) x.put("pg", e.page).put("sr", e.src).put("rf", e.ref).put("ua", e.ua).put("kd", e.kind).put("ck", e.click).put("tx", e.text).put("hd", e.head).put("au", e.au).put("ak", e.akind).put("ah", e.ahead).put("sa", e.srcAt); q.put(x); }
+    try { JSONArray a = new JSONArray(); for (Series s : all) { JSONArray q = new JSONArray(); for (Ep e : s.eps) { JSONObject x = new JSONObject().put("u", e.url).put("x", e.title).put("i", e.img).put("t", e.dur).put("s", e.season).put("n", e.num); if (e.page.length() > 0) x.put("pg", e.page).put("sr", e.src.startsWith("data:") ? "" : e.src).put("rf", e.ref).put("ua", e.ua).put("kd", e.kind).put("ck", e.click).put("tx", e.text).put("hd", e.head).put("au", e.au).put("ak", e.akind).put("ah", e.ahead).put("sa", e.srcAt); q.put(x); }
         a.put(new JSONObject().put("id", s.id).put("name", s.name).put("img", s.img).put("last", s.last).put("at", s.lastAt).put("pg", s.page).put("wy", s.wayAt).put("pk", s.pick).put("eps", q)); }
       p.edit().putString("series", a.toString()).apply(); } catch (JSONException e) { }
   }

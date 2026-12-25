@@ -5,7 +5,7 @@ class Probe {
   static final int UNKNOWN = -1, FILE = 0, HLS = 1, DASH = 2, BLOB = 3, PAGE = 4, BOTH = 5;
   /** Eine gefundene Quelle. */
   static class Src {
-    String url = "", mime = "", how = "", frame = "", referer = "", error = "", container = ""; String fid = "", poster = ""; double area = -1; boolean el, playing, bg, adlike, ended, script, failed, small; long born; Map<String,String> head; int kind = UNKNOWN, w, h, tries; double secs; long size; boolean checked, checking, ok, drm, live, ad, media = true; final TreeSet<String> sizes = new TreeSet<String>(new Comparator<String>() { public int compare(String a, String b) { int x = hgt(b) - hgt(a); return x != 0 ? x : a.compareTo(b); } });
+    String url = "", mime = "", how = "", frame = "", referer = "", error = "", container = ""; String fid = "", poster = ""; double area = -1; boolean el, playing, bg, adlike, ended, script, net, failed, small; long born; Map<String,String> head; int kind = UNKNOWN, w, h, tries; double secs; long size; boolean checked, checking, ok, drm, live, ad, media = true; final TreeSet<String> sizes = new TreeSet<String>(new Comparator<String>() { public int compare(String a, String b) { int x = hgt(b) - hgt(a); return x != 0 ? x : a.compareTo(b); } });
     static int hgt(String s) { int i = s.indexOf('x'); try { return Integer.parseInt(s.substring(i + 1).trim()); } catch (NumberFormatException e) { return 0; } }
     int bits; boolean looked, looking, taken; String tested = ""; Src sound; Map<String,Object[]> kids; // bits: 1 = Bild, 2 = Ton, 0 = noch unbekannt
     /** Groesste Aufloesung, etwa 1280x720. */
@@ -27,8 +27,8 @@ class Probe {
   static boolean part(String url, String mime) { String m = mime.toLowerCase(Locale.ROOT); return PARTS.contains(ext(url)) || m.contains("mp2t") || m.contains("iso.segment"); }
 
   /** Text einer Liste, den die Seite selbst schon geladen hat: keine weitere Anfrage noetig. */
-  static void text(Src s, String body) {
-    s.error = ""; s.ok = false; s.drm = false; try { Res r = new Res(); r.url = s.url; r.data = body.getBytes("UTF-8"); int k = sniff(r.data, s); s.kind = k; if (k == HLS) hls(s, r, null); else if (k == DASH) dash(s, r, null); else s.error = "Liste nicht lesbar"; } catch (Exception e) { s.error = net(e); }
+  static void text(Src s, String body, String base) {
+    s.error = ""; s.ok = false; s.drm = false; try { Res r = new Res(); r.url = base; r.data = body.getBytes("UTF-8"); int k = sniff(r.data, s); s.kind = k; if (k == HLS) hls(s, r, null); else if (k == DASH) dash(s, r, null); else s.error = "Liste nicht lesbar"; } catch (Exception e) { s.error = net(e); }
     drm(s); s.checked = true;
   }
   private static void drm(Src s) { if (s.drm) { s.ok = false; s.error = "Kopierschutz (DRM): Die Quelle ist verschl\u00fcsselt und wird nicht abgespielt."; } }
