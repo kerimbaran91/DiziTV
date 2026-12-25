@@ -74,7 +74,7 @@ class Scanner {
   }
   private void el(JSONObject o) {
     String id = o.optString("id"); El e = els.get(id); tr.once("Erster Player: Videoelement"); boolean bg = o.optInt("bg") == 1, ad = o.optInt("ad") == 1, play = o.optInt("pl") == 1; if (e == null) { e = new El(); e.id = id; els.put(id, e); } else if (bg && !e.bg) return; // Hintergrundvideo verdraengt das Hauptvideo desselben Rahmens nicht
-    if (play && !e.playing) { e.since = SystemClock.elapsedRealtime(); tr.once("Video l\u00e4uft in der Seite"); } e.seen = SystemClock.elapsedRealtime(); e.playing = play; e.bg = bg; e.ad = ad; e.area = o.optDouble("a", 0); e.secs = o.optInt("d"); if (play && mse && !direct()) { Net.UI.removeCallbacks(deep); Net.UI.postDelayed(deep, 250); } wake();
+    if (play && !e.playing) { e.since = SystemClock.elapsedRealtime(); tr.once("Video l\u00e4uft in der Seite"); } e.seen = SystemClock.elapsedRealtime(); e.playing = play; e.bg = bg; e.ad = ad; e.area = o.optDouble("a", 0); e.secs = o.optInt("d"); if (play && mse && (testing || want != null || !direct())) { Net.UI.removeCallbacks(deep); Net.UI.postDelayed(deep, 250); } wake();
   }
   private void report(JSONObject o) {
     if (web == null) return; String t = o.optString("t"), u = o.optString("u"), m = o.optString("m"), f = o.optString("f");
@@ -93,7 +93,7 @@ class Scanner {
   private static String norm(String u) { int i = u.indexOf('#'); return i > 0 ? u.substring(0, i) : u; }
   private boolean tapped() { return SystemClock.elapsedRealtime() - lastTap < 3000; }
   /** Spielt die Seite ein Video, dessen Quelle noch unbekannt ist (Media Source)? */
-  private El hidden() { if (direct()) return null; El b = null; for (El e : els.values()) if (!e.bg && !e.ad && (e.playing || mse) && (b == null || e.area > b.area)) b = e; return b; }
+  private El hidden() { if (direct() && !testing && want == null) return null; El b = null; for (El e : els.values()) if (!e.bg && !e.ad && (e.playing || mse) && (b == null || e.area > b.area)) b = e; return b; }
   private boolean direct() { for (Probe.Src s : all.values()) if (s.ok && !s.failed && !s.ad && !side(s)) return true; return false; }
   /** Vorspann, Hintergrund oder schon zu Ende: nicht das eigentliche Video. */
   private static boolean side(Probe.Src s) { return s.adlike || s.ended || s.bg; }
