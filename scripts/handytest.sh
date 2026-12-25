@@ -11,8 +11,11 @@ gr(){ W=$(adb shell dumpsys window displays | grep -oP "cur=\K\d+x\d+" | head -1
 mal(){ x=$((${W%x*}*$1/100)); y=$((${W#*x}*$2/100)); { echo "type= raw events"; echo "count= 1"; echo "speed= 1.0"; echo "start data >>"; for i in $(seq $3); do echo "Tap($x,$y,50)"; echo "UserWait(130)"; done; } > /tmp/tipp.txt; adb push /tmp/tipp.txt /data/local/tmp/tipp.txt > /dev/null; adb shell monkey -f /data/local/tmp/tipp.txt 1 >> $O/monkey.txt 2>&1; }
 dreh(){ for i in 1 2 3 4; do gr; [ "$1" = quer ] && [ ${W%x*} -gt ${W#*x} ] && return; [ "$1" = hoch ] && [ ${W%x*} -lt ${W#*x} ] && return; adb emu rotate > /dev/null; sleep 4; done; echo "Drehen klappt nicht: $1 $W" >> $O/result.txt; }
 adb install -r /tmp/test.apk; adb logcat -G 8M; adb shell settings put global window_animation_scale 0; adb shell settings put secure immersive_mode_confirmations confirmed; adb shell settings put global hide_error_dialogs 1; adb shell am force-stop com.google.android.apps.nexuslauncher; adb logcat -c
-adb shell am start -n $P/.MainActivity; sleep 12; shot 01_start
+adb shell am start -n $P/.MainActivity; sleep 12; shot 01_start; gr; tipp x > /dev/null 2>&1; adb root > /dev/null; sleep 4; adb shell am force-stop $P; adb shell "sed -i 's#</map>#<boolean name=\"debug\" value=\"true\" /></map>#' /data/data/$P/shared_prefs/dizi.xml"
 adb shell am start -n $P/.MainActivity -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "http://10.0.2.2:8000/nur/lang.mp4"; waitfor "erstes Bild" 40; chk "erstes Bild" "Einzelnes Video startet direkt"; dreh quer; sleep 7; shot 02_quer
+for v in kalt warm warm2; do # erster Versuch nach frischem Start der App, einmal mit kaltem und danach mit warmem Testwerkzeug
+  adb shell am force-stop $P; adb shell am start -n $P/.MainActivity -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "http://10.0.2.2:8000/nur/lang.mp4" > /dev/null; sleep 9; gr; adb logcat -c; mal 78 45 2; sleep 2; echo "Erster Doppeltipp $v ($W): $(lg | grep -oE "Tipp bei .*|Doppeltipp .*" | tr '\n' ' ')" >> $O/erster.txt
+done
 adb logcat -c; mal 78 45 2; sleep 2; chk "Doppeltipp +10 Sekunden" "Rechts doppelt = +10"
 adb logcat -c; mal 78 45 4; shot 03_vor; sleep 2; chk "Doppeltipp +30 Sekunden" "Vier Tipps = +30"; lg | grep Doppel >> $O/gesten.txt
 adb logcat -c; mal 20 45 2; shot 04_zurueck; sleep 2; chk "Doppeltipp .10 Sekunden" "Links doppelt = -10"; lg | grep Doppel >> $O/gesten.txt

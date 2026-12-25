@@ -14,7 +14,7 @@ class Gesten extends View {
   }
   /** Vom Player bei jeder Beruehrung neben den Knoepfen. */
   boolean touch(MotionEvent e) {
-    if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { mine = dir != 0 && e.getEventTime() - last < MORE; if (mine) { add(e.getX(), e.getY(), false); return true; } }
+    if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { if (Trace.on) android.util.Log.i("DiziTV", "Tipp bei " + e.getEventTime()); mine = dir != 0 && e.getEventTime() - last < MORE; if (mine) { add(e.getX(), e.getY(), false); return true; } }
     if (mine) return true; return g.onTouchEvent(e);
   }
   private void add(float x, float y, boolean first) {
