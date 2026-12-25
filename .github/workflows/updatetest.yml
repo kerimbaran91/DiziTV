@@ -1,0 +1,19 @@
+name: Update-Test
+on: { workflow_dispatch: {}, push: { branches: [update-test] } }
+permissions: { contents: write }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sfL -o /tmp/alt.apk "https://github.com/${{ github.repository }}/releases/download/v5/DiziTV_v1.4.apk"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with: { api-level: 34, target: android-tv, arch: x86, profile: tv_1080p, ram-size: 2048M, emulator-options: "-no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot", script: bash scripts/updatetest.sh }
+      - if: always()
+        run: |
+          mkdir -p uit; echo "${{ github.sha }}" > uit/sha.txt; cp -r uit /tmp/u; cd /tmp/u; git config --global user.name ci; git config --global user.email ci@example.com
+          git init -q -b ci-update; git add -A; git commit -qm "update-test"; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-update
