@@ -16,6 +16,12 @@ def seite(p,q):
         i=int(q.get('id','1'));return '<title>Testvideo %d - Portal</title><h1>Testvideo %d</h1><iframe src="http://HOST:8001/kat/player?id=%d" width=640 height=360 allow="autoplay"></iframe><h2>Aehnliche Videos</h2>'%(i,i,i)+''.join('<div class="rel"><a href="/kat/film?id=%d"><video muted loop autoplay src="/kurz.mp4?v=%d" width=160 height=90></video><b>%s</b><span>Vorschlag %d</span></a></div>'%(i+k,k,dauer(k),k) for k in range(1,13))+'<script type="application/json">%s</script>'%json.dumps([{'preview':'/vorschau/%d.mp4'%k} for k in range(15)])
     if p=='/kat/spaet':  # Vorschlaege in der Seitenleiste, kommen spaeter per Skript, dazu "Mehr laden"
         i=int(q.get('id','1'));return '<title>Spaetes Video %d</title><h1>Spaetes Video %d</h1><div style="float:left"><iframe src="http://HOST:8001/kat/player?id=%d" width=560 height=315 allow="autoplay"></iframe></div><aside class=sidebar style="width:240px;float:right"><h3>Empfohlen</h3><div id=r></div><button id=m onclick="mehr()">Mehr laden</button></aside><script>var n=0;function mehr(){for(var i=0;i<6;i++){n++;r.insertAdjacentHTML("beforeend","<div class=neben><a href=/kat/spaet?id="+(%d+n)+"><img src=/n"+n+".jpg width=168 height=94><span class=titel>Nebenvideo "+n+"</span><i>"+(n+3)+":20</i></a></div>")}if(n>=18)m.remove()}setTimeout(mehr,1200)</script>'%(i,i,i,i)
+    if p=='/kat/artliste':
+        k=q['k'];return '<title>Art %s</title><h1>Art %s</h1>'%(k,k)+''.join('<div class=v style="display:inline-block"><a href="%s"><img src="/p%d.jpg" width=200 height=112><b>Art %s %d</b><i>%s</i></a></div>'%('/kat/art/%s?id=%d'%(k,i),i,k,i,dauer(i)) for i in range(1,9))
+    if p.startswith('/kat/art/'):
+        import serien
+        k=p[9:];rel='<h2>Aehnlich</h2>'+''.join('<div class="rel"><a href="/kat/art/%s?id=%d"><img src="/r%d.jpg" width=200 height=112><b>%s</b><span>Verwandt %d</span></a></div>'%(k,50+n,n,dauer(n),n) for n in range(1,13))
+        return '<title>Art %s</title><h1>Art %s</h1>'%(k,k)+(ART[k] if k in ART else '<iframe src="http://HOST:8001/baup/%s" width=640 height=360 allow="autoplay" allowfullscreen></iframe>'%k)+('' if k=='folgen' else rel)
     if p=='/kat/zweiliste':return '<title>Zweiliste</title><h1>Zwei Bloecke</h1>'+''.join('<div class=v style="display:inline-block"><a href="/kat/zwei?id=%d"><img src="/p%d.jpg" width=200 height=112><b>Doppeltes Video %d</b><i>%s</i></a></div>'%(i,i,i,dauer(i)) for i in range(1,9))
     if p=='/kat/zwei':  # vier aehnliche mit Dauer, darunter anders gebaute ohne Dauer und kleine; Kategorien gehoeren nicht dazu
         i=int(q.get('id','1'));B='<img src="/z%d.jpg" width=%d height=%d>';a=lambda c,u,n,w,h,d='':'<div class="%s" style="display:inline-block"><a href="%s">%s<b class=titel>Blockvideo %d</b>%s</a></div>'%(c,u,B%(n,w,h),n,d)
@@ -25,3 +31,17 @@ def seite(p,q):
         i=int(q.get('id','1'))
         if i%5==0:return '<style>body{margin:0;background:#000}</style><video src="/kurz.mp4?haupt=%d" controls style="width:100vw;height:100vh"></video>'%i  # kurzes, aber echtes Hauptvideo
         return '<style>body{margin:0;background:#000}.play-button{width:80px;height:80px;margin:130px auto;background:red}</style><div id=x><div class="play-button" onclick="go()"></div></div><script>function go(){x.innerHTML="<video id=v autoplay style=\'width:100vw;height:100vh\'></video>";fetch("/kat/haupt.m3u8?id=%d").then(r=>r.text()).then(t=>{t.split("\\n").filter(l=>l&&l[0]!="#").forEach(u=>fetch(u))})}</script>'%i
+
+V='<video controls src=%s style="width:640px;height:360px"></video>'
+ART={
+ # Echte Seiten: viele Aufloesungen als MP4 in den Seitendaten, Player erst nach Klick und selbst nur als Blob sichtbar
+ 'vielemp4':'<div id=x style="width:640px;height:360px"><button class="play-button" style="width:90px;height:90px" onclick="this.textContent=1">P</button></div><script>var quellen='+json.dumps([{'q':h,'url':'http://HOST:8001/lang.mp4?q=%d'%h} for h in(144,240,360,480,720,1080,1440)])+'</script>',
+ 'wortvorschau':'<div style="width:640px;height:360px;background:#000"></div><script>var film="http://HOST:8001/lang.mp4?from=preview-page"</script>',
+ 'kleinplayer':'<video src="http://HOST:8001/lang.mp4?teaser=0" autoplay muted style="width:220px;height:124px"></video>',
+ 'galerie':''.join('<video class=g src="http://HOST:8001/lang.mp4?nr=%d" autoplay muted loop style="width:300px;height:169px"></video>'%n for n in range(5)),
+ 'folgen':'<div id=x style="width:640px;height:360px;background:#000"></div><h2>Weitere</h2><div class="episodes">'+''.join('<a href="/kat/art/folgen?id=%d"><img src="/f%d.jpg" width=160 height=90>Folge %d</a>'%(n,n,n) for n in range(1,9))+'</div><script>setTimeout(()=>{x.innerHTML=\'<video autoplay src="http://HOST:8001/lang.mp4" style="width:640px;height:360px"></video>\'},7000)</script>',
+ 'spaeterplayer':'<div id=x style="width:640px;height:360px;background:#000"></div><script>setTimeout(()=>{x.innerHTML=\'<video autoplay src="http://HOST:8001/lang.mp4" style="width:640px;height:360px"></video>\'},9000)</script>',
+ 'hlsvorschau':'<div id=x style="width:640px;height:360px"><button class="play-button" style="width:90px;height:90px" onclick="fetch(\'http://HOST:8001/kat/haupt.m3u8?id=7\')">P</button></div><script>var clip="http://HOST:8001/clip/kurz.m3u8"</script>',
+ 'altersfrage':'<div id=x style="position:fixed;inset:0;background:#222;z-index:9;color:#fff"><h2>Sind Sie 18?</h2><button onclick="document.getElementById(\'x\').remove();w.innerHTML=\'<video autoplay src=http://HOST:8001/lang.mp4 style=width:640px;height:360px></video>\'">Ja, eintreten</button></div><div id=w></div>',
+ 'postermp4':'<video controls preload=none poster=/p.jpg style="width:640px;height:360px"><source src="http://HOST:8001/lang.mp4" type="video/mp4"></video>',
+}

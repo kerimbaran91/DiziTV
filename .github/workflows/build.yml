@@ -39,10 +39,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { zweig: ci-test, skript: uitest, ziel: android-tv, arch: x86, profil: tv_1080p }
-          - { zweig: ci-mess, skript: wahl, ziel: android-tv, arch: x86, profil: tv_1080p }
-          - { zweig: ci-kat, skript: katalog, ziel: android-tv, arch: x86, profil: tv_1080p }
-          - { zweig: ci-handy, skript: handytest, ziel: google_apis, arch: x86_64, profil: pixel_6 }
+          - { zweig: ci-art, skript: arten, arg: art, ziel: android-tv, arch: x86, profil: tv_1080p }
+          - { zweig: ci-echt, skript: arten, arg: echt, ziel: android-tv, arch: x86, profil: tv_1080p }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -69,7 +67,7 @@ jobs:
           profile: ${{ matrix.profil }}
           ram-size: 2048M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
-          script: bash scripts/${{ matrix.skript }}.sh
+          script: bash scripts/${{ matrix.skript }}.sh ${{ matrix.arg }}
       - name: Testergebnis ablegen
         if: always()
         run: |
