@@ -43,6 +43,7 @@ import java.util.*;
     androidx.media3.exoplayer.source.TrackGroupArray g = androidx.media3.exoplayer.MetadataRetriever.retrieveMetadata(new DefaultMediaSourceFactory(cookies(http)), item(u, kind)).get(12, java.util.concurrent.TimeUnit.SECONDS); int[] r = new int[3];
     for (int i = 0; i < g.length; i++) for (int j = 0; j < g.get(i).length; j++) { Format f = g.get(i).getFormat(j); int t = g.get(i).type; if (t == C.TRACK_TYPE_VIDEO || MimeTypes.getVideoMediaMimeType(f.codecs) != null) r[0] |= 1; if (t == C.TRACK_TYPE_AUDIO || MimeTypes.getAudioMediaMimeType(f.codecs) != null) r[0] |= 2; if (f.width * f.height > r[1] * r[2]) { r[1] = f.width; r[2] = f.height; } } return r;
   }
+  @Override String size() { VideoSize v = p.getVideoSize(); return v.width > 0 ? v.width + "x" + v.height : ""; }
   int tracks() { Tracks t = p.getCurrentTracks(); return (t.isTypeSelected(C.TRACK_TYPE_VIDEO) ? 1 : 0) | (t.isTypeSelected(C.TRACK_TYPE_AUDIO) ? 2 : 0); }
   private static String code(Throwable e) { for (Throwable t = e; t != null; t = t.getCause()) if (t instanceof HttpDataSource.InvalidResponseCodeException) return " HTTP " + ((HttpDataSource.InvalidResponseCodeException) t).responseCode; return ""; }
   boolean canSeek() { return p.isCurrentMediaItemSeekable() && getDuration() > 0; }

@@ -103,7 +103,7 @@ class Scanner {
 
   // ---------------- Echte Beruehrung ----------------
   private void tap(JSONObject o) {
-    if (open || fired || hushed || web == null || eps != null && (eps.target != null || eps.running) || direct() && (quick || !o.optString("k").equals("b"))) return; if (o.optString("k").equals("g") && eps != null && eps.auto && eps.offer() != null) return; long t = SystemClock.elapsedRealtime(); if (t - lastTap < 250) return; lastTap = t; if (firstTap == 0) firstTap = t;
+    if (open || fired || hushed || web == null || eps != null && (eps.target != null || eps.running) || (want == null || match() != null) && direct() && (quick || !o.optString("k").equals("b"))) return; if (o.optString("k").equals("g") && eps != null && eps.auto && eps.offer() != null) return; long t = SystemClock.elapsedRealtime(); if (t - lastTap < 250) return; lastTap = t; if (firstTap == 0) firstTap = t;
     float x = (float) (o.optDouble("x") * web.getWidth()), y = (float) (o.optDouble("y") * web.getHeight()); if (!(x >= 0 && y >= 0 && x <= web.getWidth() && y <= web.getHeight())) return; tr.at("Ber\u00fchrung auf den Player"); touch(x, y);
   }
   private void touch(float x, float y) { final long t = SystemClock.uptimeMillis(); MotionEvent d = MotionEvent.obtain(t, t, MotionEvent.ACTION_DOWN, x, y, 0); d.setSource(InputDevice.SOURCE_TOUCHSCREEN); web.dispatchTouchEvent(d); d.recycle(); Net.UI.postDelayed(() -> { if (web == null) return; MotionEvent u = MotionEvent.obtain(t, SystemClock.uptimeMillis(), MotionEvent.ACTION_UP, x, y, 0); u.setSource(InputDevice.SOURCE_TOUCHSCREEN); web.dispatchTouchEvent(u); u.recycle(); }, 45); }
@@ -122,14 +122,19 @@ class Scanner {
   boolean alone(Probe.Src s) { for (Probe.Src x : all.values()) if (x != s && !x.ad && !x.failed && x.kind != Probe.BLOB && x.media && (x.ok ? score(x, false) > score(s, false) - 15 : !x.checked && x.kind != Probe.UNKNOWN)) return false; return !doubt(s); }
   /** Bewertet nach jedem Ereignis neu und uebergibt sofort, sobald ein klarer Treffer da ist. */
   /** Gewaehlte Quelle fuer alle Folgen ("HLS|1280x720|3"), sonst null. lost = es gibt sie auf dieser Seite nicht. */
-  String want, note = ""; Runnable lost; boolean testing; private long otherAt; final Probe.Src seite = new Probe.Src(); { seite.kind = Probe.PAGE; seite.url = "seite:"; seite.ok = true; seite.bits = 0; }
+  String want, note = ""; Runnable lost; boolean testing; private long otherAt, newAt; final Probe.Src seite = new Probe.Src(); { seite.kind = Probe.PAGE; seite.url = "seite:"; seite.ok = true; seite.bits = 0; }
   private boolean wantPage() { return want != null && want.startsWith("Webseiten-Player"); }
-  /** Genau die gewaehlte Art und Aufloesung. Gibt es mehrere, die mit Bild und Ton. */
+  /** Gewaehlte Art und Aufloesung, z. B. HLS 1280x720. "Bild und Ton" bestimmt nur die Reihenfolge: Angaben der Seite dazu sind oft falsch, geprueft wird beim Abspielen. */
   Probe.Src match() {
-    String[] p = want.split("\\|", -1); int b = p[2].length() == 0 ? 0 : Integer.parseInt(p[2]); List<Probe.Src> l = new ArrayList<Probe.Src>(); boolean open = false, both = p[0].endsWith(" + Ton");
-    for (Probe.Src s : both ? pairs() : new ArrayList<Probe.Src>(all.values())) { if (!s.ok || s.failed || !s.type().equals(p[0])) { if (both) continue; if (s.ok && !s.failed && s.kind == Probe.FILE && s.container.length() == 0 && (p[0].equals("Video") || p[0].equals("MP4"))) { } else continue; } if (p[1].length() > 0 && s.top().length() == 0 && !s.looked) { look(s); open = true; continue; } if (!s.top().equals(p[1]) && p[1].length() > 0) continue; if (b != 0 && s.bits != 0 && s.bits != b) continue; l.add(s); }
-    if (both) { for (Probe.Src s : all.values()) if (s.ok && !s.looked && s.bits == 0) look(s); } if (l.isEmpty()) return null; int same = 0; for (Probe.Src s : l) if (s.bits == 0 && !s.looked && l.size() > 1 && !both) { look(s); same++; } if (same > 0 || open && l.isEmpty()) return null; Probe.Src k = null; for (Probe.Src s : l) if (k == null || (s.bits == 3 ? 100 : 0) + score(s) > (k.bits == 3 ? 100 : 0) + score(k)) k = s; return k;
+    String[] p = want.split("\\|", -1); boolean both = p[0].endsWith(" + Ton"); Probe.Src k = null; int best = -1;
+    if (both) for (Probe.Src s : new ArrayList<Probe.Src>(all.values())) if (s.ok && !s.looked && s.bits == 0) look(s);
+    for (Probe.Src s : both ? pairs() : new ArrayList<Probe.Src>(all.values())) {
+      if (!s.ok || s.failed || !kind(s.type()).equals(kind(p[0]))) continue; String r = s.top(); if (p[1].length() > 0 && r.length() == 0 && !s.looked) { look(s); continue; }
+      int n = p[1].equals(r) ? 4000 : p[1].length() > 0 && r.length() > 0 && r.split("x")[0].equals(p[1].split("x")[0]) ? 2000 : -1; if (n < 0) continue; // gleiche Breite reicht: 1280x720 und 1280x534 ist dieselbe Qualitaetsstufe
+      n += (s.bits == 3 ? 600 : s.bits == 0 ? 300 : 0) + score(s) + 200; if (n > best) { best = n; k = s; } }
+    return k;
   }
+  private static String kind(String t) { return t.startsWith("HLS") || t.startsWith("DASH") ? t : t.endsWith(" + Ton") ? "Datei + Ton" : "Datei"; }
   private boolean looking() { for (Probe.Src s : all.values()) if (s.looking || s.checking && s.kind != Probe.BLOB) return true; return false; }
   /** Nachsehen, ob Bild und Ton enthalten sind. */
   void look(final Probe.Src s) {
@@ -150,7 +155,7 @@ class Scanner {
   boolean pageFirst, pageTried; private long pageFrom = SystemClock.elapsedRealtime(), pageWait = 12000;
   final Runnable judge = new Runnable() { public void run() {
     if (closed || fired || hit == null) return; Net.UI.removeCallbacks(this); long t = SystemClock.elapsedRealtime(); Probe.Src s = pick();
-    if (want != null && !wantPage()) { s = match(); if (s == null) { boolean other = pick() != null; if (!other) for (El x : els.values()) if (x.playing && !x.bg && !x.ad) other = true; if (!other) return; if (otherAt == 0) otherAt = t; long left = 5000 - (t - otherAt); if (left <= 0 && looking() && left > -9000) left = 400; if (left > 0) { Net.UI.postDelayed(this, Math.min(left, 1000)); return; } fired = true; tr.at("Gew\u00e4hlte Quelle nicht gefunden"); if (lost != null) lost.run(); return; } }
+    if (want != null && !wantPage()) { s = match(); if (s == null) { boolean other = pick() != null; if (!other) for (El x : els.values()) if (x.playing && !x.bg && !x.ad) other = true; if (!other) return; if (otherAt == 0) otherAt = t; long left = Math.max(12000 - (t - t0), 6000 - (t - Math.max(otherAt, newAt))); if (left <= 0 && t - t0 < 30000 && (looking() || !loaded)) left = 400; if (left > 0) { Net.UI.postDelayed(this, Math.min(left, 1000)); return; } fired = true; tr.at("Gew\u00e4hlte Quelle nicht gefunden"); if (lost != null) lost.run(); return; } }
     if (pageFirst && !pageTried && web2 != null && messages) { El b = null; boolean ad = false; for (El x : els.values()) if (x.playing && !x.bg) { if (x.ad) ad = true; else if (b == null || x.area > b.area) b = x; } if (b != null) { fired = pageTried = true; tr.at("Player der Webseite \u00fcbernimmt"); web2.run(); return; } if (ad || t - pageFrom < pageWait) { Net.UI.postDelayed(this, ad ? 1000 : pageWait - (t - pageFrom) + 20); return; } }
     if (wantPage() && pageFirst && !pageTried) { fired = true; if (lost != null) lost.run(); return; }
     if (s != null && want == null && side(s)) for (El x : els.values()) if (x.playing && !x.bg && !x.ad) { s = null; break; }
@@ -178,7 +183,7 @@ class Scanner {
   private void add(String url, String mime, String how, String ref, String frame, int w, int h, int secs) { add(url, mime, how, ref, frame, w, h, secs, null); }
   private Probe.Src add(String url, String mime, String how, String ref, String frame, int w, int h, int secs, JSONObject o) {
     int i = url.indexOf('#'); String key = i > 0 ? url.substring(0, i) : url; if (!key.startsWith("http") && !key.startsWith("blob:")) return null; Probe.Src s = all.get(key); boolean neu = s == null;
-    if (neu) { s = new Probe.Src(); s.url = key; s.born = SystemClock.elapsedRealtime(); s.kind = Probe.kind(key, mime); s.ad = Blocker.ad(key, page); all.put(key, s); } if (s.mime.length() == 0) s.mime = mime; if (!s.how.contains(how) ) s.how += (s.how.length() > 0 ? ", " : "") + how; if (s.referer.length() == 0) s.referer = ref; if (s.frame.length() == 0) s.frame = frame; if (w > 0) { s.w = w; s.h = h; } if (secs > 0 && s.secs == 0) s.secs = secs; if (s.kind == Probe.UNKNOWN) s.kind = Probe.kind(key, mime);
+    if (neu) { s = new Probe.Src(); s.url = key; s.born = newAt = SystemClock.elapsedRealtime(); s.kind = Probe.kind(key, mime); s.ad = Blocker.ad(key, page); all.put(key, s); } if (s.mime.length() == 0) s.mime = mime; if (!s.how.contains(how) ) s.how += (s.how.length() > 0 ? ", " : "") + how; if (s.referer.length() == 0) s.referer = ref; if (s.frame.length() == 0) s.frame = frame; if (w > 0) { s.w = w; s.h = h; } if (secs > 0 && s.secs == 0) s.secs = secs; if (s.kind == Probe.UNKNOWN) s.kind = Probe.kind(key, mime);
     if (neu && s.kind != Probe.BLOB) tr.once("Erste Medienquelle: " + s.type() + ", " + how); if (o != null) { s.fid = o.optString("id"); String b = o.optString("b"); if (o.optString("t").equals("el")) { s.el = true; s.area = o.optDouble("a", 0); s.playing = o.optInt("pl") == 1; s.bg = o.optInt("bg") == 1; s.adlike = o.optInt("ad") == 1; boolean en = o.optInt("en") == 1; if (en && !s.ended) s.born = SystemClock.elapsedRealtime(); s.ended = en; if (secs < 0 && w > 0) s.live = true; } if (b.length() > 0 && !s.ok && !s.failed) { Probe.text(s, b); s.checking = false; s.tries++; log(s); } }
     // Hat der Browser das Video schon geoeffnet, ist es abspielbar: keine eigene Anfrage noetig
     if (s.el && s.kind != Probe.BLOB && s.kind != Probe.HLS && s.kind != Probe.DASH && s.w > 0 && !s.ok && !s.failed) { if (s.kind == Probe.UNKNOWN) s.kind = Probe.FILE; s.ok = true; s.checked = true; s.checking = false; s.tries++; if (s.container.length() == 0) { String e = Probe.ext(s.url); s.container = e.equals("webm") ? "WebM" : Probe.FILES.contains(e) ? e.toUpperCase(Locale.ROOT) : ""; } log(s); }
