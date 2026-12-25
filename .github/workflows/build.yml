@@ -21,7 +21,7 @@ jobs:
           BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1)
           $BT/zipalign -f 4 out-ci/unsigned.apk /tmp/a.apk
           $BT/apksigner sign --ks /tmp/t.jks --ks-pass pass:android --out /tmp/test.apk /tmp/a.apk
-          curl -sfL -o /tmp/v24.apk https://github.com/kerimbaran91/DiziTV/releases/download/v15/DiziTV_v2.4.apk && $BT/apksigner sign --ks /tmp/t.jks --ks-pass pass:android --out /tmp/alt24.apk /tmp/v24.apk
+          curl -sfL -o /tmp/v25.apk https://github.com/kerimbaran91/DiziTV/releases/download/v16/DiziTV_v2.5.apk && $BT/apksigner sign --ks /tmp/t.jks --ks-pass pass:android --out /tmp/alt25.apk /tmp/v25.apk
       - name: Ergebnis des Builds ablegen
         if: always()
         run: |

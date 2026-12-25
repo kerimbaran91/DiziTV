@@ -72,6 +72,7 @@ Auf Wunsch des Nutzers. Schalter in der Quellenliste, dazu „Ohne Werbeblocker 
 - Nur bei Katalog- und Einzelvideos (`Vorschlaege`). Bei Serien wird das Modul nicht angelegt.
 - Gelesen wird die Seite, die zum Finden des Videos ohnehin geladen war. Nur bei gemerkter Quelle oder wenn dort noch nichts zu sehen war, lädt die App sie nach dem Start einmal leise: ohne Ton, ohne eingebettete Player und ohne Mediendateien.
 - Gezeigt wird, was die Seite selbst als Videokacheln anbietet. Vorschläge, die nur innerhalb eines eingebetteten Players stehen, sieht die App nicht.
+- Weitere Blöcke zählen dazu, wenn sie zur selben Webseite führen, Querformat-Bilder und Titel haben und ihre Adressen gleich tief sind wie beim Hauptblock. Querformat-Kategorien können deshalb mitkommen.
 - Läuft das Video im Player der Webseite, werden Vorschläge nur mitgelesen, nicht nachgeladen.
 
 ## Technische Grenzen
