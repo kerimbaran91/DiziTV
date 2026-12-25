@@ -20,7 +20,7 @@ class Folgen {
   /** Nach dem Klick auf eine Folge darf die Seite auch zu einer anderen Webseite wechseln. */
   boolean mayLeave() { return clicked && android.os.SystemClock.elapsedRealtime() - clickAt < 10000; }
   void report(JSONObject o, JavaScriptReplyProxy p) {
-    if (stopped || loading) return; String f = o.optString("f"); if (o.optBoolean("top")) for (Iterator<JSONObject> i = rep.values().iterator(); i.hasNext();) if (i.next().optBoolean("top")) i.remove(); rep.put(f, o); if (p != null) to.put(f, p);
+    if (stopped || loading) return; String f = o.optString("f"); if (p != null) to.put(f, p); JSONObject alt = rep.get(f); if (alt != null && alt.toString().equals(o.toString())) return; if (o.optBoolean("top")) for (Iterator<JSONObject> i = rep.values().iterator(); i.hasNext();) if (i.next().optBoolean("top")) i.remove(); rep.put(f, o);
     if (target != null || running) { Net.UI.removeCallbacks(settle); Net.UI.postDelayed(settle, 1800); } changed.run();
   }
   private final Runnable settle = new Runnable() { public void run() { if (stopped) return; if (target != null) press(); else if (running) take(); } };
