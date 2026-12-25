@@ -67,6 +67,13 @@ Auf Wunsch des Nutzers. Schalter in der Quellenliste, dazu „Ohne Werbeblocker 
 - LIVE: nur bei fehlender Endmarke **und** kurzem Fenster, Uhrzeit oder fortlaufender Nummer.
 - Abfragen zu Cookies, Alter oder Anmeldung bestätigt der Nutzer selbst über „Seite anzeigen“.
 
+## Vorschläge unter dem Video (seit 2.5)
+
+- Nur bei Katalog- und Einzelvideos (`Vorschlaege`). Bei Serien wird das Modul nicht angelegt.
+- Gelesen wird die Seite, die zum Finden des Videos ohnehin geladen war. Nur bei gemerkter Quelle oder wenn dort noch nichts zu sehen war, lädt die App sie nach dem Start einmal leise: ohne Ton, ohne eingebettete Player und ohne Mediendateien.
+- Gezeigt wird, was die Seite selbst als Videokacheln anbietet. Vorschläge, die nur innerhalb eines eingebetteten Players stehen, sieht die App nicht.
+- Läuft das Video im Player der Webseite, werden Vorschläge nur mitgelesen, nicht nachgeladen.
+
 ## Technische Grenzen
 
 - **DRM** (Widevine, PlayReady, FairPlay): Die Quelle wird angezeigt, aber nicht abgespielt.

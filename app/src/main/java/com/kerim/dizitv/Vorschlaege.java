@@ -10,7 +10,7 @@ class Vorschlaege {
   Vorschlaege(Player pl) { p = pl; k = new Katalog(p.act, p.ep().page, this); }
   private boolean an;
   /** Das Hauptvideo laeuft. */
-  void laeuft() { if (an) return; an = true; if (p.video instanceof WebVid) seite(((WebVid) p.video).sc); else if (da()) k.frei(); else kalt(); }
+  void laeuft() { if (an) return; an = true; if (p.video instanceof WebVid) seite(((WebVid) p.video).sc); else { k.frei(); if (!da()) kalt(); } }
   /** Mitlesen, solange die Seite vom Suchen noch geladen ist oder das Video in ihrem Player laeuft. */
   void seite(Scanner sc) { k.mitlesen(sc); }
   /** Keine Seite geladen oder dort noch nichts zu sehen: spaeter leise laden, wenn das Video sicher laeuft. */
