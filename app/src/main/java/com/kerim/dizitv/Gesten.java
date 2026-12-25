@@ -3,18 +3,21 @@ import android.graphics.*; import android.view.*;
 /** Doppeltippen zum Spulen mit Rueckmeldung wie bei YouTube. Wird nur auf Geraeten mit Touchscreen angelegt. */
 class Gesten extends View {
   private static final int MORE = 650; // so lange zaehlt jeder weitere Tipp dazu
-  private final Player p; private final GestureDetector g; private final Paint c = new Paint(1), t = new Paint(1); private final Path half = new Path(), tri = new Path(); private int dir, sum, from, goal; private long last; private float tx, ty, wave = 1, show; private long t0; private boolean mine;
+  private final Player p; private final GestureDetector g; private final Paint c = new Paint(1), t = new Paint(1); private final Path half = new Path(), tri = new Path(); private int dir, sum, from, goal; private long last; private float tx, ty, wave = 1, show; private long t0; private boolean mine, single; private long up; private float ux, uy;
   Gesten(Player pl) {
     super(pl.getContext()); p = pl; t.setColor(0xFFFFFFFF); t.setTextAlign(Paint.Align.CENTER); t.setTypeface(Typeface.DEFAULT_BOLD); t.setTextSize(Ui.dp(15)); setVisibility(GONE);
     g = new GestureDetector(pl.getContext(), new GestureDetector.SimpleOnGestureListener() {
       @Override public boolean onDown(MotionEvent e) { return true; }
-      @Override public boolean onSingleTapConfirmed(MotionEvent e) { p.performClick(); return true; }
+      @Override public boolean onSingleTapConfirmed(MotionEvent e) { single = true; p.performClick(); return true; }
       @Override public boolean onDoubleTap(MotionEvent e) { add(e.getX(), e.getY(), true); return true; } }, Net.UI);
     g.setIsLongpressEnabled(false);
   }
   /** Vom Player bei jeder Beruehrung neben den Knoepfen. */
   boolean touch(MotionEvent e) {
-    if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { if (Trace.on) android.util.Log.i("DiziTV", "Tipp bei " + e.getEventTime()); mine = dir != 0 && e.getEventTime() - last < MORE; if (mine) { add(e.getX(), e.getY(), false); return true; } }
+    if (e.getActionMasked() == MotionEvent.ACTION_DOWN) { if (Trace.on) android.util.Log.i("DiziTV", "Tipp bei " + e.getEventTime()); mine = dir != 0 && e.getEventTime() - last < MORE; if (mine) { add(e.getX(), e.getY(), false); return true; }
+      // War das Geraet kurz beschaeftigt, gilt der erste Tipp schon als einfacher Tipp. Es zaehlt aber, wann wirklich getippt wurde.
+      if (single && e.getEventTime() - up < ViewConfiguration.getDoubleTapTimeout() && Math.hypot(e.getX() - ux, e.getY() - uy) < Ui.dp(100)) { single = false; mine = true; p.performClick(); add(e.getX(), e.getY(), true); return true; } single = false; }
+    if (e.getActionMasked() == MotionEvent.ACTION_UP) { up = e.getEventTime(); ux = e.getX(); uy = e.getY(); }
     if (mine) return true; return g.onTouchEvent(e);
   }
   private void add(float x, float y, boolean first) {
