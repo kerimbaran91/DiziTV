@@ -24,8 +24,8 @@ class Probe {
     if (s.kind == BLOB) { s.error = "Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht."; s.checked = true; return; }
     try {
       Res r = get(s.url, h, true); if (r.code >= 400) { s.error = http(r.code); s.checked = true; return; }
-      if (r.type.length() > 0) s.mime = r.type; int k = sniff(r.data, s); if (k == UNKNOWN) { k = kind(r.url, r.type); if (k == UNKNOWN && s.kind != UNKNOWN && !r.type.startsWith("text/") && !r.type.startsWith("image/")) k = s.kind; }
-      if (k == UNKNOWN) { s.media = false; s.error = "Kein Video (" + (r.type.length() > 0 ? r.type : "unbekannter Inhalt") + ")"; s.checked = true; return; }
+      if (r.type.length() > 0) s.mime = r.type; int k = sniff(r.data, s); boolean page = r.type.equals("text/html") || r.type.equals("application/xhtml+xml") || r.type.startsWith("image/"); if (k == UNKNOWN && !page) { k = kind(r.url, r.type); if (k == UNKNOWN && s.kind != UNKNOWN && !r.type.startsWith("text/")) k = s.kind; }
+      if (k == UNKNOWN) { s.media = false; s.error = page ? "Unter dieser Adresse liegt eine Webseite, kein Video" : "Kein Video (" + (r.type.length() > 0 ? r.type : "unbekannter Inhalt") + ")"; s.checked = true; return; }
       s.kind = k; s.size = r.total; if (k == HLS) hls(s, r, h); else if (k == DASH) dash(s, r, h); else { s.ok = true; if (s.container.length() == 0) { String e = ext(r.url); s.container = e.length() > 0 && FILES.contains(e) ? e.toUpperCase(Locale.ROOT) : s.mime.startsWith("video/") ? s.mime.substring(6).toUpperCase(Locale.ROOT) : ""; } }
     } catch (Exception e) { s.error = net(e); }
     if (s.drm) { s.ok = false; s.error = "Kopierschutz (DRM): Die Quelle ist verschl\u00fcsselt und wird nicht abgespielt."; } s.checked = true;

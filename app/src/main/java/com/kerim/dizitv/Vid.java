@@ -18,7 +18,7 @@ import java.util.*;
     p.addListener(new androidx.media3.common.Player.Listener() {
       @Override public void onPlaybackStateChanged(int s) { if (cb == null) return; if (s == androidx.media3.common.Player.STATE_READY) { if (!ready) { ready = true; cb.ready(); } if (cb != null) cb.buffering(false); } else if (s == androidx.media3.common.Player.STATE_BUFFERING && ready) cb.buffering(true); else if (s == androidx.media3.common.Player.STATE_ENDED) cb.ended(); }
       @Override public void onRenderedFirstFrame() { if (cb != null) cb.picture(); }
-      @Override public void onPlayerError(PlaybackException e) { if (cb != null) cb.error(text(e.errorCode) + e.getErrorCodeName() + (e.getCause() == null ? "" : " / " + e.getCause().getClass().getSimpleName() + " " + e.getCause().getMessage())); }
+      @Override public void onPlayerError(PlaybackException e) { if (cb != null) { android.util.Log.w("DiziTV", "Player: " + e.getErrorCodeName(), e); String m = text(e.errorCode); cb.error((m.length() > 0 ? m : "Fehler beim Abspielen.\n") + "Technisch: " + e.getErrorCodeName().replace("ERROR_CODE_", "")); } }
     });
     MediaItem.Builder b = new MediaItem.Builder().setUri(Uri.parse(url)); if (kind == Probe.HLS) b.setMimeType(MimeTypes.APPLICATION_M3U8); else if (kind == Probe.DASH) b.setMimeType(MimeTypes.APPLICATION_MPD); if (startMs > 0) p.setMediaItem(b.build(), startMs); else p.setMediaItem(b.build()); p.setPlayWhenReady(true); p.prepare();
   }

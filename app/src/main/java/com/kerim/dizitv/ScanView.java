@@ -10,7 +10,7 @@ class ScanView extends LinearLayout {
   }
   final Runnable tick = new Runnable() { public void run() { if (act.screen != MainActivity.SCANNER || act.scanView != ScanView.this) return; head(); if (!sc.closed) postDelayed(this, 1000); } };
   void head() {
-    int n = 0, ok = 0, run = 0; for (Probe.Src s : sc.list()) { n++; if (s.ok) ok++; } for (Probe.Src s : sc.all.values()) if (s.checking) run++; long t = (SystemClock.elapsedRealtime() - sc.t0) / 1000; title.setText(sc.title.length() > 0 ? sc.title : String.valueOf(Uri.parse(sc.page).getHost()));
+    int n = 0, ok = 0, run = 0; for (Probe.Src s : sc.list()) { n++; if (s.ok) ok++; } for (Probe.Src s : sc.all.values()) if (s.checking) run++; long t = (SystemClock.elapsedRealtime() - sc.t0) / 1000; title.setText(sc.title.length() > 0 && sc.pageError.length() == 0 ? sc.title : String.valueOf(Uri.parse(sc.page).getHost()));
     StringBuilder b = new StringBuilder(sc.closed ? "Scan beendet" : "Scan l\u00e4uft \u2026 " + t + " s").append("  \u00b7  ").append(ok).append(" abspielbar von ").append(n).append(n == 1 ? " Quelle" : " Quellen"); if (run > 0) b.append("  \u00b7  ").append(run).append(" in Pr\u00fcfung"); if (!sc.frames.isEmpty()) b.append("  \u00b7  ").append(sc.frames.size()).append(" iFrame(s)"); if (sc.parts > 0) b.append("  \u00b7  ").append(sc.parts).append(" Streamteile"); if (sc.encrypted) b.append("  \u00b7  Seite spielt verschl\u00fcsseltes Video (DRM)");
     if (sc.pageError.length() > 0) b.append("\n").append(sc.pageError); else if (n == 0 && t > 12) b.append("\nNoch kein Video. Manche Seiten laden es erst nach einem Klick: \u201eSeite anzeigen\u201c w\u00e4hlen und dort starten."); state.setText(b); show.setVisibility(sc.closed ? GONE : VISIBLE);
   }

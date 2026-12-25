@@ -1,7 +1,8 @@
 #!/bin/bash
 # Bedient die App auf einem virtuellen Android TV nur mit Fernbedienungstasten.
+adb(){ timeout 60 "$(which adb)" "$@"; }
 O=uit; mkdir -p $O; P=com.kerim.dizitv
-shot(){ timeout 30 adb exec-out screencap -p > $O/$1.png; }
+shot(){ adb exec-out screencap -p > $O/$1.png; }
 log(){ adb logcat -d -s DiziTV:* AndroidRuntime:E ActivityManager:E > $O/log.txt; }
 waitfor(){ for i in $(seq $2); do adb logcat -d -s DiziTV:* | grep -q "$1" && return 0; sleep 1; done; echo "NICHT GESEHEN: $1" >> $O/result.txt; return 1; }
 adb install -r /tmp/test.apk > $O/install.txt 2>&1
@@ -30,7 +31,8 @@ for i in 1 2 3 4 5 6 7 8 9; do adb shell input keyevent DPAD_DOWN; done; sleep 1
 for f in a.mp4 b.webm hls/master.m3u8 dash/m.mpd kurz.mp4 hls/live.m3u8; do go "http://10.0.2.2:8000/nur/$f"; sleep 9; adb shell input keyevent DPAD_CENTER; waitfor "erstes Bild" 40 && echo "OK spielt: $f" >> $O/result.txt; sleep 1; shot "30_$(echo $f | tr / _)"; adb shell input keyevent BACK; sleep 1; adb shell input keyevent BACK; sleep 1; done
 go "http://10.0.2.2:8000/nur/dash/drm.mpd"; sleep 9; shot 40_drm; go "http://10.0.2.2:8000/umleitung"; sleep 12; adb logcat -d -s DiziTV:* | grep -q "Quelle: MP4.*versteckt" && echo "OK Weiterleitung auf andere Domain" >> $O/result.txt || echo "FEHLT: Weiterleitung" >> $O/result.txt
 go "http://10.0.2.2:8000/klick"; sleep 8; shot 41_vor_klick; adb shell input keyevent DPAD_CENTER; sleep 3; adb shell input keyevent DPAD_LEFT; sleep 1; shot 42_zeiger; adb shell input keyevent DPAD_CENTER; sleep 4; adb shell input keyevent BACK; sleep 2; shot 43_nach_klick; adb logcat -d -s DiziTV:* | grep -q "Quelle: MP4.*kurz.mp4" && echo "OK Klick mit Zeiger laedt Video" >> $O/result.txt || echo "FEHLT: Klick mit Zeiger" >> $O/result.txt
-go "http://10.0.2.2:8000/gibtsnicht"; sleep 8; shot 44_404; go "https://www.kanald.com.tr/canli-yayin"; sleep 30; shot 45_kanald_live; adb logcat -d -s DiziTV:* > $O/live.txt
+go "http://10.0.2.2:8000/gibtsnicht"; sleep 8; shot 44_404;
 adb shell am start -n $P/.MainActivity -a android.intent.action.MAIN; adb shell input keyevent BACK; sleep 3; shot 46_home
-adb logcat -d -b crash > $O/crash.txt; adb logcat -d | grep -E "ANR in|FATAL EXCEPTION" > $O/anr.txt; cat $O/result.txt
+adb logcat -d -b crash > $O/crash.txt; adb logcat -d | grep -E "ANR in|FATAL EXCEPTION" > $O/anr.txt; go "https://www.kanald.com.tr/canli-yayin"; sleep 30; shot 45_kanald_live; adb logcat -d -s DiziTV:* > $O/live.txt
+cat $O/result.txt
 true

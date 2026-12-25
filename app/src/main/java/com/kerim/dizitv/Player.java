@@ -68,7 +68,7 @@ class Player extends FrameLayout {
   void step2(String t) { stepText = t; h.removeCallbacks(stepTick); stepTick.run(); }
   void buffering(boolean on) { if (load.getVisibility() == VISIBLE) return; clock.setText(on ? "Puffert \u2026" : now()); if (on) top.setVisibility(VISIBLE); else if (over.getVisibility() != VISIBLE) top.setVisibility(GONE); }
   /** Abgelaufene Adresse oder Netzfehler: Video neu suchen und an derselben Stelle weiter. */
-  void again(String why) { save(false); act.store.dropStream(ep()); if (lastPos > 0) startAt = lastPos; if (++retries <= 1) find(); else { stopVideo(); problem("Folge kann nicht abgespielt werden", why); } }
+  void again(String why) { save(false); act.store.dropStream(ep()); if (lastPos > 0) startAt = lastPos; if (++retries <= 1) find(); else { stopVideo(); problem(s.video() ? "Video kann nicht abgespielt werden" : "Folge kann nicht abgespielt werden", why); } }
   void problem(String m, String d) { load.setVisibility(VISIBLE); spin.setVisibility(GONE); loadText.setText(m); loadSub.setText(""); Ui.panel(act, m, d, new String[]{"Nochmal versuchen", s.video() ? "Seite neu scannen" : "Seite anzeigen und dort auf Play tippen", "Zur\u00fcck"}, new Ui.Pick() { public void on(int i) { if (closed) return; if (i == 1 && s.video()) act.scanner(ep().page); else if (i < 2) { retries = 0; open = i == 1; find(); open = false; } else act.back(); } }).setOnCancelListener(new android.content.DialogInterface.OnCancelListener() { public void onCancel(android.content.DialogInterface d2) { if (!closed) act.back(); } }); }
   void seek(int ms) { lastPos = ms; video.seekTo(ms); }
   void resume() { paused = false; video.start(); overlay(true); }

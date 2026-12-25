@@ -1,0 +1,34 @@
+# Einschränkungen in Dizi TV
+
+## Entfernt mit Version 1.6
+
+| Vorher | Jetzt |
+|---|---|
+| Nur Adressen von kanald.com.tr wurden angenommen | Jede HTTP- und HTTPS-Adresse geht in den Scanner |
+| Bereiche wie `canli-yayin`, `diziler`, `programlar`, `haberler` wurden abgelehnt | Sie werden vom Scanner verarbeitet |
+| Im Hintergrund durfte die Seite nur auf kanald.com.tr wechseln | Weiterleitungen, iFrames und Medien sind auf jeder Domain erlaubt |
+| Videos unter 20 Minuten und Livestreams wurden übersprungen | Gilt nur noch bei der automatischen Folgenerkennung von Kanal D |
+| Nur MP4, HLS | Zusätzlich WebM, DASH, SmoothStreaming, MKV, MOV, FLV, AVI, OGG u. a. |
+
+Der Scanner (`Scanner`, `Probe`, `ScanView`) enthält keine Listen erlaubter oder gesperrter Domains und keine Filter
+nach Anbieter, Kategorie, Dauer, Größe oder Auflösung. Es gibt auch keine Sonderbehandlung einzelner Anbieter.
+
+## Nur in der Kanal-D-Serienlogik (`Web`, `Hls`, `Store.slug`)
+
+- Folgen müssen etwa zur angegebenen Länge passen (sonst mindestens 20 Minuten), damit keine Werbung statt der Folge startet.
+- Fragmane und Zusammenfassungen zählen nicht als Folge.
+- Die Einwilligungsabfrage wird nur hier automatisch bestätigt. Auf anderen Seiten entscheidet der Nutzer über „Seite anzeigen“.
+- Kurze Kanal-D-Videos sind über „Nur nach Videos scannen“ erreichbar.
+
+## Technische Grenzen
+
+- **DRM** (Widevine, PlayReady, FairPlay): Die Quelle wird angezeigt, aber nicht abgespielt.
+- **Zugriffsschutz** (HTTP 401/403, Anmeldung, Geosperre): Die Meldung des Servers wird angezeigt.
+- **Blob-Adressen** gelten nur innerhalb der Webseite. Abspielbar ist die HLS-, DASH- oder Videoquelle dahinter, wenn die Seite sie über das Netz lädt.
+- **Direkt erzeugte Streams** (Seite baut das Video selbst aus Einzelteilen, ohne Playlist): nur die Anzahl der Teile ist sichtbar.
+- **Geschlossenes Shadow DOM** und **DRM-Worker** sind für Skripte nicht einsehbar; Netzwerkanfragen werden trotzdem erkannt.
+- **Alte WebView-Versionen** ohne Nachrichtenkanal: In fremden iFrames werden nur Netzwerkanfragen erkannt, nicht die Videoelemente selbst.
+- **Codecs** hängen vom Gerät ab (z. B. AV1 oder HEVC auf älteren Sticks).
+- **Automatisches Starten** klappt nicht auf jeder Seite. Dann „Seite anzeigen“ und mit dem Zeiger starten.
+- Ungültige Zertifikate werden aus Sicherheitsgründen nicht akzeptiert. App-Links (`intent:`, `market:`) kann eine WebView nicht laden.
+- Wartezeiten: 12 s Verbindungsaufbau, 20 s Antwort je Anfrage.
