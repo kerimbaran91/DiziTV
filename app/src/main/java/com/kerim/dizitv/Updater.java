@@ -2,7 +2,7 @@ package com.kerim.dizitv;
 import android.app.*; import android.content.*; import android.content.pm.*; import android.net.Uri; import android.os.*; import android.provider.Settings;
 import java.io.*; import java.net.*; import org.json.*;
 class Updater {
-  static final String REPO = "kerimbaran91/DiziTV"; static final int CODE = 12; static final String NAME = "2.1", ACTION = "com.kerim.dizitv.INSTALL";
+  static final String REPO = "kerimbaran91/DiziTV"; static final int CODE = 13; static final String NAME = "2.2", ACTION = "com.kerim.dizitv.INSTALL";
   static class Rel { int code; String name, url, notes; }
   interface Cb { void result(Rel r, String error); } interface Prog { void at(int percent); void error(String m); }
   static void check(final Cb cb) { Net.POOL.execute(new Runnable() { public void run() { Rel r = null; String err = null;
