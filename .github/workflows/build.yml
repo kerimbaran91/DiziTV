@@ -1,0 +1,50 @@
+name: Build und TV-Test
+on: { push: { branches: [main] }, workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.9" }
+      - name: Build
+        run: |
+          set -o pipefail
+          mkdir -p out-ci
+          gradle assembleRelease --no-daemon 2>&1 | tee out-ci/build.log
+          cp app/build/outputs/apk/release/app-release-unsigned.apk out-ci/unsigned.apk
+          keytool -genkeypair -keystore /tmp/t.jks -storepass android -alias t -keyalg RSA -keysize 2048 -dname CN=t
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1)
+          $BT/zipalign -f 4 out-ci/unsigned.apk /tmp/a.apk
+          $BT/apksigner sign --ks /tmp/t.jks --ks-pass pass:android --out /tmp/test.apk /tmp/a.apk
+      - name: Ergebnis des Builds ablegen
+        if: always()
+        run: |
+          git config --global user.name ci; git config --global user.email ci@example.com
+          echo "${{ github.sha }}" > out-ci/sha.txt; tail -150 out-ci/build.log > out-ci/log.txt || true; rm -f out-ci/build.log
+          rm -rf /tmp/b && mkdir /tmp/b && cp -r out-ci/* /tmp/b && cd /tmp/b && git init -q -b ci-build && git add -A && git commit -qm "build ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-build
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+      - name: Virtueller Android TV
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: android-tv
+          arch: x86
+          profile: tv_1080p
+          ram-size: 2048M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash scripts/uitest.sh
+      - name: Testergebnis ablegen
+        if: always()
+        run: |
+          rm -rf /tmp/u && mkdir -p uit /tmp/u && cp -r uit/* /tmp/u/ || true; echo "${{ github.sha }}" > /tmp/u/sha.txt
+          cd /tmp/u && git init -q -b ci-test && git add -A && git commit -qm "test ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-test

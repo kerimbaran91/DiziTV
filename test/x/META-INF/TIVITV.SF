@@ -1,0 +1,20 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA-256-Digest-Manifest: vP3QgB2I0RHVBFsHG9guzMYzYz8Hlga/PZNwu7eDRL0=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA-256-Digest: Zq6IolS1bzMt26STuMJSuYgLurHKM9m+CrAHsJ+8wz0=
+
+Name: classes.dex
+SHA-256-Digest: 5+c2EhcC3DIYKqcSGw6yVUYLKQ3jUUA1e0j2fvwzaoA=
+
+Name: res/drawable/banner.png
+SHA-256-Digest: 6y6aybU5u31lirZqUsL0G7rKm776P1iwvWDGwVFs6QQ=
+
+Name: res/drawable/icon.png
+SHA-256-Digest: Y0omDAKBpvgahA0BSfb8pqDvge+To/6xMW2UCZqfNso=
+
+Name: resources.arsc
+SHA-256-Digest: cCx3Z5CSpCJeZlpEvUdKAPqSFG1F7I3jv9sjKK+euDk=
+

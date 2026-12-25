@@ -1,0 +1,10 @@
+out/
+test/o/
+*.apk
+*.idsig
+*.jks
+out-ci/
+uit/
+app/build/
+.gradle/
+build/

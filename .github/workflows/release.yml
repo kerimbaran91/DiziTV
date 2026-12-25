@@ -1,0 +1,10 @@
+name: Veroeffentlichen
+on: { push: { branches: [release] } }
+permissions: { contents: write }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release create "v$(cat code.txt)" DiziTV_v*.apk --title "Dizi TV $(cat name.txt)" --notes-file notes.txt --latest --target main
+        env: { GH_TOKEN: "${{ github.token }}" }

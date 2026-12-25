@@ -1,0 +1,95 @@
+package com.kerim.dizitv;
+import android.graphics.drawable.GradientDrawable; import android.os.*; import android.view.*; import android.widget.*;
+import java.text.SimpleDateFormat; import java.util.*;
+/** Vollbildplayer: eine Folge laden, abspielen, Stelle merken, naechste Folge. */
+class Player extends FrameLayout {
+  final MainActivity act; final Series s; int idx, startAt, retries, wanted = -1; boolean prepared, paused, closed; Web web; Vid video; int lastPos, lastDur;
+  final LinearLayout over, buttons; final FrameLayout top, load; final TextView title, time, clock, loadText, loadSub; final SeekBar bar; final ProgressBar spin; final TextView bPlay, bNext;
+  final Handler h = new Handler(Looper.getMainLooper());
+  final Runnable hide = new Runnable() { public void run() { if (video != null && video.isPlaying() && wanted < 0) overlay(false); } };
+  final Runnable commit = new Runnable() { public void run() { if (wanted >= 0 && video != null && prepared) seek(wanted); wanted = -1; poke(); } };
+  final Runnable tick = new Runnable() { public void run() { refresh(); h.postDelayed(this, 500); } };
+  final Runnable saver = new Runnable() { public void run() { save(false); if (prepared && lastPos > startAt + 60000) retries = 0; h.postDelayed(this, 5000); } };
+
+  Player(MainActivity a, Series se, int i, int start) {
+    super(a); act = a; s = se; setBackgroundColor(0xFF000000); setKeepScreenOn(true);
+    top = new FrameLayout(a); top.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xAA000000, 0})); top.setPadding(Ui.dp(32), Ui.dp(18), Ui.dp(32), Ui.dp(30));
+    clock = Ui.tv(a, "", 16, Ui.TXT, true, 1); top.addView(clock, new LayoutParams(-2, -2, Gravity.RIGHT)); addView(top, new LayoutParams(-1, -2, Gravity.TOP));
+    over = Ui.box(a, true); over.setBackground(new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP, new int[]{0xF2050709, 0x99050709, 0})); over.setPadding(Ui.dp(40), Ui.dp(50), Ui.dp(40), Ui.dp(16));
+    title = Ui.tv(a, "", 18, Ui.TXT, true, 1); over.addView(title);
+    bar = new SeekBar(a); bar.setMax(1000); bar.setFocusable(false); bar.setProgressTintList(android.content.res.ColorStateList.valueOf(Ui.ACC)); bar.setThumbTintList(android.content.res.ColorStateList.valueOf(Ui.TXT)); bar.setPadding(Ui.dp(8), Ui.dp(8), Ui.dp(8), Ui.dp(8)); over.addView(bar, Ui.lp(-1, -2, 0, -8, 4, -8, 0));
+    bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() { public void onProgressChanged(SeekBar b, int p, boolean user) { if (user && prepared) { h.removeCallbacks(commit); wanted = (int) ((long) video.getDuration() * p / 1000); time.setText(label(wanted)); } } public void onStartTrackingTouch(SeekBar b) { h.removeCallbacks(hide); } public void onStopTrackingTouch(SeekBar b) { h.post(commit); } });
+    LinearLayout r = Ui.box(a, false); r.setGravity(Gravity.CENTER_VERTICAL); time = Ui.tv(a, "", 14, Ui.TXT, false, 1); r.addView(time, new LinearLayout.LayoutParams(0, -2, 1)); buttons = Ui.box(a, false); r.addView(buttons);
+    bPlay = add("Pause", new Runnable() { public void run() { toggle(); } }); add("Von vorne", new Runnable() { public void run() { if (prepared) { seek(0); resume(); } } }); bNext = add("N\u00e4chste Folge", new Runnable() { public void run() { go(idx + 1); } });
+    over.addView(r, Ui.lp(-1, -2, 0, 0, 2, 0, 0)); addView(over, new LayoutParams(-1, -2, Gravity.BOTTOM));
+    load = new FrameLayout(a); load.setBackgroundColor(0xFF000000); LinearLayout c = Ui.box(a, true); c.setGravity(Gravity.CENTER_HORIZONTAL); spin = new ProgressBar(a); spin.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(Ui.TXT)); c.addView(spin, Ui.dp(48), Ui.dp(48)); loadText = Ui.tv(a, "", 20, Ui.TXT, true, 1); loadSub = Ui.tv(a, "", 14, Ui.MUT, false, 1); loadText.setPadding(0, Ui.dp(18), 0, Ui.dp(4)); loadText.setGravity(Gravity.CENTER); loadSub.setGravity(Gravity.CENTER); loadSub.setMaxLines(3); c.addView(loadText, new LinearLayout.LayoutParams(-2, -2)); c.addView(loadSub, new LinearLayout.LayoutParams(-2, -2)); load.addView(c, new LayoutParams(-2, -2, Gravity.CENTER)); addView(load, -1, -1);
+    setOnClickListener(new OnClickListener() { public void onClick(View v) { if (prepared) { if (over.getVisibility() == VISIBLE) overlay(false); else overlay(true); } } });
+    setFocusable(true); setDefaultHighlight(this); overlay(false); start(i, start); h.postDelayed(saver, 5000);
+  }
+  static void setDefaultHighlight(View v) { if (Build.VERSION.SDK_INT >= 26) try { View.class.getMethod("setDefaultFocusHighlightEnabled", boolean.class).invoke(v, false); } catch (Exception e) { } }
+  TextView add(String t, final Runnable r) { TextView b = Ui.button(act, t, new OnClickListener() { public void onClick(View v) { r.run(); poke(); } }); b.setTextSize(14); b.setPadding(Ui.dp(14), Ui.dp(7), Ui.dp(14), Ui.dp(7)); buttons.addView(b, Ui.lp(-2, -2, 0, 8, 0, 0, 0)); return b; }
+  Ep ep() { return s.eps.get(idx); }
+  void start(int i, int ms) { idx = i; startAt = ms; retries = 0; lastPos = ms; lastDur = act.store.dur(ep()); title.setText(s.name + "  \u00b7  Staffel " + ep().season + "  \u00b7  Folge " + ep().num); bNext.setVisibility(i + 1 < s.eps.size() ? VISIBLE : GONE); find(); }
+  boolean open;
+  void find() {
+    stopVideo(); overlay(false); load.setVisibility(VISIBLE); spin.setVisibility(VISIBLE); loadText.setText("Folge " + ep().num + " wird geladen \u2026"); stepAt = SystemClock.elapsedRealtime(); requestFocus();
+    if (web != null) { web.close(); web = null; } final int my = ++search; final String[] c = open || retries > 0 ? null : act.store.stream(ep());
+    if (c == null) { search(my); return; } if (act.fresh(ep())) { play(c[0], Web.headers(c[0], c[1])); return; }
+    step2("Gemerkte Adresse wird gepr\u00fcft"); act.verify(ep(), c, new MainActivity.Ok() { public void on(boolean ok) { if (closed || search != my) return; search++; if (ok) play(c[0], Web.headers(c[0], c[1])); else { act.store.dropStream(ep()); search(++search); } } });
+  }
+  int search;
+  void search(final int my) {
+    Web w = open ? null : act.takePre(ep()); boolean run = w != null; if (w == null) w = new Web(act, act.webHost); else stepAt = w.t0; final Web f = w; web = w; w.open = open;
+    Web.PlayCb cb = new Web.PlayCb() { public void step(String t) { if (!closed && web == f) step2(t); } public void ready(String u, Map<String,String> hd) { if (closed || web != f) return; web = null; act.store.putStream(ep(), u, hd.get("User-Agent")); play(u, hd); } public void error(String m, String d) { if (closed || web != f) return; web = null; problem(m, d); } };
+    if (run) w.adopt(cb); else w.resolve(ep(), cb);
+  }
+  void play(String u, Map<String,String> hd) {
+    step2("Player startet"); prepared = false; paused = false; final Vid[] me = new Vid[1];
+    final Vid v = new Vid(act, u, hd, startAt, new Vid.Cb() {
+      public void ready() { if (video != me[0] || closed) return; prepared = true; lastDur = video.getDuration(); android.util.Log.i("DiziTV", "bereit nach " + (SystemClock.elapsedRealtime() - stepAt) + " ms, Laenge " + lastDur); h.postDelayed(new Runnable() { public void run() { if (video == me[0] && prepared && !closed) load.setVisibility(GONE); } }, 4000); overlay(true); }
+      public void picture() { if (video != me[0] || closed) return; android.util.Log.i("DiziTV", "erstes Bild nach " + (SystemClock.elapsedRealtime() - stepAt) + " ms"); load.setVisibility(GONE); }
+      public void buffering(boolean on) { if (video == me[0] && !closed) Player.this.buffering(on); }
+      public void error(String m) { if (video != me[0] || closed) return; android.util.Log.w("DiziTV", "Player-Fehler " + m); again("Player-Fehler: " + m); }
+      public void ended() { if (video != me[0] || closed) return; if (lastDur > 0 && lastPos < lastDur - 180000) { again("Verbindung unterbrochen"); return; } act.store.setPos(s, ep(), 0, Math.max(1, lastDur), true); if (idx + 1 < s.eps.size()) { prepared = false; start(idx + 1, 0); } else act.back(); }
+    });
+    me[0] = v; video = v; addView(v, 0, new LayoutParams(-1, -1)); h.postDelayed(new Runnable() { public void run() { if (video == v && !prepared && !closed) again("Keine Antwort vom Videoserver"); } }, 30000);
+  }
+  String stepText = ""; long stepAt;
+  final Runnable stepTick = new Runnable() { public void run() { if (load.getVisibility() != VISIBLE || spin.getVisibility() != VISIBLE) return; loadSub.setText((startAt > 0 ? "Weiter ab " + Ui.time(startAt) + "  \u00b7  " : "") + stepText + " \u2026 " + (SystemClock.elapsedRealtime() - stepAt) / 1000 + " s"); h.postDelayed(this, 1000); } };
+  void step2(String t) { stepText = t; h.removeCallbacks(stepTick); stepTick.run(); }
+  void buffering(boolean on) { if (load.getVisibility() == VISIBLE) return; clock.setText(on ? "Puffert \u2026" : now()); if (on) top.setVisibility(VISIBLE); else if (over.getVisibility() != VISIBLE) top.setVisibility(GONE); }
+  /** Abgelaufene Adresse oder Netzfehler: Video neu suchen und an derselben Stelle weiter. */
+  void again(String why) { save(false); act.store.dropStream(ep()); if (lastPos > 0) startAt = lastPos; if (++retries <= 1) find(); else { stopVideo(); problem("Folge kann nicht abgespielt werden", why); } }
+  void problem(String m, String d) { load.setVisibility(VISIBLE); spin.setVisibility(GONE); loadText.setText(m); loadSub.setText(""); Ui.panel(act, m, d, new String[]{"Nochmal versuchen", "Seite anzeigen und dort auf Play tippen", "Zur\u00fcck"}, new Ui.Pick() { public void on(int i) { if (closed) return; if (i < 2) { retries = 0; open = i == 1; find(); open = false; } else act.back(); } }).setOnCancelListener(new android.content.DialogInterface.OnCancelListener() { public void onCancel(android.content.DialogInterface d2) { if (!closed) act.back(); } }); }
+  void seek(int ms) { lastPos = ms; video.seekTo(ms); }
+  void resume() { paused = false; video.start(); overlay(true); }
+  void toggle() { if (!prepared) return; if (video.isPlaying()) { video.pause(); paused = true; save(false); overlay(true); } else resume(); }
+  void go(int i) { if (i >= s.eps.size()) return; save(false); start(i, act.store.startPos(s.eps.get(i))); }
+  void save(boolean end) { if (video != null && prepared && load.getVisibility() != VISIBLE) { int p = video.getCurrentPosition(); if (p > 0) { lastPos = p; act.store.setPos(s, ep(), p, video.getDuration(), end); } } }
+  String now() { return new SimpleDateFormat("EE, d. MMM  HH:mm", Locale.GERMANY).format(new Date()); }
+  String label(int p) { return Ui.time(p) + " / " + Ui.time(video == null ? 0 : video.getDuration()); }
+  void refresh() { if (video == null || !prepared) return; int d = video.getDuration(), p = wanted >= 0 ? wanted : video.getCurrentPosition(); bar.setProgress(d > 0 ? (int) ((long) p * 1000 / d) : 0); time.setText(label(p)); bPlay.setText(video.isPlaying() ? "Pause" : "Abspielen"); }
+  void overlay(boolean on) { over.setVisibility(on ? VISIBLE : GONE); top.setVisibility(on ? VISIBLE : GONE); h.removeCallbacks(tick); if (on) { clock.setText(now()); h.post(tick); poke(); } else requestFocus(); }
+  void poke() { h.removeCallbacks(hide); h.postDelayed(hide, 5000); }
+  void step(int dir, int rep) { if (!prepared) return; int st = rep < 3 ? 10000 : rep < 10 ? 30000 : rep < 25 ? 60000 : 300000, from = wanted >= 0 ? wanted : video.getCurrentPosition(); wanted = Math.max(0, Math.min(from + dir * st, video.getDuration() - 5000)); if (over.getVisibility() != VISIBLE) overlay(true); refresh(); h.removeCallbacks(commit); h.postDelayed(commit, 700); poke(); }
+  boolean inButtons() { return buttons.hasFocus(); }
+  boolean key(KeyEvent e) {
+    int k = e.getKeyCode(); boolean dn = e.getAction() == KeyEvent.ACTION_DOWN, first = dn && e.getRepeatCount() == 0; if (k == KeyEvent.KEYCODE_BACK || !prepared) return k == KeyEvent.KEYCODE_DPAD_CENTER; poke();
+    switch (k) {
+      case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE: if (first) toggle(); return true;
+      case KeyEvent.KEYCODE_MEDIA_PLAY: if (first && !video.isPlaying()) toggle(); return true;
+      case KeyEvent.KEYCODE_MEDIA_PAUSE: if (first && video.isPlaying()) toggle(); return true;
+      case KeyEvent.KEYCODE_MEDIA_NEXT: if (first) go(idx + 1); return true;
+      case KeyEvent.KEYCODE_MEDIA_REWIND: if (dn) step(-1, e.getRepeatCount()); return true;
+      case KeyEvent.KEYCODE_MEDIA_FAST_FORWARD: if (dn) step(1, e.getRepeatCount()); return true;
+      case KeyEvent.KEYCODE_DPAD_LEFT: case KeyEvent.KEYCODE_DPAD_RIGHT: if (inButtons()) return false; if (dn) step(k == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1, e.getRepeatCount()); return true;
+      case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: if (inButtons()) return false; if (first) { if (wanted >= 0) { h.removeCallbacks(commit); commit.run(); } else toggle(); } return true;
+      case KeyEvent.KEYCODE_DPAD_DOWN: if (first) { if (over.getVisibility() != VISIBLE) overlay(true); else buttons.getChildAt(0).requestFocus(); } return true;
+      case KeyEvent.KEYCODE_DPAD_UP: if (first) { if (over.getVisibility() != VISIBLE) overlay(true); else requestFocus(); } return true;
+    } return false;
+  }
+  /** true = nur die Einblendung geschlossen */
+  boolean back() { if (prepared && over.getVisibility() == VISIBLE && video.isPlaying()) { overlay(false); return true; } return false; }
+  void stopVideo() { prepared = false; wanted = -1; h.removeCallbacks(commit); if (video != null) { Vid v = video; video = null; try { v.stopPlayback(); } catch (Exception e) { } removeView(v); } }
+  void close() { save(false); closed = true; h.removeCallbacksAndMessages(null); if (web != null) { web.close(); web = null; } stopVideo(); }
+}
