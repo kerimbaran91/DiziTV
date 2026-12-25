@@ -41,7 +41,7 @@ class Store {
   /** Position in ms sichern; die letzten zwei Minuten zaehlen als fertig gesehen. */
   void setPos(Series s, Ep e, int pos, int dur, boolean ended) {
     if (dur <= 0) return;
-    try { boolean f = ended || (dur > 600000 && dur - pos < 120000); prog.put(e.url, new JSONObject().put("p", ended ? 0 : pos).put("d", dur).put("f", f)); } catch (JSONException x) { }
+    try { boolean f = ended || (dur > 600000 && dur - pos < 120000) || dur - pos < 3000; prog.put(e.url, new JSONObject().put("p", ended ? 0 : pos).put("d", dur).put("f", f)); } catch (JSONException x) { }
     p.edit().putString("progress", prog.toString()).apply(); long now = System.currentTimeMillis(); boolean fresh = !e.url.equals(s.last) || now - s.lastAt > 60000; if (fresh) { s.last = e.url; s.lastAt = now; save(); }
   }
   /** Livestreams haben keine Stelle zum Merken, erscheinen aber im Verlauf. */
