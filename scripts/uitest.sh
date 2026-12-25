@@ -52,6 +52,11 @@ k BACK BACK; sleep 2; shot 65_zurueck; k DPAD_DOWN DPAD_LEFT DPAD_DOWN; shot 66_
 go "$S/zahlen"; fertig 50 "Nur Zahlen" 60; shot 67_zahlen
 go "$S/knoepfe"; fertig 6 "Knoepfe ohne Adresse" 60; shot 68_knoepfe; adb logcat -c; k DPAD_DOWN DPAD_RIGHT DPAD_CENTER; nimm "Knopf-Folge getestet"; chk "Test: .*n=2" "Knopf fuehrt zur richtigen Folge"; k BACK; sleep 2
 go "$S/reiter"; fertig 9 "Staffelknoepfe" 60; shot 69_reiter; k DPAD_DOWN DPAD_LEFT DPAD_DOWN DPAD_CENTER; shot 70_reiter2; adb logcat -c; k DPAD_RIGHT DPAD_CENTER; nimm "Folge aus Staffel 2 getestet"; chk "Test: .*n=s2e2" "Richtige Staffel und Folge"; k BACK; sleep 2
+go "$S/st1"; fertig 16 "Staffel 1 2 3 4 und Episoden (Links)" 60; shot 79_staffelzahlen
+go "$S/st2"; fertig 16 "Staffel 1 2 3 4 und Episoden (Text davor)" 60
+go "$S/st3"; fertig 16 "Staffel 1 2 3 4 und Episoden (Knoepfe)" 70
+go "$S/st4"; fertig 16 "Staffeln untereinander mit Zahlen" 60
+go "$S/st5"; fertig 19 "Staffelleiste ohne Beschriftung" 60
 go "$S/start"; fertig 50 "Startseite fuehrt zur Uebersicht" 60
 go "$S/bloecke"; fertig 10 "Staffelbloecke" 60
 go "$S/unklar"; sleep 15; shot 71_unklar; nicht "Folgen einlesen" "Unklare Liste nicht automatisch"; k DPAD_DOWN DPAD_CENTER; fertig 4 "Auswahl von Hand" 30; shot 72_vonhand

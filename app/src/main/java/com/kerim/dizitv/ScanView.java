@@ -2,7 +2,7 @@ package com.kerim.dizitv;
 import android.net.Uri; import android.os.*; import android.view.*; import android.widget.*; import java.util.*;
 /** Quellenliste des universellen Scanners. */
 class ScanView extends LinearLayout {
-  final MainActivity act; final Scanner sc; final LinearLayout rows; final TextView title, state, show, without; private String focus = ""; private boolean moved; View good;
+  final MainActivity act; final Scanner sc; final LinearLayout rows; final TextView title, state, show, without; private String focus = ""; private boolean moved; private final long born = SystemClock.elapsedRealtime() + 300; View good;
   ScanView(MainActivity a, Scanner s) {
     super(a); act = a; sc = s; setOrientation(VERTICAL); setPadding(Ui.dp(42), Ui.dp(20), Ui.dp(42), 0); title = Ui.tv(a, "", 24, Ui.TXT, true, 1); addView(title); state = Ui.tv(a, "", 14, Ui.MUT, false, 3); state.setPadding(0, Ui.dp(4), 0, 0); addView(state);
     LinearLayout b = Ui.box(a, false); show = Ui.button(a, "Seite anzeigen", v -> act.openPage()); b.addView(show, Ui.lp(-2, -2, 0, 0, 0, 10, 0)); b.addView(Ui.button(a, "Neu scannen", v -> act.again(sc, act.blockAds())), Ui.lp(-2, -2, 0, 0, 0, 10, 0)); b.addView(Ui.button(a, sc.block ? "Werbeblocker: An" : "Werbeblocker: Aus", v -> act.toggleAds(sc)));  without = Ui.button(a, "Ohne Werbeblocker neu scannen", v -> act.again(sc, false)); without.setVisibility(GONE); b.addView(without, Ui.lp(-2, -2, 0, 10, 0, 0, 0)); addView(b, Ui.lp(-1, -2, 0, 0, 12, 0, 10));
@@ -15,7 +15,7 @@ class ScanView extends LinearLayout {
     if (sc.pageError.length() > 0) b.append("\n").append(sc.pageError); else if (sc.eps != null && sc.eps.note.length() > 0) b.append("\n").append(sc.eps.note); else if (n == 0 && t > 12 && (sc.eps == null || sc.eps.offer() == null)) b.append("\nNoch kein Video. Manche Seiten laden es erst nach einem Klick: \u201eSeite anzeigen\u201c w\u00e4hlen und dort starten."); state.setText(b); show.setVisibility(sc.closed ? GONE : VISIBLE);
   }
   void update() {
-    head(); View f = findFocus(); String old = f != null && f.getTag() instanceof String ? (String) f.getTag() : ""; if (old.length() > 0) moved = true; rows.removeAllViews(); View again = null, first = null; final Folgen fo = sc.eps;
+    head(); View f = findFocus(); String old = f != null && f.getTag() instanceof String ? (String) f.getTag() : ""; if (act.keyAt > born) moved = true; if (!moved && f != null) old = ""; rows.removeAllViews(); View again = null, first = null; final Folgen fo = sc.eps;
     if (fo != null && sc.forE == null && !sc.closed) { String[] t = fo.offer(); if (t != null) { first = row("eps", t[0], t[1], fo.running ? fo::finish : () -> fo.start("")); if (old.equals("eps")) again = first; } }
     for (final Probe.Src s : sc.options()) {
       LinearLayout r = Ui.box(act, true); r.setBackground(Ui.bg(Ui.SEL, Ui.NAV, 8)); r.setPadding(Ui.dp(16), Ui.dp(9), Ui.dp(16), Ui.dp(9)); r.setTag(s.kind == Probe.BOTH ? "paar" + s.url : s.url); String d = s.live ? "LIVE" : s.secs > 0 ? Ui.time((int) (s.secs * 1000)) : "", res = s.res(), z = s.kind == Probe.FILE ? Probe.size(s.size) : "";
@@ -23,7 +23,7 @@ class ScanView extends LinearLayout {
       act.click(r, () -> { if (s.ok) act.test(sc, s); else details(s); }, () -> details(s)); rows.addView(r, Ui.lp(-1, -2, 0, 0, 0, 0, 6)); if (old.equals(r.getTag())) again = r; if (first == null && s.ok && !s.ad) first = r;
     }
     if (fo != null && sc.forE == null && !sc.closed && !fo.running) for (final String[] g : fo.maybe()) { View r = row("g:" + g[0], g[1], g[2], () -> fo.start(g[0])); if (old.equals("g:" + g[0])) again = r; }
-    good = first; if (again != null) again.requestFocus(); else if (old.length() > 0) show.requestFocus(); else if (first != null && !moved && show.isFocused()) { moved = true; first.requestFocus(); }
+    good = first; if (again != null) again.requestFocus(); else if (old.length() > 0) show.requestFocus(); else if (first != null && !moved) first.requestFocus(); // bis zur ersten Taste ist immer die beste Quelle markiert
   }
   private View row(String tag, String a, String b, Runnable go) { LinearLayout r = Ui.box(act, true); r.setBackground(Ui.bg(Ui.SEL, Ui.NAV, 8)); r.setPadding(Ui.dp(16), Ui.dp(9), Ui.dp(16), Ui.dp(9)); r.setTag(tag); TextView t = Ui.tv(act, a, 16, Ui.TXT, true, 1), u = Ui.tv(act, b, 13, Ui.MUT, false, 2); t.setTextColor(Ui.col(Ui.TXT, false)); u.setTextColor(Ui.col(Ui.MUT, false)); t.setDuplicateParentStateEnabled(true); u.setDuplicateParentStateEnabled(true); r.addView(t); r.addView(u); act.click(r, go, null); rows.addView(r, Ui.lp(-1, -2, 0, 0, 0, 0, 6)); return r; }
   static String address(Probe.Src s) { Uri x = Uri.parse(s.url); String p = String.valueOf(x.getPath()); if (p.length() > 46) p = "\u2026" + p.substring(p.length() - 46); return x.getHost() + p; }

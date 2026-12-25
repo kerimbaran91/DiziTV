@@ -149,7 +149,7 @@ public class MainActivity extends Activity {
     stopScanner(); scanner = null; store.put(s); toast(o == null ? neu + " Folgen hinzugef\u00fcgt" : neu > 0 ? neu + " neue Folgen" : "Alles aktuell"); focusId = s.id; fromHistory = false; season = 0; detail(s);
   }
   /** Quelle zur Probe abspielen. Die Seite bleibt dabei geladen, damit weiter getestet werden kann. */
-  Scanner give; Probe.Src testSrc; int testFrom;
+  long keyAt; Scanner give; Probe.Src testSrc; int testFrom;
   void test(Scanner sc, Probe.Src x) {
     Series s = sc.forS; Ep e = sc.forE; if (e == null) { s = new Series(); s.id = "v" + Integer.toHexString(sc.page.hashCode()); Series o = store.get(s.id); s.name = sc.title.length() > 0 ? sc.title : host(sc.page); s.img = sc.img; e = new Ep(); e.url = s.id; e.page = sc.page; e.title = s.name; e.img = sc.img; e.num = 1; e.dur = x.live ? "LIVE" : x.secs > 0 ? Ui.time((int) (x.secs * 1000)) : ""; s.eps.add(e); testFrom = o == null ? 0 : store.startPos(e); }
     if (sc.open) sc.show(false); give = sc; testSrc = x; launch(s, s.eps.indexOf(e), testFrom);
@@ -195,7 +195,7 @@ public class MainActivity extends Activity {
   // ---------------- Tasten und Lebenslauf ----------------
   void back() { if (screen == SCANNER) { if (scanner.hideCustom()) return; if (scanner.open) { scanner.show(false); scanView.update(); focus(scanView.good != null ? scanView.good : scanView.show); return; } Series fs = scanner.forS; stopScanner(); scanner = null; if (fs != null && fs.web()) { season = 0; detail(fs); } else after(); return; } if (screen == PLAY && player != null && player.test) { Scanner sc = player.tsc; closePlayer(); if (sc.web != null) sc.hush(false); scanner = sc; showScanner(); return; } if (screen == PLAY && cur != null && cur.video()) { closePlayer(); if (scanner != null && scanner.page.equals(cur.eps.get(0).page)) showScanner(); else home(); return; } if (screen == PLAY) { closePlayer(); season = 0; detail(cur); } else if (screen == DETAIL) home(); else if (screen == SCAN) { cancelScan(); after(); } else if (screen == ADD && !store.all.isEmpty()) home(); else finish(); }
   @Override public void onBackPressed() { if (screen == PLAY && player != null && player.back()) return; back(); }
-  @Override public boolean dispatchKeyEvent(KeyEvent e) { if (screen == SCANNER && scanner != null && scanner.key(e)) return true; if (screen == PLAY && player != null && player.key(e)) return true; return super.dispatchKeyEvent(e); }
+  @Override public boolean dispatchKeyEvent(KeyEvent e) { if (e.getAction() == KeyEvent.ACTION_DOWN) keyAt = SystemClock.elapsedRealtime(); if (screen == SCANNER && scanner != null && scanner.key(e)) return true; if (screen == PLAY && player != null && player.key(e)) return true; return super.dispatchKeyEvent(e); }
   @Override protected void onResume() { super.onResume(); visible = true; h.removeCallbacks(poller); h.postDelayed(poller, 500); }
   @Override protected void onPause() { super.onPause(); visible = false; h.removeCallbacks(poller); if (player != null) player.save(false); }
   @Override protected void onStop() { super.onStop(); cancelPre(); if (screen == PLAY) back(); if (screen == SCANNER) { stopScanner(); scanView.update(); } }

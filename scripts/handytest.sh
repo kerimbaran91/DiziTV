@@ -16,7 +16,7 @@ adb install -r /tmp/test.apk; adb logcat -G 8M; adb shell settings put global wi
 adb shell am start -n $P/.MainActivity; sleep 12; shot 01_start; gr; tipp x > /dev/null 2>&1; adb root > /dev/null; sleep 4; adb shell am force-stop $P; adb shell "sed -i 's#</map>#<boolean name=\"debug\" value=\"true\" /></map>#' /data/data/$P/shared_prefs/dizi.xml"
 sendung "http://10.0.2.2:8000/nur/lang.mp4"; nimm; chk "Quelle gewaehlt" "Einzelnes Video getestet und gewaehlt"; dreh quer; sleep 7; shot 02_quer
 for v in kalt warm warm2; do # erster Versuch nach frischem Start der App, einmal mit kaltem und danach mit warmem Testwerkzeug
-  adb shell am force-stop $P; sendung "http://10.0.2.2:8000/nur/lang.mp4"; nimm; sleep 6; gr; adb logcat -c; mal 78 45 2; sleep 2; echo "Erster Doppeltipp $v ($W): $(lg | grep -oE "Tipp bei .*|Doppeltipp .*" | tr '\n' ' ')" >> $O/erster.txt
+  adb shell am force-stop $P; adb shell am start -n $P/.MainActivity > /dev/null; sleep 7; sendung "http://10.0.2.2:8000/nur/lang.mp4"; nimm; sleep 6; gr; adb logcat -c; mal 78 45 2; sleep 2; echo "Erster Doppeltipp $v ($W): $(lg | grep -oE "Tipp bei .*|Doppeltipp .*" | tr '\n' ' ')" >> $O/erster.txt
 done
 adb logcat -c; mal 78 45 2; sleep 2; chk "Doppeltipp +10 Sekunden" "Rechts doppelt = +10"
 adb logcat -c; mal 78 45 4; shot 03_vor; sleep 2; chk "Doppeltipp +30 Sekunden" "Vier Tipps = +30"; lg | grep Doppel >> $O/gesten.txt
