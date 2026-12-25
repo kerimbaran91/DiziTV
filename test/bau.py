@@ -16,5 +16,5 @@ with P() as p:
             while i<len(L):
                 o=L[i];i+=1
                 if o['t']=='tap':n+=1;g.mouse.click(o['x']*900,o['y']*500)
-                if o['t'] in('el','net') and ('lang' in o.get('u','') or 'strom' in o.get('u','')) or k in('nurseite','worker') and o['t']=='el' and o.get('pl'):hit=o;break
+                if o['t'] in('el','net') and ('lang' in o.get('u','') or 'strom' in o.get('u','') or 'x.m3u8' in o.get('u','')) or k in('nurseite','worker','einmal','stumm','stummklick','werbungdann') and o['t']=='el' and o.get('pl'):hit=o;break
         print('%-12s'%k,(hit['z'],hit['t'],hit['u'][-22:],'Text' if hit.get('b') else '') if hit else 'NICHT GEFUNDEN','Beruehrungen',n,'' if hit else [(o['t'],o.get('u','')[-20:]) for o in L][-6:]);g.close()

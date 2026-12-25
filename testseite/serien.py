@@ -40,3 +40,13 @@ BAU={
 'nurseite':'<video id=v style="width:300px;height:170px"></video><button class="play-button" onclick="v.play()">P</button><script>var m=new MediaSource();v.src=URL.createObjectURL(m);m.onsourceopen=()=>{var b=m.addSourceBuffer(\'video/webm; codecs="vp9"\');fetch("/geheim").then(r=>r.arrayBuffer()).then(a=>{var q=new Uint8Array(a);for(var i=0;i<q.length;i++)q[i]^=90;b.appendBuffer(q);b.addEventListener("updateend",()=>m.endOfStream(),{once:true})})}</script>',
 'origin':'<script>fetch("http://"+location.hostname+":8000/nurmitorigin/strom").then(r=>r.text())</script>',
 }
+# Die Seite spielt selbst (Media Source, im Netz verschluesselt), der gefundene Stream ist fuer die App aber unbrauchbar
+SELBST='<div id=k></div><script>function selbst(){k.innerHTML="<video id=v autoplay></video>";var m=new MediaSource();v.src=URL.createObjectURL(m);m.onsourceopen=()=>{var b=m.addSourceBuffer(\'video/webm; codecs="vp9"\');fetch("/geheim").then(r=>r.arrayBuffer()).then(a=>{var q=new Uint8Array(a);for(var i=0;i<q.length;i++)q[i]^=90;b.appendBuffer(q)})}}</script>'
+BAU.update({
+'einmal':SELBST+'<script>fetch("/einmal/"+Math.random()+"/x.m3u8").then(r=>r.text()).then(selbst)</script>',
+'stumm':SELBST+'<script>fetch("/stummliste/x.m3u8").then(r=>r.text()).then(selbst)</script>',
+'stummklick':SELBST+'<button class="play-button" onclick="this.remove();fetch(\'/stummliste/x.m3u8\').then(r=>r.text()).then(selbst)">P</button>',
+'tropf':'<script>fetch("/tropfliste/x.m3u8").then(r=>r.text())</script>',
+'referer':'<script>fetch("/refliste/x.m3u8").then(r=>r.text())</script>',
+'werbungdann':SELBST+'<div id=w class="preroll"><video autoplay src=/zehn.mp4 id=z></video></div><script>z.onended=()=>{w.remove();selbst()}</script>',
+})

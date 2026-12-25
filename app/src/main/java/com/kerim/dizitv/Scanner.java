@@ -26,6 +26,9 @@ class Scanner {
     web.setWebChromeClient(new WebChromeClient() {
       /** Neue Fenster: Adresse erst ansehen, dann entscheiden. Ohne Werbeblocker laedt die sichtbare Seite sie direkt. */
       @Override public boolean onCreateWindow(WebView v, boolean dialog, boolean gesture, Message m) { if (v != web) return false; final WebView t = new WebView(act); final boolean[] done = {false}; t.setWebViewClient(new WebViewClient() { private void got(String u) { if (done[0] || u == null || u.startsWith("about:")) return; done[0] = true; Net.UI.post(() -> { t.stopLoading(); t.destroy(); }); window(u); } @Override public boolean shouldOverrideUrlLoading(WebView x, WebResourceRequest q) { got(q.getUrl().toString()); return true; } @Override public void onPageStarted(WebView x, String u, Bitmap f) { got(u); } }); ((WebView.WebViewTransport) m.obj).setWebView(t); m.sendToTarget(); return true; }
+      // Vollbildknopf der Webseite (nur bei "Seite anzeigen")
+      @Override public void onShowCustomView(View v, CustomViewCallback c) { if (!open) { c.onCustomViewHidden(); return; } hideCustom(); custom = v; customCb = c; v.setBackgroundColor(0xFF000000); host.addView(v, -1, -1); }
+      @Override public void onHideCustomView() { hideCustom(); }
       @Override public boolean onJsAlert(WebView v, String u, String m, JsResult r) { if (open) return false; r.cancel(); return true; } @Override public boolean onJsConfirm(WebView v, String u, String m, JsResult r) { if (open) return false; r.cancel(); return true; } });
     web.setWebViewClient(new WebViewClient() {
       @Override public void onPageStarted(WebView v, String u, Bitmap f) { if (v != web) return; now = u; tr.once("Seite antwortet"); for (Iterator<El> i = els.values().iterator(); i.hasNext();) if (SystemClock.elapsedRealtime() - i.next().seen > 1500) i.remove(); if (eps != null) eps.moved(); if (!early) { v.evaluateJavascript(Js.SCAN, null); v.evaluateJavascript(Js.EPS, null); if (block) v.evaluateJavascript(clean, null); } }
@@ -41,6 +44,8 @@ class Scanner {
     if (Build.VERSION.SDK_INT >= 24) ServiceWorkerController.getInstance().setServiceWorkerClient(new ServiceWorkerClient() { @Override public WebResourceResponse shouldInterceptRequest(WebResourceRequest q) { return request(q); } });
     Web.quiet(act, true); show(false); tr.at("Seitenaufruf"); web.loadUrl(page); if (!messages) poll();
   }
+  private View custom; private WebChromeClient.CustomViewCallback customCb;
+  boolean hideCustom() { if (custom == null) return false; View v = custom; WebChromeClient.CustomViewCallback c = customCb; custom = null; customCb = null; host.removeView(v); try { c.onCustomViewHidden(); } catch (Throwable e) { } return true; }
   /** Seite sichtbar machen (mit Zeiger fuer die Fernbedienung) oder unsichtbar weiterlaufen lassen. */
   void show(boolean on) {
     if (web == null) return; open = on; host.show(on); if (web.getParent() != null) host.removeView(web); if (cursor != null) { host.removeView(cursor); cursor = null; }
@@ -51,7 +56,7 @@ class Scanner {
   /** Fuer sehr alte WebViews ohne Nachrichtenkanal: nur das Hauptdokument, dazu wie immer alle Netzwerkanfragen. */
   private void poll() { Net.UI.postDelayed(() -> { if (web == null) return; web.evaluateJavascript("(function(){var q=window.__dzq||[];window.__dzq&&(window.__dzq.length=0);return JSON.stringify(q);})()", v -> { try { JSONArray a = new JSONArray((String) new JSONTokener(v).nextValue()); for (int i = 0; i < a.length(); i++) { JSONObject o = a.getJSONObject(i); if (o.optString("t").equals("eps")) { if (eps != null) eps.report(o, null); } else report(o); } } catch (Exception e) { } }); poll(); }, 1000); }
   /** Seite beenden, Liste behalten. */
-  void stop() { if (closed) return; closed = true; open = false; Net.UI.removeCallbacks(judge); Net.UI.removeCallbacks(deep); if (eps != null) eps.stop(); host.show(false); if (cursor != null) { host.removeView(cursor); cursor = null; } if (web != null) { WebView w = web; web = null; w.stopLoading(); if (w.getParent() != null) ((ViewGroup) w.getParent()).removeView(w); w.destroy(); } Web.quiet(act, false); }
+  void stop() { if (closed) return; hideCustom(); closed = true; open = false; Net.UI.removeCallbacks(judge); Net.UI.removeCallbacks(deep); if (eps != null) eps.stop(); host.show(false); if (cursor != null) { host.removeView(cursor); cursor = null; } if (web != null) { WebView w = web; web = null; w.stopLoading(); if (w.getParent() != null) ((ViewGroup) w.getParent()).removeView(w); w.destroy(); } Web.quiet(act, false); }
 
   /** Hauptseite soll wechseln. true = nicht wechseln. Umleitungen beim ersten Laden und Wechsel innerhalb derselben Webseite sind frei. */
   private boolean leave(String u) {
@@ -89,7 +94,9 @@ class Scanner {
   private boolean tapped() { return SystemClock.elapsedRealtime() - lastTap < 3000; }
   /** Spielt die Seite ein Video, dessen Quelle noch unbekannt ist (Media Source)? */
   private El hidden() { if (direct()) return null; El b = null; for (El e : els.values()) if (!e.bg && !e.ad && (e.playing || mse) && (b == null || e.area > b.area)) b = e; return b; }
-  private boolean direct() { for (Probe.Src s : all.values()) if (s.ok && !s.failed && !s.ad) return true; return false; }
+  private boolean direct() { for (Probe.Src s : all.values()) if (s.ok && !s.failed && !s.ad && !side(s)) return true; return false; }
+  /** Vorspann, Hintergrund oder schon zu Ende: nicht das eigentliche Video. */
+  private static boolean side(Probe.Src s) { return s.adlike || s.ended || s.bg; }
   private boolean waiting() { for (Probe.Src s : all.values()) if (s.checking && !s.failed && s.kind != Probe.BLOB) return true; return false; }
   /** Die Seite spielt, aber keine Adresse ist erkennbar (etwa weil ein Worker laedt): bisher unbekannte Anfragen einmal am Inhalt pruefen. */
   private final Runnable deep = new Runnable() { public void run() { if (web == null || hidden() == null) return; int n = 0; while (!unknown.isEmpty() && n < 8) { final String u = unknown.poll(); String p = u.indexOf('?') > 0 ? u.substring(0, u.indexOf('?')) : u, dir = p.substring(0, p.lastIndexOf('/') + 1) + "#" + p.substring(p.lastIndexOf('/') + 1).replaceAll("\\d+", "9"); if (tested.size() > 120 || !tested.add(dir)) continue; n++; final Probe.Src s = new Probe.Src(); s.url = u; CHECK.execute(() -> { Probe.check(s, headers(s), true); Net.UI.post(() -> { if (web != null && s.ok && !Probe.part(s.url, s.mime)) { tr.once("Quelle am Inhalt erkannt"); Probe.Src x = add(s.url, s.mime, "Inhaltspr\u00fcfung", "", "", 0, 0, 0, null); if (x != null && !x.ok) { x.tries = 1; x.checking = false; x.checked = true; x.kind = s.kind; x.ok = true; x.media = true; x.container = s.container; x.size = s.size; x.sizes.addAll(s.sizes); x.live = s.live; log(x); wake(); } } }); }); } if (!unknown.isEmpty()) Net.UI.postDelayed(this, 300); } };
@@ -114,18 +121,22 @@ class Scanner {
   /** Ist die Quelle eindeutig, also ohne aehnlich gute andere? (Fuer das direkte Abspielen aus der Quellenliste.) */
   boolean alone(Probe.Src s) { for (Probe.Src x : all.values()) if (x != s && !x.ad && !x.failed && x.kind != Probe.BLOB && x.media && (x.ok ? score(x, false) > score(s, false) - 15 : !x.checked && x.kind != Probe.UNKNOWN)) return false; return !doubt(s); }
   /** Bewertet nach jedem Ereignis neu und uebergibt sofort, sobald ein klarer Treffer da ist. */
+  boolean pageFirst, pageTried; private long pageFrom = SystemClock.elapsedRealtime(), pageWait = 12000;
   final Runnable judge = new Runnable() { public void run() {
     if (closed || fired || hit == null) return; Net.UI.removeCallbacks(this); long t = SystemClock.elapsedRealtime(); Probe.Src s = pick();
-    if (s != null) { if (firstOk == 0) firstOk = t; long wait = doubt(s) ? 5000 - (t - firstOk) : s.kind == Probe.FILE && !s.el ? 1200 - (t - s.born) : 0; if (wait <= 0) { fired = true; tr.at("Hauptvideo gew\u00e4hlt: " + s.type() + ", " + s.how + ", " + score(s) + " Punkte"); hit.on(s); } else Net.UI.postDelayed(this, wait); return; }
-    El e = null; for (El x : els.values()) if (!x.bg && !x.ad && (x.playing || encrypted) && (e == null || x.area > e.area)) e = x; if (e == null || web2 == null || !messages) return; Net.UI.removeCallbacks(deep); Net.UI.post(deep); long wait = (encrypted ? 300 : 2500) - (t - e.since); if (wait > 0 || waiting() && t - e.since < 8000) { Net.UI.postDelayed(this, Math.max(300, wait)); return; }
-    fired = true; tr.at("Keine direkte Quelle, Player der Webseite \u00fcbernimmt"); web2.run();
+    if (pageFirst && !pageTried && web2 != null && messages) { El b = null; boolean ad = false; for (El x : els.values()) if (x.playing && !x.bg) { if (x.ad) ad = true; else if (b == null || x.area > b.area) b = x; } if (b != null) { fired = pageTried = true; tr.at("Player der Webseite \u00fcbernimmt"); web2.run(); return; } if (ad || t - pageFrom < pageWait) { Net.UI.postDelayed(this, ad ? 1000 : pageWait - (t - pageFrom) + 20); return; } }
+    if (s != null && side(s)) for (El x : els.values()) if (x.playing && !x.bg && !x.ad) { s = null; break; }
+    if (s != null) { if (firstOk == 0) firstOk = t; long wait = (s.adlike || adhint) && s.playing && !s.ended && s.secs > 0 && s.secs < 90 ? (long) (s.secs * 1000) + 3000 - (t - s.born) : s.ended ? 5000 - (t - s.born) : doubt(s) ? 5000 - (t - firstOk) : s.kind == Probe.FILE && !s.el ? 1200 - (t - s.born) : 0; if (wait <= 0) { fired = true; tr.at("Hauptvideo gew\u00e4hlt: " + s.type() + ", " + s.how + ", " + score(s) + " Punkte"); hit.on(s); } else Net.UI.postDelayed(this, wait); return; }
+    El e = null; for (El x : els.values()) if (!x.bg && !x.ad && (x.playing || encrypted) && (e == null || x.area > e.area)) e = x; if (e == null || web2 == null || !messages) return; Net.UI.removeCallbacks(deep); Net.UI.post(deep); long wait = (encrypted ? 300 : 2500) - (t - e.since); if (wait > 0 || waiting() && t - e.since < 5000) { Net.UI.postDelayed(this, Math.max(300, wait)); return; }
+    if (pageTried) return; fired = pageTried = true; tr.at("Keine direkte Quelle, Player der Webseite \u00fcbernimmt"); web2.run();
   } };
   void wake() { Net.UI.removeCallbacks(judge); Net.UI.post(judge); }
   /** Seite anhalten, waehrend der eigene Player startet. Sie bleibt bis zum ersten Bild geladen, falls die Quelle nicht spielt. */
   void hush(boolean on) { hushed = on; for (JavaScriptReplyProxy p : new ArrayList<JavaScriptReplyProxy>(to.values())) post(p, on ? "stop" : "wach", 0); }
   static void post(JavaScriptReplyProxy p, String cmd, long v) { try { p.postMessage(new JSONObject().put("cmd", cmd).put("v", v).toString()); } catch (Throwable e) { } }
   /** Quelle hat nicht gespielt: naechste versuchen, ohne die Seite neu zu laden. */
-  boolean next(String url) { for (Probe.Src s : all.values()) if (s.url.equals(url)) s.failed = true; if (web == null) return false; fired = false; hush(false); wake(); return true; }
+  boolean next(String url) { for (Probe.Src s : all.values()) if (s.url.equals(url)) s.failed = true; if (web == null) return false; fired = false; for (El e : els.values()) e.playing = false; // Zeigt die Seite einen Player, ist er jetzt der sicherste Weg, sonst die naechste Quelle
+    if (!pageTried && (mse || encrypted || main() != null)) { pageFirst = true; pageFrom = SystemClock.elapsedRealtime(); pageWait = 7000; } hush(false); wake(); return true; }
   El main() { El b = null; for (El e : els.values()) if (!e.bg && (b == null || (e.playing ? 1 : 0) - (b.playing ? 1 : 0) > 0 || e.playing == b.playing && e.area > b.area)) b = e; return b; }
   /** Anfragekopf genau so, wie ihn der Browser fuer diese Adresse sendet. */
   Map<String,String> headers(Probe.Src s) {
@@ -140,7 +151,7 @@ class Scanner {
   private Probe.Src add(String url, String mime, String how, String ref, String frame, int w, int h, int secs, JSONObject o) {
     int i = url.indexOf('#'); String key = i > 0 ? url.substring(0, i) : url; if (!key.startsWith("http") && !key.startsWith("blob:")) return null; Probe.Src s = all.get(key); boolean neu = s == null;
     if (neu) { s = new Probe.Src(); s.url = key; s.born = SystemClock.elapsedRealtime(); s.kind = Probe.kind(key, mime); s.ad = Blocker.ad(key, page); all.put(key, s); } if (s.mime.length() == 0) s.mime = mime; if (!s.how.contains(how) ) s.how += (s.how.length() > 0 ? ", " : "") + how; if (s.referer.length() == 0) s.referer = ref; if (s.frame.length() == 0) s.frame = frame; if (w > 0) { s.w = w; s.h = h; } if (secs > 0 && s.secs == 0) s.secs = secs; if (s.kind == Probe.UNKNOWN) s.kind = Probe.kind(key, mime);
-    if (neu && s.kind != Probe.BLOB) tr.once("Erste Medienquelle: " + s.type() + ", " + how); if (o != null) { s.fid = o.optString("id"); String b = o.optString("b"); if (o.optString("t").equals("el")) { s.el = true; s.area = o.optDouble("a", 0); s.playing = o.optInt("pl") == 1; s.bg = o.optInt("bg") == 1; s.adlike = o.optInt("ad") == 1; s.ended = o.optInt("en") == 1; if (secs < 0 && w > 0) s.live = true; } if (b.length() > 0 && !s.ok && !s.failed) { Probe.text(s, b); s.checking = false; s.tries++; log(s); } }
+    if (neu && s.kind != Probe.BLOB) tr.once("Erste Medienquelle: " + s.type() + ", " + how); if (o != null) { s.fid = o.optString("id"); String b = o.optString("b"); if (o.optString("t").equals("el")) { s.el = true; s.area = o.optDouble("a", 0); s.playing = o.optInt("pl") == 1; s.bg = o.optInt("bg") == 1; s.adlike = o.optInt("ad") == 1; boolean en = o.optInt("en") == 1; if (en && !s.ended) s.born = SystemClock.elapsedRealtime(); s.ended = en; if (secs < 0 && w > 0) s.live = true; } if (b.length() > 0 && !s.ok && !s.failed) { Probe.text(s, b); s.checking = false; s.tries++; log(s); } }
     // Hat der Browser das Video schon geoeffnet, ist es abspielbar: keine eigene Anfrage noetig
     if (s.el && s.kind != Probe.BLOB && s.kind != Probe.HLS && s.kind != Probe.DASH && s.w > 0 && !s.ok && !s.failed) { if (s.kind == Probe.UNKNOWN) s.kind = Probe.FILE; s.ok = true; s.checked = true; s.checking = false; s.tries++; if (s.container.length() == 0) { String e = Probe.ext(s.url); s.container = e.equals("webm") ? "WebM" : Probe.FILES.contains(e) ? e.toUpperCase(Locale.ROOT) : ""; } log(s); }
     else if (neu && s.tries == 0) { if (s.kind == Probe.BLOB) check(s); else { s.checking = true; final Probe.Src x = s; Net.UI.postDelayed(() -> { if (x.tries == 0 && !closed) check(x); }, how.equals("Netzwerk") || how.startsWith("Videoelement") ? 500 : 0); } }
@@ -178,7 +189,7 @@ class Scanner {
     void click() { long t = SystemClock.uptimeMillis(); for (int i = 0; i < 2; i++) { MotionEvent m = MotionEvent.obtain(t, t + i * 60, i == 0 ? MotionEvent.ACTION_DOWN : MotionEvent.ACTION_UP, x, y, 0); m.setSource(InputDevice.SOURCE_TOUCHSCREEN); web.dispatchTouchEvent(m); m.recycle(); } }
   }
   boolean key(KeyEvent e) {
-    if (!open || cursor == null) return false; int k = e.getKeyCode(); boolean d = e.getAction() == KeyEvent.ACTION_DOWN; int r = e.getRepeatCount();
+    if (!open || cursor == null || custom != null) return false; int k = e.getKeyCode(); boolean d = e.getAction() == KeyEvent.ACTION_DOWN; int r = e.getRepeatCount();
     switch (k) { case KeyEvent.KEYCODE_DPAD_LEFT: if (d) cursor.move(-1, 0, r); return true; case KeyEvent.KEYCODE_DPAD_RIGHT: if (d) cursor.move(1, 0, r); return true; case KeyEvent.KEYCODE_DPAD_UP: if (d) cursor.move(0, -1, r); return true; case KeyEvent.KEYCODE_DPAD_DOWN: if (d) cursor.move(0, 1, r); return true; case KeyEvent.KEYCODE_DPAD_CENTER: case KeyEvent.KEYCODE_ENTER: if (d && r == 0) cursor.click(); return true; } return false;
   }
 }

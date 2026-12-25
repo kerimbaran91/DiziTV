@@ -48,14 +48,19 @@ class Player extends FrameLayout {
   }
   int search; Scanner rescan;
   long deadline; boolean freed;
+  /** Scanner an diesen Player binden: Treffer, Ersatzweg und Zeitgrenze. */
+  void wire(final Scanner sc, final int my, final Ep e) {
+    rescan = sc; sc.tr = tr; if (sc.eps != null) sc.eps.auto = false; deadline = SystemClock.elapsedRealtime() + 45000;
+    sc.hit = x -> { if (closed || search != my || rescan != sc) return; Probe.Src y = s.video() && sc.same(e.src) != null && !sc.same(e.src).failed ? sc.same(e.src) : x; android.util.Log.i("DiziTV", "Folgenquelle: S" + e.season + " F" + e.num + " " + y.url); sc.hush(true); keep(sc, y, e); act.store.save(); play(e.src, Scanner.headers(e), e.kind); };
+    sc.web2 = () -> { if (!closed && search == my && rescan == sc) { android.util.Log.i("DiziTV", "Webseiten-Player: S" + e.season + " F" + e.num); playPage(sc); } };
+    h.postDelayed(new Runnable() { public void run() { if (closed || search != my || rescan != sc || picAt > 0) return; long left = deadline - SystemClock.elapsedRealtime(); if (sc.web == null) left = 0; if (video != null || left > 0) { h.postDelayed(this, video != null ? 2000 : Math.min(left + 50, 3000)); return; } nothing(sc); } }, 3000);
+  }
   /** Folge oder Video einer beliebigen Webseite: gemerkte Quelle sofort, sonst Seite im Hintergrund laden. Der Scanner meldet sich, sobald ein klarer Treffer da ist. */
   void findScan(final int my) {
     if (rescan != null) { rescan.stop(); rescan = null; } final Ep e = ep(); tr.save(act); tr = Trace.start(e.page + (s.web() ? "  S" + e.season + " F" + e.num : "")); picAt = 0; freed = false;
-    if (retries == 0 && e.src.length() > 0 && (s.video() || System.currentTimeMillis() - e.srcAt < 43200000L)) { tr.at("Gemerkte Quelle wird benutzt"); play(e.src, Scanner.headers(e), e.kind); return; }
-    step2("Folgenseite wird ge\u00f6ffnet"); final Scanner sc = rescan = new Scanner(act, act.webHost, e.page, act.blockAds(), null); sc.tr = tr; sc.quick = true; sc.eps = new Folgen(sc, false, e, () -> { }, null); deadline = SystemClock.elapsedRealtime() + 45000;
-    sc.hit = x -> { if (closed || search != my || rescan != sc) return; Probe.Src y = s.video() && sc.same(e.src) != null && !sc.same(e.src).failed ? sc.same(e.src) : x; android.util.Log.i("DiziTV", "Folgenquelle: S" + e.season + " F" + e.num + " " + y.url); sc.hush(true); keep(sc, y, e); act.store.save(); play(e.src, Scanner.headers(e), e.kind); };
-    sc.web2 = () -> { if (!closed && search == my && rescan == sc) { android.util.Log.i("DiziTV", "Webseiten-Player: S" + e.season + " F" + e.num); playPage(sc); } }; sc.start(); step2("Video wird gesucht");
-    h.postDelayed(new Runnable() { public void run() { if (closed || search != my || rescan != sc || picAt > 0) return; long left = deadline - SystemClock.elapsedRealtime(); if (sc.web == null) left = 0; if (video != null || left > 0) { h.postDelayed(this, video != null ? 2000 : Math.min(left + 50, 3000)); return; } nothing(sc); } }, 3000);
+    if (act.give != null) { final Scanner g = act.give; act.give = null; wire(g, my, e); if (e.src.length() == 0) { g.fired = g.pageTried = true; g.web2.run(); return; } g.fired = true; g.hush(true); tr.at("Quelle aus der Liste"); play(e.src, Scanner.headers(e), e.kind); return; }
+    if (retries == 0 && !s.viaPage() && e.src.length() > 0 && (s.video() || System.currentTimeMillis() - e.srcAt < 43200000L)) { tr.at("Gemerkte Quelle wird benutzt"); play(e.src, Scanner.headers(e), e.kind); return; }
+    step2("Folgenseite wird ge\u00f6ffnet"); final Scanner sc = new Scanner(act, act.webHost, e.page, act.blockAds(), null); sc.quick = true; sc.pageFirst = s.viaPage(); sc.eps = new Folgen(sc, false, e, () -> { }, null); wire(sc, my, e); sc.start(); step2("Video wird gesucht");
   }
   /** Zeit abgelaufen, ohne dass etwas Abspielbares da war: genauen Grund nennen. */
   void nothing(Scanner sc) {
@@ -78,13 +83,15 @@ class Player extends FrameLayout {
   void playPage(Scanner sc) { step2("Player der Webseite startet"); prepared = false; paused = false; final Bild[] me = new Bild[1]; rescan = null; attach(me, new WebVid(act, sc, startAt, events(me))); }
   Bild.Cb events(final Bild[] me) { return new Bild.Cb() {
       public void ready() { if (video != me[0] || closed) return; prepared = true; tr.once("Player bereit"); lastDur = video.getDuration(); android.util.Log.i("DiziTV", "bereit nach " + (SystemClock.elapsedRealtime() - stepAt) + " ms, Laenge " + lastDur); h.postDelayed(new Runnable() { public void run() { if (video == me[0] && prepared && !closed) load.setVisibility(GONE); } }, 4000); overlay(true); }
-      public void picture() { if (video != me[0] || closed) return; if (picAt == 0) android.util.Log.i("DiziTV", "erstes Bild nach " + (SystemClock.elapsedRealtime() - stepAt) + " ms"); load.setVisibility(GONE); if (picAt == 0) picAt = SystemClock.elapsedRealtime(); tr.once("Erstes Bild"); tr.save(act); if (rescan != null) { rescan.stop(); rescan = null; } }
+      public void picture() { if (video != me[0] || closed) return; if (picAt == 0) android.util.Log.i("DiziTV", "erstes Bild nach " + (SystemClock.elapsedRealtime() - stepAt) + " ms"); load.setVisibility(GONE); if (picAt == 0) { picAt = SystemClock.elapsedRealtime(); boolean page = me[0] instanceof WebVid; if ((s.web() || s.video()) && page != s.viaPage()) { s.wayAt = page ? System.currentTimeMillis() : 0; act.store.save(); } } tr.once("Erstes Bild"); tr.save(act); if (rescan != null) { rescan.stop(); rescan = null; } }
       public void buffering(boolean on) { if (video == me[0] && !closed) Player.this.buffering(on); }
       public void error(String m) { if (video != me[0] || closed) return; android.util.Log.w("DiziTV", "Player-Fehler " + m); lastError = m; tr.at("Fehler: " + m.replace('\n', ' ')); again(m); }
       public void ended() { if (video != me[0] || closed) return; if (!s.video() && lastDur > 0 && lastPos < lastDur - 180000) { again("Verbindung unterbrochen"); return; } act.store.setPos(s, ep(), 0, Math.max(1, lastDur), true); if (idx + 1 < s.eps.size()) { prepared = false; start(idx + 1, 0); } else act.back(); }
     }; }
   void attach(Bild[] me, final Bild v) {
     me[0] = v; video = v; addView(v, 0, new LayoutParams(-1, -1)); h.postDelayed(new Runnable() { public void run() { if (video == v && !prepared && !closed) again("Keine Antwort vom Videoserver"); } }, 30000);
+    // Kommen gar keine Daten, nicht weiter warten. Solange Daten fliessen, darf es dauern.
+    if (v instanceof Vid && (s.web() || s.video())) h.postDelayed(new Runnable() { public void run() { if (video != v || prepared || closed) return; if (((Vid) v).silent() > 6000) { tr.at("Server schickt der App seit 6 s keine Daten"); lastError = "Der Server schickt der App keine Daten."; again(lastError); return; } h.postDelayed(this, 500); } }, 3000);
   }
   String stepText = ""; long stepAt;
   final Runnable stepTick = new Runnable() { public void run() { if (load.getVisibility() != VISIBLE || spin.getVisibility() != VISIBLE) return; loadSub.setText((startAt > 0 ? "Weiter ab " + Ui.time(startAt) + "  \u00b7  " : "") + stepText + " \u2026 " + (SystemClock.elapsedRealtime() - stepAt) / 1000 + " s"); h.postDelayed(this, 1000); } };
@@ -93,7 +100,8 @@ class Player extends FrameLayout {
   /** Abgelaufene Adresse oder Netzfehler: Video neu suchen und an derselben Stelle weiter. */
   void again(String why) { save(false); if (lastPos > 0) startAt = Math.max(startAt, lastPos);
     // Seite ist noch geladen: Decoder freigeben oder die naechste Quelle nehmen, ohne neu zu laden
-    if (rescan != null && video instanceof Vid) { final Ep e = ep(); if (why.contains("DECODER_INIT") && !freed) { freed = true; rescan.stop(); rescan = null; stopVideo(); play(e.src, Scanner.headers(e), e.kind); return; } if (rescan.next(e.src)) { stopVideo(); step2("N\u00e4chste Quelle wird versucht"); deadline = SystemClock.elapsedRealtime() + 20000; return; } } act.store.dropStream(ep()); if (s.web()) { ep().src = ""; act.store.save(); } if (lastPos > 0) startAt = lastPos; if (++retries <= 1) find(); else { stopVideo(); problem(s.video() ? "Video kann nicht abgespielt werden" : "Folge kann nicht abgespielt werden", why); } }
+    if (video instanceof WebVid) { Scanner sc = ((WebVid) video).sc; Probe.Src x = sc.pick(); if (x != null && picAt == 0) { x.failed = true; Ep e = ep(); keep(sc, x, e); stopVideo(); step2("Direkte Quelle wird versucht"); play(e.src, Scanner.headers(e), e.kind); return; } s.wayAt = 0; }
+    if (rescan != null && video instanceof Vid) { final Ep e = ep(); if (why.contains("DECODER_INIT") && !freed) { freed = true; rescan.stop(); rescan = null; stopVideo(); play(e.src, Scanner.headers(e), e.kind); return; } if (rescan.next(e.src)) { stopVideo(); step2("Anderer Weg wird versucht"); deadline = SystemClock.elapsedRealtime() + 20000; return; } } act.store.dropStream(ep()); if (s.web()) { ep().src = ""; act.store.save(); } if (lastPos > 0) startAt = lastPos; if (++retries <= 1) find(); else { stopVideo(); problem(s.video() ? "Video kann nicht abgespielt werden" : "Folge kann nicht abgespielt werden", why); } }
   void problem(String m, String d) { load.setVisibility(VISIBLE); spin.setVisibility(GONE); loadText.setText(m); loadSub.setText(""); Ui.panel(act, m, d, new String[]{"Nochmal versuchen", s.video() ? "Seite neu scannen" : s.web() ? "Quellen und Seite anzeigen" : "Seite anzeigen und dort auf Play tippen", "Zur\u00fcck"}, new Ui.Pick() { public void on(int i) { if (closed) return; if (i == 1 && s.video()) act.scanner(ep().page, act.blockAds(), false); else if (i == 1 && s.web()) act.episodePage(s, ep()); else if (i < 2) { retries = 0; open = i == 1; find(); open = false; } else act.back(); } }).setOnCancelListener(new android.content.DialogInterface.OnCancelListener() { public void onCancel(android.content.DialogInterface d2) { if (!closed) act.back(); } }); }
   void seek(int ms) { lastPos = ms; video.seekTo(ms); }
   void resume() { paused = false; video.start(); overlay(true); }

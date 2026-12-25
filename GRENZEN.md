@@ -47,6 +47,7 @@ Auf Wunsch des Nutzers. Schalter in der Quellenliste, dazu „Ohne Werbeblocker 
 - Play wird mit einer echten Berührung ausgelöst, je Knopf höchstens fünfmal. Links zu anderen Seiten werden nicht berührt. Führt eine solche automatische Berührung zu einer fremden Webseite oder in ein neues Fenster, bleibt die App auch ohne Werbeblocker auf der Seite.
 - Zeigt eine Seite genau ein klares Video, startet es sofort. „Nur nach Videos scannen“ zeigt immer die Liste.
 - Anfragen tragen dieselben Kopfzeilen, die der Browser für diese Seite sendet. Anmeldungen, DRM und verschleierte Adressen werden nicht umgangen.
+- Spielt eine gefundene Quelle in der App nicht (abgelehnt, 6 s keine Daten, Format unbekannt), übernimmt der Player der Webseite, ohne die Seite neu zu laden. Die App merkt sich das je Serie für drei Tage und versucht es danach wieder direkt.
 - Ohne direkte Quelle übernimmt der Player der Webseite im Vollbild. Spulen geht dort nur, wenn die Seite es erlaubt.
 
 ## Technische Grenzen

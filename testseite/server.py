@@ -16,6 +16,7 @@ if not os.path.exists('ok'):
     ff('-stream_loop','3','-i','a.mp4','-c','copy','-movflags','+faststart','lang.mp4');ff('-i','lang.mp4','-c','copy','-hls_time','4','-hls_playlist_type','vod','-hls_segment_filename','hls/lang%d.ts','hls/lang.m3u8')
     ff('-i','b.webm','-an','-c','copy','mse.webm')
     open('geheim','wb').write(bytes(x^90 for x in open('mse.webm','rb').read()))
+    ff(*src('640x360','libx264',10),'-c:a','aac','-movflags','+faststart','zehn.mp4')
     open('ok','w').write('1')
 P={'/':'''<title>Alle Formate</title><h3>MP4</h3><video src="/a.mp4" width=200 preload=metadata></video><h3>WebM im Shadow DOM</h3><div id=s></div><h3>iFrame fremde Seite</h3><iframe src="http://HOST:8001/rahmen" width=300 height=200></iframe>
 <h3>Erst nach Klick</h3><button class="play-button" id=k>Start</button><div id=z></div><a href="/verboten.mp4">Download</a>
@@ -30,6 +31,7 @@ var m=new MediaSource(),v=document.createElement('video');v.muted=true;v.src=URL
 <video src="https://ad.doubleclick.net/spot.mp4" width=1></video><script>setTimeout(function(){location.href='https://popads.net/weg'},3000)</script>''',
 '/fremd':'''<title>Fremder Link</title><style>body{margin:0}a{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;background:#426}</style><a href="https://example.com/" target=_blank>Anderer Link</a>''',
 '/leer':'<title>Ohne Video</title><p>Nur Text</p>'}
+EINMAL=set()
 class H(http.server.SimpleHTTPRequestHandler):
     protocol_version='HTTP/1.1'
     def log_message(s,*a):pass
@@ -41,6 +43,24 @@ class H(http.server.SimpleHTTPRequestHandler):
         x=serien.seite(p,dict(urllib.parse.parse_qsl(urllib.parse.urlparse(s.path).query)))
         if x:return s.out(200,'text/html; charset=utf-8',x.replace('HOST',s.headers['Host'].split(':')[0]).encode())
         if p in P:return s.out(200,'text/html; charset=utf-8',P[p].replace('HOST',s.headers['Host'].split(':')[0]).encode())
+        if p.startswith('/einmal/'):
+            if p in EINMAL:return s.out(403,'text/plain',b'schon benutzt')
+            EINMAL.add(p);return s.liste('/hls/lang')
+        if p.startswith('/stummliste/'):return s.liste('/stumm/lang')
+        if p.startswith('/stumm/'):time.sleep(90);return
+        if p.startswith('/tropfliste/'):return s.liste('/tropf/lang')
+        if p.startswith('/tropf/'):
+            b=open(D+'/hls/'+p[7:],'rb').read()
+            if not p.endswith('lang0.ts'):return s.out(200,'video/mp2t',b)
+            s.send_response(200);s.send_header('Content-Type','video/mp2t');s.send_header('Content-Length',str(len(b)));s.end_headers()
+            try:
+                n=len(b)//30+1
+                for i in range(0,len(b),n):s.wfile.write(b[i:i+n]);s.wfile.flush();time.sleep(.3)
+            except OSError:pass
+            return
+        if p.startswith('/refliste/') or p.startswith('/ref/'):
+            if ':8001' not in s.headers.get('Referer',''):return s.out(403,'text/plain',b'Referer fehlt')
+            return s.liste('/ref/lang') if p.startswith('/refliste/') else s.out(200,'video/mp2t',open(D+'/hls/'+p[5:],'rb').read())
         if p=='/langsam.js':time.sleep(8);return s.out(200,'text/javascript',b'')
         if p=='/api/lang':return s.out(200,'application/vnd.apple.mpegurl',open(D+'/hls/lang.m3u8').read().replace('lang','/hls/lang').encode())
         if p.startswith('/nurmitorigin/'):
@@ -54,6 +74,7 @@ class H(http.server.SimpleHTTPRequestHandler):
         t={'mp4':'video/mp4','webm':'video/webm','m3u8':'application/vnd.apple.mpegurl','mpd':'application/dash+xml','ts':'video/mp2t','m4s':'video/iso.segment'}.get(p.split('.')[-1],'application/octet-stream');b=open(f,'rb').read();r=re.match(r'bytes=(\d+)-(\d*)',s.headers.get('Range',''))
         if r:a=int(r[1]);e=min(int(r[2] or len(b)-1),len(b)-1);return s.out(206,t,b[a:e+1],f'bytes {a}-{e}/{len(b)}')
         s.out(200,t,b)
+    def liste(s,z):return s.out(200,'application/vnd.apple.mpegurl',open(D+'/hls/lang.m3u8').read().replace('lang',z).encode())
     def out(s,c,t,b,cr=None):
         s.send_response(c);s.send_header('Content-Type',t);s.send_header('Content-Length',str(len(b)));s.send_header('Accept-Ranges','bytes');s.send_header('Access-Control-Allow-Origin','*')
         if cr:s.send_header('Content-Range',cr)

@@ -2,7 +2,7 @@ package com.kerim.dizitv;
 import android.content.Context; import android.view.*; import android.webkit.WebView; import androidx.webkit.JavaScriptReplyProxy; import org.json.JSONObject;
 /** Ersatz, wenn die App keine direkte Quelle abspielen kann: das Video laeuft im Player der Webseite, gross gestellt und ferngesteuert. DRM behandelt dabei allein die Webseite. */
 class WebVid extends Bild {
-  private final Scanner sc; private Cb cb; private final JavaScriptReplyProxy to; private int pos, dur, start; private boolean paused, ended, seek, ready, seen, wait, live;
+  final Scanner sc; private Cb cb; private final JavaScriptReplyProxy to; private int pos, dur, start; private boolean paused, ended, seek, ready, seen, wait, live;
   WebVid(MainActivity a, Scanner s, int startMs, Cb c) {
     super(a); sc = s; cb = c; start = startMs; Scanner.El m = s.main(); to = m == null ? null : s.to.get(m.id); s.page2 = this; s.fired = true; s.hit = null; setFocusable(false); setDescendantFocusability(FOCUS_BLOCK_DESCENDANTS); setBackgroundColor(0xFF000000);
     WebView w = s.web; if (w == null || to == null) { Net.UI.post(() -> { if (cb != null) cb.error("Der Player der Webseite l\u00e4sst sich nicht steuern."); }); return; }
