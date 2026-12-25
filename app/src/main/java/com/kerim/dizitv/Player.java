@@ -33,7 +33,8 @@ class Player extends FrameLayout {
   long picAt;
   // ---- Vorschlaege der Webseite: nur bei Katalog- und Einzelvideos, bei Serien bleibt vor immer leer ----
   Vorschlaege vor;
-  void vorschlag() { if (vor != null || test || closed || !s.video()) return; try { vor = new Vorschlaege(this); Scanner r = rescan; if (video instanceof WebVid) vor.seite(((WebVid) video).sc); else if (r != null && r.web != null && Scanner.stummbar()) { rescan = null; vor.warm(r); } else vor.kalt(); } catch (Throwable e) { android.util.Log.w("DiziTV", "Vorschlaege: " + e); } }
+  /** sc = Seite, auf der das Video gerade gefunden wurde; null = das Video laeuft jetzt. */
+  void vorschlag(Scanner sc) { if (test || closed || !s.video()) return; try { if (vor == null) { vor = new Vorschlaege(this); if (sc != null) vor.seite(sc); } if (sc == null) vor.laeuft(); } catch (Throwable e) { android.util.Log.w("DiziTV", "Vorschlaege: " + e); } }
   void knopf() { buttons.post(() -> { if (!closed) buttons.getChildAt(0).requestFocus(); }); }
   @Override public boolean onTouchEvent(MotionEvent e) { if (vor != null && vor.wisch(e)) { if (taps != null) { MotionEvent c = MotionEvent.obtain(e); c.setAction(MotionEvent.ACTION_CANCEL); taps.touch(c); c.recycle(); } return true; } return taps != null && e.getSource() != InputDevice.SOURCE_MOUSE ? taps.touch(e) : super.onTouchEvent(e); }
   /** Hochformat (nur Handy und Tablet): Zeit ueber den Knoepfen, sonst daneben. */
@@ -75,7 +76,7 @@ class Player extends FrameLayout {
   /** Wahl merken und ohne Unterbrechung weiterschauen. */
   void take() {
     if (video == null || !prepared) { act.toast("Diese Quelle spielt noch nicht"); return; } int b = video.tracks(); if (tx.kind != Probe.PAGE && tx.kind != Probe.BOTH && b != 0) tx.bits = b; Ep e = ep(); if (tx.kind == Probe.PAGE) { e.src = ""; e.au = ""; } else keep(tsc, tx, e); s.pick = tx.key(); if (tx.kind != Probe.PAGE && tx.top().length() == 0 && video.size().length() > 0) s.pick = tx.type() + "|" + video.size() + "|" + tx.bits; s.wayAt = 0; test = false; act.chosen(this); if (video instanceof WebVid) ((WebVid) video).keep = false; else tsc.stop();
-    android.util.Log.i("DiziTV", "Quelle gewaehlt: " + s.pick); act.toast(s.web() ? Series.name(s.pick) + " gilt jetzt f\u00fcr alle Folgen" : Series.name(s.pick) + " gemerkt"); title.setText(name()); buttons2(); overlay(true); requestFocus(); poke(); vorschlag();
+    android.util.Log.i("DiziTV", "Quelle gewaehlt: " + s.pick); act.toast(s.web() ? Series.name(s.pick) + " gilt jetzt f\u00fcr alle Folgen" : Series.name(s.pick) + " gemerkt"); title.setText(name()); buttons2(); overlay(true); requestFocus(); poke(); vorschlag(null);
   }
   String name() { return s.video() ? s.name : s.name + "  \u00b7  Staffel " + ep().season + "  \u00b7  Folge " + ep().num; }
   void playEp(Ep e) { au = e.au; akind = e.akind; ahead = e.ahead; play(e.src, Scanner.headers(e), e.kind); }
@@ -85,7 +86,7 @@ class Player extends FrameLayout {
   /** Scanner an diesen Player binden: Treffer, Ersatzweg und Zeitgrenze. */
   void wire(final Scanner sc, final int my, final Ep e) {
     rescan = sc; sc.tr = tr; if (sc.eps != null) sc.eps.auto = false; deadline = SystemClock.elapsedRealtime() + 45000;
-    sc.hit = x -> { if (closed || search != my || rescan != sc) return; Probe.Src y = s.video() && sc.same(e.src) != null && !sc.same(e.src).failed && s.pick.length() == 0 ? sc.same(e.src) : x; android.util.Log.i("DiziTV", "Folgenquelle: S" + e.season + " F" + e.num + " " + y.url); sc.hush(true); keep(sc, y, e); act.store.save(); playEp(e); };
+    sc.hit = x -> { if (closed || search != my || rescan != sc) return; Probe.Src y = s.video() && sc.same(e.src) != null && !sc.same(e.src).failed && s.pick.length() == 0 ? sc.same(e.src) : x; android.util.Log.i("DiziTV", "Folgenquelle: S" + e.season + " F" + e.num + " " + y.url); sc.hush(true); keep(sc, y, e); act.store.save(); playEp(e); vorschlag(sc); };
     sc.web2 = () -> { if (!closed && search == my && rescan == sc) { android.util.Log.i("DiziTV", "Webseiten-Player: S" + e.season + " F" + e.num); playPage(sc); } };
     h.postDelayed(new Runnable() { public void run() { if (closed || search != my || rescan != sc || picAt > 0) return; long left = deadline - SystemClock.elapsedRealtime(); if (sc.web == null) left = 0; if (video != null || left > 0) { h.postDelayed(this, video != null ? 2000 : Math.min(left + 50, 3000)); return; } nothing(sc); } }, 3000);
   }
@@ -120,7 +121,7 @@ class Player extends FrameLayout {
   void playPage(Scanner sc) { step2("Player der Webseite startet"); prepared = false; paused = false; final Bild[] me = new Bild[1]; rescan = null; attach(me, new WebVid(act, sc, startAt, events(me))); }
   Bild.Cb events(final Bild[] me) { return new Bild.Cb() {
       public void ready() { if (video != me[0] || closed) return; prepared = true; if (test) act.focus(tTake); if (s.qual > 0 && !test) video.quality(s.qual); qualButton(); tr.once("Player bereit"); lastDur = video.getDuration(); android.util.Log.i("DiziTV", "bereit nach " + (SystemClock.elapsedRealtime() - stepAt) + " ms, Laenge " + lastDur); h.postDelayed(new Runnable() { public void run() { if (video == me[0] && prepared && !closed) load.setVisibility(GONE); } }, 4000); overlay(true); }
-      public void picture() { if (video != me[0] || closed) return; if (picAt == 0) android.util.Log.i("DiziTV", "erstes Bild nach " + (SystemClock.elapsedRealtime() - stepAt) + " ms"); load.setVisibility(GONE); if (picAt == 0) { picAt = SystemClock.elapsedRealtime(); boolean page = me[0] instanceof WebVid; if (!test && s.pick.length() == 0 && (s.web() || s.video()) && page != s.viaPage()) { s.wayAt = page ? System.currentTimeMillis() : 0; act.store.save(); } } tr.once("Erstes Bild"); tr.save(act); if (s.kachel && act.store.get(s.id) == null) act.store.put(s); vorschlag(); if (rescan != null) { rescan.stop(); rescan = null; } }
+      public void picture() { if (video != me[0] || closed) return; if (picAt == 0) android.util.Log.i("DiziTV", "erstes Bild nach " + (SystemClock.elapsedRealtime() - stepAt) + " ms"); load.setVisibility(GONE); if (picAt == 0) { picAt = SystemClock.elapsedRealtime(); boolean page = me[0] instanceof WebVid; if (!test && s.pick.length() == 0 && (s.web() || s.video()) && page != s.viaPage()) { s.wayAt = page ? System.currentTimeMillis() : 0; act.store.save(); } } tr.once("Erstes Bild"); tr.save(act); if (s.kachel && act.store.get(s.id) == null) act.store.put(s); vorschlag(null); if (rescan != null) { rescan.stop(); rescan = null; } }
       public void buffering(boolean on) { if (video == me[0] && !closed) Player.this.buffering(on); }
       public void error(String m) { if (video != me[0] || closed) return; android.util.Log.w("DiziTV", "Player-Fehler " + m); lastError = m; tr.at("Fehler: " + m.replace('\n', ' ')); again(m); }
       public void ended() { if (video != me[0] || closed || test) return; if (!s.video() && lastDur > 0 && lastPos < lastDur - 180000) { again("Verbindung unterbrochen"); return; } act.store.setPos(s, ep(), 0, Math.max(1, lastDur), true); if (idx + 1 < s.eps.size()) { prepared = false; start(idx + 1, 0); } else if (vor != null && vor.offen) vor.ende = true; else act.fertig(); }

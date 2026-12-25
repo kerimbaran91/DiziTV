@@ -8,12 +8,13 @@ import android.graphics.drawable.GradientDrawable; import android.util.Log; impo
 class Vorschlaege {
   final Player p; final Katalog k; boolean offen, ende; private LinearLayout panel; private TextView hint;
   Vorschlaege(Player pl) { p = pl; k = new Katalog(p.act, p.ep().page, this); }
-  /** Die Seite ist vom Suchen noch geladen: dort gleich mitlesen, ohne sie neu zu laden. */
-  void warm(Scanner sc) { k.uebernehmen(sc); }
-  /** Das Video laeuft im Player der Webseite: diese Seite nur mitlesen, nicht anfassen. */
+  private boolean an;
+  /** Das Hauptvideo laeuft. */
+  void laeuft() { if (an) return; an = true; if (p.video instanceof WebVid) seite(((WebVid) p.video).sc); else if (da()) k.frei(); else kalt(); }
+  /** Mitlesen, solange die Seite vom Suchen noch geladen ist oder das Video in ihrem Player laeuft. */
   void seite(Scanner sc) { k.mitlesen(sc); }
-  /** Gemerkte Quelle, keine Seite geladen: spaeter leise laden, wenn das Video sicher laeuft. */
-  void kalt() { p.h.postDelayed(new Runnable() { public void run() { if (p.closed || p.vor != Vorschlaege.this) return; if (p.video == null || !p.prepared || !p.video.isPlaying()) { p.h.postDelayed(this, 1000); return; } k.leise(); } }, 2500); }
+  /** Keine Seite geladen oder dort noch nichts zu sehen: spaeter leise laden, wenn das Video sicher laeuft. */
+  private void kalt() { p.h.postDelayed(new Runnable() { public void run() { if (p.closed || p.vor != Vorschlaege.this) return; if (p.video == null || !p.prepared || !p.video.isPlaying()) { p.h.postDelayed(this, 1000); return; } k.leise(); } }, 2500); }
   boolean da() { return !k.list.isEmpty(); }
   /** Vom Katalog bei jeder Aenderung. */
   void neu() {

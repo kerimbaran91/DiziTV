@@ -18,8 +18,7 @@ class Scanner {
 
   /** Nur fuer die Vorschlagsleiste, waehrend das Hauptvideo laeuft: Seite ohne Ton, ohne Player und ohne Medien lesen. */
   volatile boolean leise; Katalog vor; private static final String NIX = "window.__dzkv=1;try{HTMLMediaElement.prototype.play=function(){return new Promise(function(){});};}catch(e){}";
-  static boolean stummbar() { return WebViewFeature.isFeatureSupported(WebViewFeature.MUTE_AUDIO); }
-  void stumm() { leise = true; if (web != null && stummbar()) WebViewCompat.setAudioMuted(web, true); Web.quiet(act, false); }
+  void stumm() { leise = true; if (web != null && WebViewFeature.isFeatureSupported(WebViewFeature.MUTE_AUDIO)) WebViewCompat.setAudioMuted(web, true); Web.quiet(act, false); }
   private static boolean unnoetig(WebResourceRequest q, String u) { if (q.isForMainFrame()) return false; int k = Probe.kind(u, ""); if (k != Probe.UNKNOWN || Probe.part(u, "")) return true; Map<String,String> h = q.getRequestHeaders(); if (h != null) for (Map.Entry<String,String> e : h.entrySet()) if (e.getKey().equalsIgnoreCase("Accept") && e.getValue().startsWith("text/html") || e.getKey().equalsIgnoreCase("Range")) return true; return false; }
 
   void start() {

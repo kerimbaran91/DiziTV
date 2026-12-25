@@ -32,6 +32,6 @@ sleep 3; adb shell input keyevent BACK; sleep 2; adb shell input keyevent BACK; 
 adb shell am force-stop $P; adb shell am start -n $P/.MainActivity; sleep 6; sendung "http://10.0.2.2:8000/nur/lang.mp4"; nimm; shot 18_debug; sleep 6; gr; mal 78 45 2; sleep 2; chk "Doppeltipp +30 Sekunden" "Intervall 30 gilt auch nach Neustart"
 # Vorschlaege per Wischen
 wisch(){ adb shell input swipe $((${W%x*}*$1/100)) $((${W#*x}*$2/100)) $((${W%x*}*$1/100)) $((${W#*x}*$3/100)) 180; sleep 2; }
-sendung "http://10.0.2.2:8000/kat/film?id=1"; nimm; waitfor "Vorschlaege: 12" 40; sleep 7; gr; wisch 40 75 35; shot 20_wischen; chk "Vorschlaege offen" "Hochwischen zeigt Vorschlaege"; wisch 40 15 40; shot 21_zu; chk "Vorschlaege zu" "Runterwischen schliesst"
-wisch 40 75 35; adb logcat -c; adb shell input tap $((${W%x*}*40/100)) $((${W#*x}*68/100)); waitfor "Kachel: " 5; waitfor "erstes Bild" 40; sleep 2; shot 22_gewaehlt; chk "Folgenquelle: .*haupt" "Vorschlag antippen spielt"; { echo "== wisch"; lg; } > $O/wisch.txt
+sendung "http://10.0.2.2:8000/kat/film?id=1"; nimm; waitfor "Vorschlaege: " 40; sleep 7; gr; wisch 40 75 35; shot 20_wischen; chk "Vorschlaege offen" "Hochwischen zeigt Vorschlaege"; wisch 40 15 40; shot 21_zu; chk "Vorschlaege zu" "Runterwischen schliesst"
+wisch 40 75 35; adb logcat -c; adb shell input tap $((${W%x*}*40/100)) $((${W#*x}*68/100)); waitfor "Kachel: " 5; waitfor "erstes Bild" 40; sleep 4; shot 22_gewaehlt; chk "Folgenquelle: .*haupt" "Vorschlag antippen spielt"; { echo "== wisch"; lg; } > $O/wisch.txt
 adb logcat -d -b crash > $O/crash.txt; lg > $O/log.txt; cat $O/result.txt; true

@@ -15,9 +15,10 @@ class Katalog {
   private boolean da() { return klein != null ? klein.offen : act.screen == MainActivity.KATALOG; }
   private int rand() { return klein != null ? cols : cols * 3; }
   void breite() { int avail = Math.max(klein != null && klein.p.getWidth() > 0 ? klein.p.getWidth() : 0, klein != null && klein.p.getWidth() > 0 ? 0 : Math.max(act.root.getWidth(), act.getResources().getDisplayMetrics().widthPixels)) - Ui.dp(klein != null ? 60 : 66), c = Math.max(2, avail / Ui.dp(214)), w = (avail - (c - 1) * Ui.dp(6)) / c; if (w == cw) return; cols = c; cw = w; grid.setNumColumns(cols); if (ad != null) { int i = grid.getSelectedItemPosition(); grid.setAdapter(ad); if (i > 0) grid.setSelection(i); } }
-  /** Seite vom Suchen des Hauptvideos weiterbenutzen; ihr Player ist schon angehalten. */
-  void uebernehmen(Scanner s) { sc = s; s.stumm(); s.kat = this; if (s.eps != null) s.eps.stop(); cur = s.now; pages.add(cur); seen.add(cur.split("#")[0]); loading = true; s.web.evaluateJavascript("window.__dzkv=1;" + Js.KAT, null); post(new String[]{"kat", "neu"}); Net.UI.postDelayed(late, 3000); }
-  void mitlesen(Scanner s) { fremd = true; end = true; s.vor = this; s.web.evaluateJavascript("window.__dzkv=1;" + Js.KAT, null); }
+  /** Auf einer Seite mitlesen, die ohnehin geladen ist. Sie wird dabei nicht gesteuert und nicht geschlossen. */
+  void mitlesen(Scanner s) { fremd = true; end = true; s.vor = this; s.web.evaluateJavascript("window.__dzkv=1;" + Js.KAT + ";window.__dzkat&&__dzkat.neu();", null); }
+  /** Diese Seite ist jetzt zu: weitere Vorschlaege wuerden beim Blaettern leise nachgeladen. */
+  void frei() { fremd = false; end = false; }
   void leise() { load(page); }
   /** Vorschlaege gelesen: Seite wieder schliessen, damit nur das Video laeuft. */
   private final Runnable ruhe = new Runnable() { public void run() { if (wunsch != null || loading) return; if (klein.offen && !end) { Net.UI.postDelayed(this, 8000); return; } if (sc != null) Log.i("DiziTV", "Vorschlaege: Seite geschlossen"); stop(); } };
