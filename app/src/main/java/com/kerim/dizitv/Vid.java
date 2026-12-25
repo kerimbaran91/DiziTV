@@ -10,7 +10,7 @@ import java.util.*;
   long silent() { return android.os.SystemClock.elapsedRealtime() - moved; }
   private final ExoPlayer p; private final PlayerView view; private Cb cb; private boolean ready;
   Vid(Context c, String url, int kind, Map<String,String> headers, int startMs, boolean site, final int need, String au, int akind, Map<String,String> ahead, String cap, Cb callback) {
-    super(c); cb = callback; setFocusable(false);
+    super(c); web = site; cb = callback; setFocusable(false);
     view = new PlayerView(c); view.setUseController(false); view.setShutterBackgroundColor(0xFF000000); view.setFocusable(false); view.setClickable(false); view.setDescendantFocusability(FOCUS_BLOCK_DESCENDANTS); addView(view, -1, -1);
     Map<String,String> h = new HashMap<String,String>(headers); String ua = h.remove("User-Agent");
     TransferListener flow = new TransferListener() { public void onTransferInitializing(DataSource s, DataSpec d, boolean n) { } public void onTransferStart(DataSource s, DataSpec d, boolean n) { moved = android.os.SystemClock.elapsedRealtime(); } public void onBytesTransferred(DataSource s, DataSpec d, boolean n, int b) { moved = android.os.SystemClock.elapsedRealtime(); } public void onTransferEnd(DataSource s, DataSpec d, boolean n) { } };
@@ -27,6 +27,8 @@ import java.util.*;
     p.setAudioAttributes(new AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true); view.setPlayer(p);
     p.addListener(new androidx.media3.common.Player.Listener() {
       @Override public void onPlaybackStateChanged(int s) { if (cb == null) return; if (s == androidx.media3.common.Player.STATE_READY) { if (need == 3 && (tracks() & 2) == 0) { cb.error("Es kommt nur Bild, kein Ton."); return; } if (need == 3 && (tracks() & 1) == 0) { cb.error("Es kommt nur Ton, kein Bild."); return; } if (!ready) { ready = started = true; cb.ready(); } if (cb != null) cb.buffering(false); } else if (s == androidx.media3.common.Player.STATE_BUFFERING && ready) cb.buffering(true); else if (s == androidx.media3.common.Player.STATE_ENDED) cb.ended(); }
+      // Liste ohne Endmarke, aber kein Livestream: vorne beginnen statt am Ende
+      private boolean front; @Override public void onTimelineChanged(Timeline t, int r) { if (site && startMs <= 0 && !front && !t.isEmpty() && p.isCurrentMediaItemLive() && !t.getWindow(p.getCurrentMediaItemIndex(), new Timeline.Window()).isPlaceholder) { front = true; if (!isLive()) p.seekTo(0); } }
       @Override public void onTracksChanged(Tracks t) { if (site && cb != null && t.containsType(C.TRACK_TYPE_VIDEO) && !t.isTypeSupported(C.TRACK_TYPE_VIDEO, true)) cb.error("Dieses Ger\u00e4t kann das Videoformat nicht wiedergeben."); }
       @Override public void onRenderedFirstFrame() { if (cb != null) cb.picture(); }
       @Override public void onPlayerError(PlaybackException e) { if (cb != null) { android.util.Log.w("DiziTV", "Player: " + e.getErrorCodeName(), e); String m = text(e.errorCode); cb.error((m.length() > 0 ? m : "Fehler beim Abspielen.\n") + "Technisch: " + e.getErrorCodeName().replace("ERROR_CODE_", "") + code(e)); } }
@@ -45,11 +47,19 @@ import java.util.*;
     androidx.media3.exoplayer.source.TrackGroupArray g = androidx.media3.exoplayer.MetadataRetriever.retrieveMetadata(new DefaultMediaSourceFactory(cookies(new DefaultDataSource.Factory(c, http))), item(u, kind)).get(12, java.util.concurrent.TimeUnit.SECONDS); int[] r = new int[3];
     for (int i = 0; i < g.length; i++) for (int j = 0; j < g.get(i).length; j++) { Format f = g.get(i).getFormat(j); int t = g.get(i).type; if (t == C.TRACK_TYPE_VIDEO || MimeTypes.getVideoMediaMimeType(f.codecs) != null) r[0] |= 1; if (t == C.TRACK_TYPE_AUDIO || MimeTypes.getAudioMediaMimeType(f.codecs) != null) r[0] |= 2; if (f.width * f.height > r[1] * r[2]) { r[1] = f.width; r[2] = f.height; } } return r;
   }
+  @Override List<Integer> heights() { TreeSet<Integer> r = new TreeSet<Integer>(Collections.reverseOrder()); for (Tracks.Group g : p.getCurrentTracks().getGroups()) if (g.getType() == C.TRACK_TYPE_VIDEO) for (int i = 0; i < g.length; i++) if (g.isTrackSupported(i) && g.getTrackFormat(i).height > 0) r.add(g.getTrackFormat(i).height); return new ArrayList<Integer>(r); }
+  @Override void quality(int h) {
+    TrackSelectionParameters.Builder b = p.getTrackSelectionParameters().buildUpon().clearOverridesOfType(C.TRACK_TYPE_VIDEO); if (h <= 0) { p.setTrackSelectionParameters(b.clearVideoSizeConstraints().build()); return; }
+    TrackGroup best = null; int at = 0, d = 1 << 30; long rate = -1; for (Tracks.Group g : p.getCurrentTracks().getGroups()) if (g.getType() == C.TRACK_TYPE_VIDEO) for (int i = 0; i < g.length; i++) { Format f = g.getTrackFormat(i); int x = Math.abs(f.height - h); if (!g.isTrackSupported(i) || f.height <= 0 || x > d || x == d && f.bitrate <= rate) continue; d = x; rate = f.bitrate; best = g.getMediaTrackGroup(); at = i; }
+    if (best != null) p.setTrackSelectionParameters(b.clearVideoSizeConstraints().setOverrideForType(new TrackSelectionOverride(best, at)).build());
+  }
   @Override String size() { VideoSize v = p.getVideoSize(); return v.width > 0 ? v.width + "x" + v.height : ""; }
   int tracks() { Tracks t = p.getCurrentTracks(); return (t.isTypeSelected(C.TRACK_TYPE_VIDEO) ? 1 : 0) | (t.isTypeSelected(C.TRACK_TYPE_AUDIO) ? 2 : 0); }
   private static String code(Throwable e) { for (Throwable t = e; t != null; t = t.getCause()) if (t instanceof HttpDataSource.InvalidResponseCodeException) return " HTTP " + ((HttpDataSource.InvalidResponseCodeException) t).responseCode; return ""; }
   boolean canSeek() { return p.isCurrentMediaItemSeekable() && getDuration() > 0; }
-  boolean isLive() { return p.isCurrentMediaItemLive(); }
+  private final boolean web;
+  /** Webseiten: eine lange Liste ohne Endmarke ist kein Livestream. */
+  boolean isLive() { if (!p.isCurrentMediaItemLive()) return false; if (!web) return true; Timeline t = p.getCurrentTimeline(); if (t.isEmpty()) return true; Timeline.Window w = t.getWindow(p.getCurrentMediaItemIndex(), new Timeline.Window()); return w.windowStartTimeMs != C.TIME_UNSET || getDuration() < 180000; }
   boolean isPlaying() { return p.getPlayWhenReady() && p.getPlaybackState() != androidx.media3.common.Player.STATE_ENDED; }
   void pause() { p.setPlayWhenReady(false); } void start() { p.setPlayWhenReady(true); }
   int getCurrentPosition() { return (int) p.getCurrentPosition(); } int getDuration() { long d = p.getDuration(); return d == C.TIME_UNSET ? 0 : (int) d; }

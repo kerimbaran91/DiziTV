@@ -1,5 +1,5 @@
 package com.kerim.dizitv;
-import android.content.Context; import android.widget.FrameLayout;
+import android.content.Context; import android.widget.FrameLayout; import java.util.*;
 /** Bildflaeche des Players: eigener Player (Vid) oder der Player der Webseite (WebVid). */
 abstract class Bild extends FrameLayout {
   interface Cb { void ready(); void picture(); void buffering(boolean on); void error(String m); void ended(); }
@@ -9,6 +9,10 @@ abstract class Bild extends FrameLayout {
   abstract int tracks();
   /** Bildgroesse, falls bekannt. */
   String size() { return ""; }
+  /** Waehlbare Bildhoehen, groesste zuerst. */
+  List<Integer> heights() { return new ArrayList<Integer>(); }
+  /** 0 oder kleiner = automatisch. */
+  void quality(int h) { }
   /** Laesst sich spulen? Livestreams ohne Rueckspulbereich nicht. */
   abstract boolean canSeek();
 }

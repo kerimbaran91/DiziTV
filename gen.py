@@ -1,7 +1,7 @@
 import json
 from PIL import Image,ImageDraw,ImageFont
 q=lambda f:json.dumps(open('js/'+f+'.js',encoding='utf8').read().strip())
-open('app/src/main/java/com/kerim/dizitv/Js.java','w').write('package com.kerim.dizitv;\nclass Js {\n static final String LIST=%s;\n static final String PLAY=%s;\n static final String CONSENT=%s;\n static final String SCAN=%s;\n static final String CLEAN=%s;\n static final String EPS=%s;\n}\n'%(q('list'),q('play'),q('consent'),q('scan'),q('clean'),q('eps')))
+open('app/src/main/java/com/kerim/dizitv/Js.java','w').write('package com.kerim.dizitv;\nclass Js {\n static final String LIST=%s;\n static final String PLAY=%s;\n static final String CONSENT=%s;\n static final String SCAN=%s;\n static final String CLEAN=%s;\n static final String EPS=%s;\n static final String KAT=%s;\n}\n'%(q('list'),q('play'),q('consent'),q('scan'),q('clean'),q('eps'),q('kat')))
 f='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 def art(n,w,h,s,two):
     i=Image.new('RGB',(w*2,h*2),(35,38,41));d=ImageDraw.Draw(i);F=ImageFont.truetype(f,s*2)

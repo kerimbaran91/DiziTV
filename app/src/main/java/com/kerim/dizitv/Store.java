@@ -1,10 +1,11 @@
 package com.kerim.dizitv;
 import android.content.*; import java.util.*; import java.util.regex.*; import org.json.*;
-class Ep { String url = "", title = "", img = "", dur = "", page = "", src = "", ref = "", ua = "", click = "", text = "", head = "", au = "", ahead = ""; int akind; long srcAt; int kind; int season = 1, num;
+class Ep { String url = "", title = "", img = "", dur = "", page = "", src = "", ref = "", ua = "", click = "", text = "", katq = "", head = "", au = "", ahead = ""; int akind; long srcAt; int kind; int season = 1, num;
   int secs() { int s = 0; for (String p : dur.split(":")) try { s = s * 60 + Integer.parseInt(p.trim()); } catch (NumberFormatException e) { return 0; } return s; } }
 class Series { String id = "", name = "", img = "", last = "", page = ""; long lastAt, wayAt;
   /** Beim Testen gewaehlte Quelle, z. B. "HLS|1280x720|3". Gilt fuer alle Folgen. */
   String pick = "";
+  /** Aus einem Videokatalog geoeffnet. */ boolean kachel; /** Gewaehlte Bildhoehe im Player: 0 = nichts gewaehlt, -1 = automatisch. */ int qual;
   static String name(String pick) { String[] p = pick.split("\\|"); return p[0] + (p.length > 1 && p[1].length() > 0 ? " " + p[1] : ""); }
   /** Hat zuletzt nur der Player der Webseite funktioniert? Dann gleich diesen Weg nehmen; nach drei Tagen wird wieder direkt versucht. */
   boolean viaPage() { return System.currentTimeMillis() - wayAt < 3 * 86400000L; } List<Ep> eps = new ArrayList<Ep>();
@@ -21,18 +22,18 @@ class Store {
   private void load() {
     try { prog = new JSONObject(p.getString("progress", "{}")); } catch (JSONException e) { }
     try { JSONArray a = new JSONArray(p.getString("series", "[]"));
-      for (int i = 0; i < a.length(); i++) { JSONObject o = a.getJSONObject(i); Series s = new Series(); s.id = o.getString("id"); s.name = o.optString("name"); s.img = o.optString("img"); s.last = o.optString("last"); s.lastAt = o.optLong("at"); s.page = o.optString("pg"); s.wayAt = o.optLong("wy"); s.pick = o.optString("pk");
-        JSONArray q = o.getJSONArray("eps"); for (int j = 0; j < q.length(); j++) { JSONObject x = q.getJSONObject(j); Ep e = new Ep(); e.url = x.getString("u"); e.title = x.optString("x"); e.img = x.optString("i"); e.dur = x.optString("t"); e.season = x.optInt("s", 1); e.num = x.optInt("n"); e.page = x.optString("pg"); e.src = x.optString("sr"); e.ref = x.optString("rf"); e.ua = x.optString("ua"); e.kind = x.optInt("kd"); e.click = x.optString("ck"); e.text = x.optString("tx"); e.head = x.optString("hd"); e.au = x.optString("au"); e.akind = x.optInt("ak"); e.ahead = x.optString("ah"); e.srcAt = x.optLong("sa"); s.eps.add(e); }
+      for (int i = 0; i < a.length(); i++) { JSONObject o = a.getJSONObject(i); Series s = new Series(); s.id = o.getString("id"); s.name = o.optString("name"); s.img = o.optString("img"); s.last = o.optString("last"); s.lastAt = o.optLong("at"); s.page = o.optString("pg"); s.wayAt = o.optLong("wy"); s.pick = o.optString("pk"); s.kachel = o.optBoolean("ka"); s.qual = o.optInt("ql");
+        JSONArray q = o.getJSONArray("eps"); for (int j = 0; j < q.length(); j++) { JSONObject x = q.getJSONObject(j); Ep e = new Ep(); e.url = x.getString("u"); e.title = x.optString("x"); e.img = x.optString("i"); e.dur = x.optString("t"); e.season = x.optInt("s", 1); e.num = x.optInt("n"); e.page = x.optString("pg"); e.src = x.optString("sr"); e.ref = x.optString("rf"); e.ua = x.optString("ua"); e.kind = x.optInt("kd"); e.click = x.optString("ck"); e.text = x.optString("tx"); e.head = x.optString("hd"); e.katq = x.optString("kq"); e.au = x.optString("au"); e.akind = x.optInt("ak"); e.ahead = x.optString("ah"); e.srcAt = x.optLong("sa"); s.eps.add(e); }
         all.add(s); }
     } catch (JSONException e) { }
   }
   void save() {
-    try { JSONArray a = new JSONArray(); for (Series s : all) { JSONArray q = new JSONArray(); for (Ep e : s.eps) { JSONObject x = new JSONObject().put("u", e.url).put("x", e.title).put("i", e.img).put("t", e.dur).put("s", e.season).put("n", e.num); if (e.page.length() > 0) x.put("pg", e.page).put("sr", e.src.startsWith("data:") ? "" : e.src).put("rf", e.ref).put("ua", e.ua).put("kd", e.kind).put("ck", e.click).put("tx", e.text).put("hd", e.head).put("au", e.au).put("ak", e.akind).put("ah", e.ahead).put("sa", e.srcAt); q.put(x); }
-        a.put(new JSONObject().put("id", s.id).put("name", s.name).put("img", s.img).put("last", s.last).put("at", s.lastAt).put("pg", s.page).put("wy", s.wayAt).put("pk", s.pick).put("eps", q)); }
+    try { JSONArray a = new JSONArray(); for (Series s : all) { JSONArray q = new JSONArray(); for (Ep e : s.eps) { JSONObject x = new JSONObject().put("u", e.url).put("x", e.title).put("i", e.img).put("t", e.dur).put("s", e.season).put("n", e.num); if (e.page.length() > 0) x.put("pg", e.page).put("sr", e.src.startsWith("data:") ? "" : e.src).put("rf", e.ref).put("ua", e.ua).put("kd", e.kind).put("ck", e.click).put("tx", e.text).put("hd", e.head).put("kq", e.katq).put("au", e.au).put("ak", e.akind).put("ah", e.ahead).put("sa", e.srcAt); q.put(x); }
+        a.put(new JSONObject().put("id", s.id).put("name", s.name).put("img", s.img).put("last", s.last).put("at", s.lastAt).put("pg", s.page).put("wy", s.wayAt).put("pk", s.pick).put("ka", s.kachel).put("ql", s.qual).put("eps", q)); }
       p.edit().putString("series", a.toString()).apply(); } catch (JSONException e) { }
   }
   Series get(String id) { for (Series s : all) if (s.id.equals(id)) return s; return null; }
-  void put(Series n) { Series o = get(n.id); if (o == null) all.add(0, n); else { n.last = o.last; n.lastAt = o.lastAt; if (n.wayAt == 0) n.wayAt = o.wayAt; if (n.pick.length() == 0) n.pick = o.pick; all.set(all.indexOf(o), n); } save(); }
+  void put(Series n) { Series o = get(n.id); if (o == null) all.add(0, n); else { n.last = o.last; n.lastAt = o.lastAt; if (n.wayAt == 0) n.wayAt = o.wayAt; if (n.pick.length() == 0) n.pick = o.pick; if (n.qual == 0) n.qual = o.qual; all.set(all.indexOf(o), n); } save(); }
   List<Series> history() { List<Series> l = new ArrayList<Series>(); for (Series s : all) if (s.lastAt > 0) l.add(s); Collections.sort(l, new Comparator<Series>() { public int compare(Series a, Series b) { return a.lastAt < b.lastAt ? 1 : a.lastAt > b.lastAt ? -1 : 0; } }); return l; }
 
   /** Zuletzt gefundene Videoadresse: {Adresse, User-Agent}, hoechstens 12 Stunden alt. */

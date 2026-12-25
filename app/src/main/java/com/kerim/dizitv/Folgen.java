@@ -36,6 +36,8 @@ class Folgen {
   private List<JSONObject> groups(JSONObject o) { List<JSONObject> l = new ArrayList<JSONObject>(); JSONArray a = o.optJSONArray("groups"); for (int i = 0; a != null && i < a.length(); i++) l.add(a.optJSONObject(i)); return l; }
   private static int size(JSONObject g) { JSONArray a = g.optJSONArray("items"); return a == null ? 0 : a.length(); }
   private JSONObject sure() { JSONObject b = null; for (JSONObject o : rep.values()) for (JSONObject g : groups(o)) if (g.optBoolean("sure") && (b == null || g.optInt("score") > b.optInt("score"))) b = g; return b; }
+  /** Steht auf dieser Seite eine Serie statt eines Videos? */
+  boolean serie() { return sure() != null || zones() >= 2; }
   private int zones() { int n = 0; for (JSONObject o : rep.values()) { JSONArray a = o.optJSONArray("seasons"); if (a != null) n = Math.max(n, a.length()); } return n; }
   /** Zeile oben in der Quellenliste: {Titel, Erklaerung} oder null. */
   String[] offer() {
