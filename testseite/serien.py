@@ -19,6 +19,10 @@ def seite(p,q):
         return '<title>Blockserie</title><h1>Blockserie</h1><a href="#a">Staffel 1</a><a href="#b">Staffel 2</a>'+''.join('<ul class="episodes" id="%s">'%k+''.join('<li><a href="/watch/%s%d">Episode %d</a></li>'%(k*3,i,i) for i in range(1,6))+'</ul>' for k in 'ab')
     if p=='/portal':return '<title>Portal</title><h1>Neue Folgen</h1><div class="episodes">'+''.join('<a class=e href="/%s-%d-bolum">%s %d. Bölüm</a>'%(n.lower(),i,n,i) for n,i in(('Alfa',12),('Beta',5),('Gama',33),('Delta',7),('Epsilon',21)))+'</div>'
     if p=='/drmfolge':return '<title>DRM-Serie</title><h1>DRM-Serie</h1><div class="episodes"><a href="/leer?folge-1">Folge 1</a><a href="/leer?folge-2">Folge 2</a><a href="/leer?folge-3">Folge 3</a></div>'
+    if p in('/wahl','/paar'):return '<title>%s</title><h1>Wahlserie %s</h1><div class="episodes">'%(p,p[1:])+''.join('<a href="/wf%s/%d">Folge %d</a> '%(p,i,i) for i in range(1,6))+'</div>'
+    if p.startswith('/wf/'):  # getrennte Bild- und Tonlisten, dazu ganze Streams; bei Folge 3 fehlt 720p, Folge 4 lehnt ab, Folge 5 liefert nur Bild
+        k,n=p[4:].split('/');n=int(n);l=['ton','bild'] if k=='paar' else ['ton','bild','klein','ganz'] if n==1 else ['ganz','klein','ton','bild'] if n==2 else ['bild','klein','ton'] if n==3 else ['kleinzu','ton'] if n==4 else ['kleinstumm','ton']
+        return '<title>Folge</title><h1>Folge %d</h1>'%n+'<script>%s</script>'%';'.join('fetch("/w/%s.m3u8?f=%d").then(r=>r.text())'%(x,n) for x in l)
     if p.startswith('/bau/'):
         k=p[5:];return '<title>%s</title><h1>%s</h1><div class="episodes"><a href="/bauf/%s?folge-1">Folge 1</a><a href="/bauf/%s?folge-2">Folge 2</a></div>'%(k,k,k,k)
     if p.startswith('/bauf/'):return '<title>Folge</title><h1>Folge</h1><p>Text</p><iframe src="http://HOST:8001/baup/%s" width=640 height=360 allow="autoplay" allowfullscreen></iframe>'%p[6:]

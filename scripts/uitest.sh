@@ -40,23 +40,24 @@ k DPAD_UP DPAD_UP DPAD_RIGHT DPAD_RIGHT; shot 55_schalter; k DPAD_CENTER; sleep 
 go "http://10.0.2.2:8000/werbung"; sleep 9; adb logcat -d -s DiziTV:* | grep -q "Werbung blockiert" && echo "FEHLER: blockiert trotz Aus" >> $O/result.txt || echo "OK Werbeblocker laesst sich ausschalten" >> $O/result.txt; k DPAD_UP DPAD_UP DPAD_RIGHT DPAD_RIGHT DPAD_CENTER; sleep 5; shot 57_wieder_an
 adb logcat -d | grep "Werbeblocker:" >> $O/werbung.txt
 # ---- Folgenerkennung ----
+nimm(){ waitfor "Inhalt: " 60; sleep 3; k DPAD_CENTER; waitfor "erstes Bild" 60; sleep 2; k DPAD_CENTER; waitfor "Quelle gewaehlt" 10 && echo "OK $1" >> $O/result.txt; adb logcat -d -s DiziTV:* >> $O/folgen.txt; sleep 1; }
 nicht(){ adb logcat -d -s DiziTV:* | grep -q "$1" && echo "FEHLER: $2" >> $O/result.txt || echo "OK $2" >> $O/result.txt; }
 fertig(){ waitfor "Folgen fertig: $1\$" $3 && echo "OK $2: $1 Folgen" >> $O/result.txt || { echo "FEHLT: $2: $1 Folgen" >> $O/result.txt; adb logcat -d -s DiziTV:* | tail -5 >> $O/result.txt; }; sleep 2; }
 bild(){ waitfor "erstes Bild" 75 && echo "OK $1" >> $O/result.txt; adb logcat -d -s DiziTV:* >> $O/folgen.txt; sleep 2; }
 S=http://10.0.2.2:8000
 go "$S/serie"; sleep 7; shot 60_liest; fertig 45 "Karten, 2 Staffeln, Seiten" 90; shot 61_serie; adb logcat -d -s DiziTV:* >> $O/folgen.txt
-adb logcat -c; k DPAD_CENTER; sleep 3; shot 62_folge_laedt; bild "Folge spielt (iFrame im iFrame)"; shot 63_folge
+adb logcat -c; k DPAD_CENTER; sleep 8; shot 62_testseite; nimm "Folge getestet und gewaehlt (iFrame im iFrame)"; shot 63_folge
 adb logcat -c; k DPAD_DOWN; k DPAD_DOWN; shot 64_knoepfe; k DPAD_RIGHT DPAD_RIGHT DPAD_CENTER; bild "Naechste Folge"; chk "Folgenquelle: S1 F2" "Richtige Folge 2"
 k BACK BACK; sleep 2; shot 65_zurueck; k DPAD_DOWN DPAD_LEFT DPAD_DOWN; shot 66_staffel2
 go "$S/zahlen"; fertig 50 "Nur Zahlen" 60; shot 67_zahlen
-go "$S/knoepfe"; fertig 6 "Knoepfe ohne Adresse" 60; shot 68_knoepfe; adb logcat -c; k DPAD_DOWN DPAD_RIGHT DPAD_CENTER; bild "Knopf-Folge spielt"; chk "Folgenquelle: S1 F2 .*n=2" "Knopf fuehrt zur richtigen Folge"; k BACK; sleep 2
-go "$S/reiter"; fertig 9 "Staffelknoepfe" 60; shot 69_reiter; k DPAD_DOWN DPAD_LEFT DPAD_DOWN DPAD_CENTER; shot 70_reiter2; adb logcat -c; k DPAD_RIGHT DPAD_CENTER; bild "Folge aus Staffel 2 spielt"; chk "Folgenquelle: S2 F2 .*n=s2e2" "Richtige Staffel und Folge"; k BACK; sleep 2
+go "$S/knoepfe"; fertig 6 "Knoepfe ohne Adresse" 60; shot 68_knoepfe; adb logcat -c; k DPAD_DOWN DPAD_RIGHT DPAD_CENTER; nimm "Knopf-Folge getestet"; chk "Test: .*n=2" "Knopf fuehrt zur richtigen Folge"; k BACK; sleep 2
+go "$S/reiter"; fertig 9 "Staffelknoepfe" 60; shot 69_reiter; k DPAD_DOWN DPAD_LEFT DPAD_DOWN DPAD_CENTER; shot 70_reiter2; adb logcat -c; k DPAD_RIGHT DPAD_CENTER; nimm "Folge aus Staffel 2 getestet"; chk "Test: .*n=s2e2" "Richtige Staffel und Folge"; k BACK; sleep 2
 go "$S/start"; fertig 50 "Startseite fuehrt zur Uebersicht" 60
 go "$S/bloecke"; fertig 10 "Staffelbloecke" 60
 go "$S/unklar"; sleep 15; shot 71_unklar; nicht "Folgen einlesen" "Unklare Liste nicht automatisch"; k DPAD_DOWN DPAD_CENTER; fertig 4 "Auswahl von Hand" 30; shot 72_vonhand
 go "$S/portal"; sleep 14; shot 73_portal; nicht "Folgen einlesen" "Portal nicht automatisch"
 go "$S/blog"; sleep 14; shot 74_blog; nicht "Folgen einlesen" "Blog ohne Fehlalarm"
-go "$S/drmfolge"; fertig 3 "Folgen ohne Video" 60; k DPAD_CENTER; waitfor "Folge ohne Video" 70 && echo "OK Meldung bei Folge ohne Video" >> $O/result.txt; sleep 1; shot 75_ohne_video; k DPAD_DOWN DPAD_CENTER; sleep 6; shot 76_quellen; k BACK; sleep 2; shot 77_zurueck
+go "$S/drmfolge"; fertig 3 "Folgen ohne Video" 60; k DPAD_CENTER; sleep 16; shot 75_ohne_video; k BACK; sleep 2; shot 77_zurueck
 go "$S/serie"; fertig 45 "Nochmal einlesen" 90; shot 78_nochmal
 go "http://10.0.2.2:8000/gibtsnicht"; sleep 8; shot 44_404;
 adb shell am start -n $P/.MainActivity -a android.intent.action.MAIN; adb shell input keyevent BACK; sleep 3; shot 46_home

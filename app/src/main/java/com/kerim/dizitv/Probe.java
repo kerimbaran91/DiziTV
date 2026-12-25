@@ -2,12 +2,19 @@ package com.kerim.dizitv;
 import java.io.*; import java.net.*; import java.util.*; import java.util.regex.*;
 /** Prueft eine Medienquelle rein technisch: Inhalt, Aufloesungen, Dauer, Zugriff. Kennt keine Anbieter. Reines Java, ohne Android testbar. */
 class Probe {
-  static final int UNKNOWN = -1, FILE = 0, HLS = 1, DASH = 2, BLOB = 3;
+  static final int UNKNOWN = -1, FILE = 0, HLS = 1, DASH = 2, BLOB = 3, PAGE = 4, BOTH = 5;
   /** Eine gefundene Quelle. */
   static class Src {
     String url = "", mime = "", how = "", frame = "", referer = "", error = "", container = ""; String fid = "", poster = ""; double area = -1; boolean el, playing, bg, adlike, ended, script, failed, small; long born; Map<String,String> head; int kind = UNKNOWN, w, h, tries; double secs; long size; boolean checked, checking, ok, drm, live, ad, media = true; final TreeSet<String> sizes = new TreeSet<String>(new Comparator<String>() { public int compare(String a, String b) { int x = hgt(b) - hgt(a); return x != 0 ? x : a.compareTo(b); } });
     static int hgt(String s) { int i = s.indexOf('x'); try { return Integer.parseInt(s.substring(i + 1).trim()); } catch (NumberFormatException e) { return 0; } }
-    String type() { return kind == HLS ? "HLS" : kind == DASH ? "DASH" : kind == BLOB ? "Blob" : container.length() > 0 ? container : "Video"; }
+    int bits; boolean looked, looking, taken; String tested = ""; Src sound; Map<String,Object[]> kids; // bits: 1 = Bild, 2 = Ton, 0 = noch unbekannt
+    /** Groesste Aufloesung, etwa 1280x720. */
+    String top() { return kind == BOTH || !sizes.isEmpty() ? (sizes.isEmpty() ? w > 0 ? w + "x" + h : "" : sizes.first()) : w > 0 && h > 0 ? w + "x" + h : ""; }
+    /** Kennzeichen einer Wahl: Art, Aufloesung, Inhalt. Danach wird bei den anderen Folgen gesucht. */
+    String key() { return type() + "|" + top() + "|" + (kind == BOTH || kind == PAGE ? 3 : bits); }
+    String parts() { return bits == 3 ? "Bild und Ton" : bits == 1 ? "nur Bild" : bits == 2 ? "nur Ton" : ""; }
+    String type() { return kind == PAGE ? "Webseiten-Player" : kind == BOTH ? kindName() + " + Ton" : kindName(); }
+    int base = UNKNOWN; private String kindName() { int kind = this.kind == BOTH ? base : this.kind; return kind == HLS ? "HLS" : kind == DASH ? "DASH" : kind == BLOB ? "Blob" : container.length() > 0 ? container : "Video"; }
     String res() { if (sizes.isEmpty()) return w > 0 && h > 0 ? w + "x" + h : ""; StringBuilder b = new StringBuilder(); for (String s : sizes) b.append(b.length() > 0 ? ", " : "").append(s); return b.toString(); }
     int best() { int m = h; for (String s : sizes) m = Math.max(m, hgt(s)); return m; }
   }
@@ -57,11 +64,17 @@ class Probe {
   }
   private static String attr(String l, String n) { Matcher m = Pattern.compile("(?:^|[,:\\s])" + n + "=(\"[^\"]*\"|[^,\\s>]*)").matcher(l); return m.find() ? m.group(1).replace("\"", "") : ""; }
   static void hls(Src s, Res r, Map<String,String> h) throws IOException {
-    String t = new String(r.data, "UTF-8"), next = null; boolean want = false; keys(t, s);
+    String t = new String(r.data, "UTF-8"), next = null; boolean want = false; keys(t, s); if (t.contains("#EXT-X-STREAM-INF")) kids(s, t, r.url);
     if (t.contains("#EXT-X-STREAM-INF")) { for (String l : t.split("\r?\n")) { l = l.trim(); if (l.startsWith("#EXT-X-STREAM-INF")) { String x = attr(l, "RESOLUTION"); if (x.length() > 0) s.sizes.add(x); want = true; } else if (want && l.length() > 0 && !l.startsWith("#")) { if (next == null) next = l; want = false; } }
       if (next == null) { s.error = "Leere HLS-Liste"; return; } if (h == null) { s.ok = true; return; } Res q = get(new URL(new URL(r.url), next).toString(), h, false); if (q.code >= 400) { s.error = http(q.code); return; } t = new String(q.data, "UTF-8"); keys(t, s); }
     double d = 0; int parts = 0; for (String l : t.split("\r?\n")) if (l.startsWith("#EXTINF:")) { parts++; String x = l.substring(8); int c = x.indexOf(','); try { d += Double.parseDouble((c >= 0 ? x.substring(0, c) : x).trim()); } catch (NumberFormatException e) { } }
     s.live = !t.contains("#EXT-X-ENDLIST") && !t.contains("PLAYLIST-TYPE:VOD"); s.secs = s.live ? 0 : d; s.ok = parts > 0 || s.live && t.contains("#EXT-X-PART"); if (!s.ok) s.error = "HLS-Liste enth\u00e4lt keine Videoteile";
+  }
+  /** Hauptliste: sagt fuer jede Unterliste, welche Aufloesung sie hat und ob sie Bild, Ton oder beides liefert. */
+  static void kids(Src s, String t, String base) throws IOException {
+    s.kids = new HashMap<String,Object[]>(); Set<String> apart = new HashSet<String>(); boolean anyV = false, anyA = false, unsure = false; for (String l : t.split("\r?\n")) if (l.startsWith("#EXT-X-MEDIA:") && attr(l, "TYPE").equals("AUDIO")) { anyA = true; String u = attr(l, "URI"); if (u.length() > 0) { apart.add(attr(l, "GROUP-ID")); s.kids.put(new URL(new URL(base), u).toString(), new Object[]{"", 2}); } }
+    String inf = null; for (String l : t.split("\r?\n")) { l = l.trim(); if (l.startsWith("#EXT-X-STREAM-INF")) inf = l; else if (inf != null && l.length() > 0 && !l.startsWith("#")) { String c = attr(inf, "CODECS").toLowerCase(Locale.ROOT), z = attr(inf, "RESOLUTION"), g = attr(inf, "AUDIO"); boolean v = z.length() > 0 || c.matches(".*(avc|hvc|hev|vp0?9|av01|dvh).*"), a = c.matches(".*(mp4a|ac-3|ec-3|opus|flac).*"); int b = v && apart.contains(g) ? 1 : c.length() == 0 ? 0 : (v ? 1 : 0) | (a ? 2 : 0); if (c.length() == 0 && !apart.contains(g)) unsure = true; anyV |= v; anyA |= a; s.kids.put(new URL(new URL(base), l).toString(), new Object[]{z, b}); inf = null; } }
+    s.bits = anyV && anyA ? 3 : unsure ? 0 : (anyV ? 1 : 0) | (anyA ? 2 : 0);
   }
   private static void keys(String t, Src s) { for (String l : t.split("\r?\n")) if (l.startsWith("#EXT-X-KEY") || l.startsWith("#EXT-X-SESSION-KEY")) { String f = attr(l, "KEYFORMAT"), m = attr(l, "METHOD"); if (m.startsWith("SAMPLE-AES") || f.startsWith("urn:uuid") || f.contains("com.apple.streamingkeydelivery") || f.contains("com.microsoft") || l.contains("skd://")) s.drm = true; } }
   static void dash(Src s, Res r, Map<String,String> h) throws IOException {

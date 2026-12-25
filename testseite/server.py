@@ -17,6 +17,8 @@ if not os.path.exists('ok'):
     ff('-i','b.webm','-an','-c','copy','mse.webm')
     open('geheim','wb').write(bytes(x^90 for x in open('mse.webm','rb').read()))
     ff(*src('640x360','libx264',10),'-c:a','aac','-movflags','+faststart','zehn.mp4')
+    os.makedirs('w',exist_ok=True)
+    for n,q,m in(('ganz','a.mp4',[]),('klein','hls/lo.m3u8',[]),('bild','a.mp4',['-an']),('ton','a.mp4',['-vn']),('kleinbild','hls/lo.m3u8',['-an'])):ff('-i',q,*m,'-c','copy','-hls_time','4','-hls_playlist_type','vod','-hls_segment_filename',f'w/{n}%d.ts',f'w/{n}.m3u8')
     open('ok','w').write('1')
 P={'/':'''<title>Alle Formate</title><h3>MP4</h3><video src="/a.mp4" width=200 preload=metadata></video><h3>WebM im Shadow DOM</h3><div id=s></div><h3>iFrame fremde Seite</h3><iframe src="http://HOST:8001/rahmen" width=300 height=200></iframe>
 <h3>Erst nach Klick</h3><button class="play-button" id=k>Start</button><div id=z></div><a href="/verboten.mp4">Download</a>
@@ -43,6 +45,11 @@ class H(http.server.SimpleHTTPRequestHandler):
         x=serien.seite(p,dict(urllib.parse.parse_qsl(urllib.parse.urlparse(s.path).query)))
         if x:return s.out(200,'text/html; charset=utf-8',x.replace('HOST',s.headers['Host'].split(':')[0]).encode())
         if p in P:return s.out(200,'text/html; charset=utf-8',P[p].replace('HOST',s.headers['Host'].split(':')[0]).encode())
+        if p.startswith('/w/'):
+            k=p[3:].split('.')[0];x={'kleinzu':'klein','kleinstumm':'kleinbild'}.get(k,k)
+            return s.out(200,'application/vnd.apple.mpegurl',open(D+'/w/%s.m3u8'%x).read().replace(x,('/zu/' if k=='kleinzu' else '/ws/')+x).encode())
+        if p.startswith('/zu/'):return s.out(403,'text/plain',b'nein')
+        if p.startswith('/ws/'):return s.out(200,'video/mp2t',open(D+'/w/'+p[4:],'rb').read())
         if p.startswith('/einmal/'):
             if p in EINMAL:return s.out(403,'text/plain',b'schon benutzt')
             EINMAL.add(p);return s.liste('/hls/lang')

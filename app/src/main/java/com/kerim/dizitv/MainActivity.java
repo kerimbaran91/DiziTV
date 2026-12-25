@@ -71,7 +71,7 @@ public class MainActivity extends Activity {
     final Ep e = s.eps.get(Math.max(0, at)); String l = at < 0 ? "Abspielen" : store.startPos(e) > 0 ? "Fortsetzen" : "N\u00e4chste Folge"; if (at >= 0 && store.done(e)) l = "Nochmal ansehen";
     TextView main = Ui.button(this, "\u25b6   " + l + "  \u00b7  S" + e.season + " F" + e.num + (store.startPos(e) > 0 ? "  \u00b7  " + Ui.time(store.pos(e)) : ""), new View.OnClickListener() { public void onClick(View v) { play(s, Math.max(0, at), store.startPos(e)); } }); r.addView(main, Ui.lp(-2, -2, 0, 0, 0, 10, 0));
     if (at >= 0) r.addView(Ui.button(this, "Folge von vorne", new View.OnClickListener() { public void onClick(View v) { play(s, at, 0); } }), Ui.lp(-2, -2, 0, 0, 0, 10, 0));
-    r.addView(Ui.button(this, "Folgen aktualisieren", new View.OnClickListener() { public void onClick(View v) { refresh(s); } }), Ui.lp(-2, -2, 0, 0, 0, 10, 0)); if (s.web()) r.addView(Ui.button(this, "Videos der Seite", v -> scanner(s.page, blockAds(), false)), Ui.lp(-2, -2, 0, 0, 0, 10, 0));
+    r.addView(Ui.button(this, "Folgen aktualisieren", new View.OnClickListener() { public void onClick(View v) { refresh(s); } }), Ui.lp(-2, -2, 0, 0, 0, 10, 0)); if (s.web() && s.pick.length() > 0) r.addView(Ui.button(this, "Quelle \u00e4ndern: " + Series.name(s.pick), v -> episodePage(s, e, "")), Ui.lp(-2, -2, 0, 0, 0, 10, 0)); if (s.web()) r.addView(Ui.button(this, "Videos der Seite", v -> scanner(s.page, blockAds(), false)), Ui.lp(-2, -2, 0, 0, 0, 10, 0));
     if (at >= 0) r.addView(Ui.button(this, "Verlauf l\u00f6schen", new View.OnClickListener() { public void onClick(View v) { ask(s, false); } }), Ui.lp(-2, -2, 0, 0, 0, 10, 0));
     r.addView(Ui.button(this, "Serie l\u00f6schen", new View.OnClickListener() { public void onClick(View v) { ask(s, true); } }));
     LinearLayout low = Ui.box(this, false); b.addView(low, new LinearLayout.LayoutParams(-1, 0, 1)); ScrollView ss = new ScrollView(this); ss.setFocusable(false); ss.setVerticalScrollBarEnabled(false); final LinearLayout tabs = Ui.box(this, true); ss.addView(tabs); low.addView(ss, Ui.lp(Ui.dp(130), -1, 0, 0, 0, 14, 0));
@@ -107,7 +107,9 @@ public class MainActivity extends Activity {
   void preSearch(final Ep e) { final Web w = new Web(this, webHost); pre = w; preEp = e; w.resolve(e, new Web.PlayCb() { public void step(String t) { } public void ready(String u, Map<String,String> hd) { if (pre == w) pre = null; store.putStream(e, u, hd.get("User-Agent")); setFresh(e); android.util.Log.i("DiziTV", "vorbereitet: Folge " + e.num); } public void error(String m, String d) { if (pre == w) pre = null; } }); }
   Web takePre(Ep e) { Web w = pre; if (w == null || preEp != e) { cancelPre(); return null; } pre = null; return w; }
   void cancelPre() { preRun++; if (pre != null) { Web w = pre; pre = null; w.close(); } }
-  void play(Series s, int i, int ms) { cur = s; if (preEp != s.eps.get(i)) cancelPre(); preRun++; closePlayer(); if (touch) setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR); player = new Player(this, s, i, ms); show(player, PLAY); focus(player); }
+  /** Serie von einer Webseite: beim ersten Mal kommt die Testseite, danach startet jede Folge mit der gewaehlten Quelle. */
+  void play(Series s, int i, int ms) { if (s.web() && s.pick.length() == 0) { Ep e = s.eps.get(i); episodePage(s, e, "Welche Quelle soll diese Serie benutzen? Mit OK zur Probe abspielen."); testFrom = ms; return; } launch(s, i, ms); }
+  void launch(Series s, int i, int ms) { cur = s; if (preEp != s.eps.get(i)) cancelPre(); preRun++; closePlayer(); if (touch) setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR); player = new Player(this, s, i, ms); show(player, PLAY); focus(player); }
   void closePlayer() { if (player != null) { player.close(); player = null; if (touch) setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE); } }
 
   // ---------------- Serie hinzufuegen ----------------
@@ -136,14 +138,9 @@ public class MainActivity extends Activity {
   /** Folgen einer Webseitenserie neu einlesen; Kanal D behaelt seinen eigenen Weg. */
   void refresh(Series s) { if (!s.web()) { scan(s.id); return; } scanner(s.page); if (scanner != null && scanner.eps != null) scanner.eps.force = true; }
   /** Quellen und Seite einer einzelnen Folge zeigen. */
-  void episodePage(Series s, Ep e) { scanner(e.page, blockAds(), false, s, e); }
-  void scanner(String url, boolean block, boolean auto, Series fs, Ep fe) { cancelPre(); cancelScan(); closePlayer(); stopScanner(); cur = null; final Scanner[] me = new Scanner[1]; me[0] = scanner = new Scanner(this, webHost, url, block, () -> { if (scanner == me[0] && screen == SCANNER && scanView != null) scanView.update(); }); scanner.ask = this::askOpen; scanner.forS = fs; scanner.forE = fe; scanner.eps = new Folgen(scanner, auto, fe, () -> { if (scanner == me[0] && screen == SCANNER && scanView != null) scanView.update(); }, x -> { if (scanner == me[0] && screen == SCANNER) episodes(x); }); final Scanner sc = me[0]; sc.tr = Trace.start(url); if (auto) sc.hit = x -> direct(sc, x); showScanner(); scanner.start(); }
-  /** Seite zeigt genau ein klares Video und keine Folgenliste: sofort abspielen. Mit Zurueck kommt die Quellenliste. */
-  void direct(final Scanner sc, final Probe.Src x) {
-    if (sc != scanner || screen != SCANNER || sc.open || sc.eps.running || sc.eps.force || sc.eps.offer() != null || !sc.eps.maybe().isEmpty()) return; if (!sc.alone(x)) { if (SystemClock.elapsedRealtime() - sc.t0 < 9000) h.postDelayed(() -> { Probe.Src y = sc.pick(); if (y != null) direct(sc, y); }, 700); return; }
-    long left = sc.dom == 0 ? 800 : 600 - (SystemClock.elapsedRealtime() - sc.dom); if (left > 0) { h.postDelayed(() -> direct(sc, x), left); return; } playSource(sc, x);
-  }
-  void showScanner() { scanView = new ScanView(this, scanner); show(scanView, SCANNER); focus(scanner.closed && scanView.rows.getChildCount() > 0 ? scanView.rows.getChildAt(0) : scanView.show); }
+  void episodePage(Series s, Ep e, String note) { testFrom = store.startPos(e); int f = testFrom; scanner(e.page, blockAds(), false, s, e); testFrom = f; scanner.note = note; if (scanView != null) scanView.update(); }
+  void scanner(String url, boolean block, boolean auto, Series fs, Ep fe) { cancelPre(); cancelScan(); closePlayer(); stopScanner(); cur = null; final Scanner[] me = new Scanner[1]; me[0] = scanner = new Scanner(this, webHost, url, block, () -> { if (scanner == me[0] && screen == SCANNER && scanView != null) scanView.update(); }); scanner.ask = this::askOpen; scanner.forS = fs; scanner.forE = fe; scanner.eps = new Folgen(scanner, auto, fe, () -> { if (scanner == me[0] && screen == SCANNER && scanView != null) scanView.update(); }, x -> { if (scanner == me[0] && screen == SCANNER) episodes(x); }); final Scanner sc = me[0]; sc.tr = Trace.start(url); sc.testing = true; showScanner(); scanner.start(); }
+  void showScanner() { scanView = new ScanView(this, scanner); show(scanView, SCANNER); focus(scanView.good != null ? scanView.good : scanner.closed && scanView.rows.getChildCount() > 0 ? scanView.rows.getChildAt(0) : scanView.show); }
   void stopScanner() { if (scanner != null) scanner.stop(); }
   void openPage() { if (scanner == null || scanner.web == null) return; scanner.show(true); toast("Pfeile bewegen den Zeiger, OK klickt, Zur\u00fcck zeigt die Quellen"); }
   /** Folgenliste fertig: speichern und wie eine Serie anzeigen. Schon bekannte Folgen bleiben erhalten. */
@@ -151,13 +148,16 @@ public class MainActivity extends Activity {
     Series o = store.get(s.id); int neu = s.eps.size(); if (o != null) { Map<String,Ep> k = new HashMap<String,Ep>(); for (Ep e : s.eps) k.put(e.season + "x" + e.num, e); for (Ep e : o.eps) { Ep n = k.get(e.season + "x" + e.num); if (n == null) s.eps.add(e); else if (n.url.equals(e.url)) { n.src = e.src; n.ref = e.ref; n.ua = e.ua; n.kind = e.kind; n.srcAt = e.srcAt; n.head = e.head; } } Folgen.sort(s); neu = s.eps.size() - o.eps.size(); }
     stopScanner(); scanner = null; store.put(s); toast(o == null ? neu + " Folgen hinzugef\u00fcgt" : neu > 0 ? neu + " neue Folgen" : "Alles aktuell"); focusId = s.id; fromHistory = false; season = 0; detail(s);
   }
-  /** Seite bleibt geladen, bis der Player ein Bild hat: klappt die Quelle nicht, uebernimmt sie ohne neues Laden. */
-  Scanner give;
-  /** x = null: im Player der Webseite abspielen. */
-  void playSource(Scanner sc, Probe.Src x) {
-    if (sc.forE != null) { Ep e = sc.forE; Series s = sc.forS; if (x != null) { Player.keep(sc, x, e); s.wayAt = 0; } else { e.src = ""; s.wayAt = System.currentTimeMillis(); } store.save(); if (sc.web != null) give = sc; else stopScanner(); scanner = null; season = 0; play(s, s.eps.indexOf(e), store.startPos(e)); return; }
-    String id = "v" + Integer.toHexString((sc.page + "|" + (x == null ? "seite" : ScanView.address(x))).hashCode()) + (x == null ? "" : Integer.toHexString(x.type().hashCode())); Series s = new Series(); s.id = id; s.name = sc.title.length() > 0 ? sc.title : host(sc.page); s.img = sc.img; Ep e = new Ep(); e.url = id; e.page = sc.page; if (x != null) Player.keep(sc, x, e); else s.wayAt = System.currentTimeMillis(); e.title = s.name; e.img = sc.img; e.num = 1; e.dur = x == null ? "" : x.live ? "LIVE" : x.secs > 0 ? Ui.time((int) (x.secs * 1000)) : ""; s.eps.add(e); store.put(s); focusId = id; fromHistory = false; if (sc.web != null) give = sc; else stopScanner(); play(s, 0, store.startPos(e));
+  /** Quelle zur Probe abspielen. Die Seite bleibt dabei geladen, damit weiter getestet werden kann. */
+  Scanner give; Probe.Src testSrc; int testFrom;
+  void test(Scanner sc, Probe.Src x) {
+    Series s = sc.forS; Ep e = sc.forE; if (e == null) { s = new Series(); s.id = "v" + Integer.toHexString(sc.page.hashCode()); Series o = store.get(s.id); s.name = sc.title.length() > 0 ? sc.title : host(sc.page); s.img = sc.img; e = new Ep(); e.url = s.id; e.page = sc.page; e.title = s.name; e.img = sc.img; e.num = 1; e.dur = x.live ? "LIVE" : x.secs > 0 ? Ui.time((int) (x.secs * 1000)) : ""; s.eps.add(e); testFrom = o == null ? 0 : store.startPos(e); }
+    if (sc.open) sc.show(false); give = sc; testSrc = x; launch(s, s.eps.indexOf(e), testFrom);
   }
+  /** Auf der Testseite gewaehlt: speichern. */
+  void chosen(Player p) { if (p.s.video()) store.put(p.s); else store.save(); focusId = p.s.id; fromHistory = false; scanner = null; cur = p.s; testFrom = 0; }
+  /** Gewaehlte Quelle ging nicht: Testseite mit der noch geladenen Seite, sonst neu laden. */
+  void retest(Scanner sc, Series s, Ep e, int from, String note) { closePlayer(); testFrom = from; if (sc == null || sc.web == null) { episodePage(s, e, note); testFrom = from; return; } stopScanner(); scanner = sc; sc.forS = s; sc.forE = e; sc.hit = null; sc.want = null; sc.lost = null; sc.web2 = null; sc.fired = false; sc.quick = false; sc.testing = true; sc.note = note; final Scanner me = sc; sc.cb = () -> { if (scanner == me && screen == SCANNER && scanView != null) scanView.update(); }; for (Probe.Src x : sc.all.values()) sc.look(x); sc.hush(false); showScanner(); }
   void submit(String t) { String id = Store.slug(t); String u = Probe.link(t); if (u != null) lastUrl = u; if (id == null && u != null) { hideKeyboard(); scanner(u); return; } if (id == null) { String m = NOLINK; if (screen == ADD && status != null) status.setText(m); else toast(m); return; } hideKeyboard(); scan(id); }
   void hideKeyboard() { View v = getCurrentFocus(); if (v != null) ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(v.getWindowToken(), 0); }
   /** Holt Adressen, die vom Handy geschickt wurden (bleiben 12 Stunden liegen). */
@@ -193,11 +193,11 @@ public class MainActivity extends Activity {
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); handle(i); }
 
   // ---------------- Tasten und Lebenslauf ----------------
-  void back() { if (screen == SCANNER) { if (scanner.hideCustom()) return; if (scanner.open) { scanner.show(false); scanView.update(); focus(scanView.good != null ? scanView.good : scanView.show); return; } Series fs = scanner.forS; stopScanner(); scanner = null; if (fs != null) { season = 0; detail(fs); } else after(); return; } if (screen == PLAY && cur != null && cur.video()) { closePlayer(); if (scanner != null && scanner.page.equals(cur.eps.get(0).page)) showScanner(); else home(); return; } if (screen == PLAY) { closePlayer(); season = 0; detail(cur); } else if (screen == DETAIL) home(); else if (screen == SCAN) { cancelScan(); after(); } else if (screen == ADD && !store.all.isEmpty()) home(); else finish(); }
+  void back() { if (screen == SCANNER) { if (scanner.hideCustom()) return; if (scanner.open) { scanner.show(false); scanView.update(); focus(scanView.good != null ? scanView.good : scanView.show); return; } Series fs = scanner.forS; stopScanner(); scanner = null; if (fs != null && fs.web()) { season = 0; detail(fs); } else after(); return; } if (screen == PLAY && player != null && player.test) { Scanner sc = player.tsc; closePlayer(); if (sc.web != null) sc.hush(false); scanner = sc; showScanner(); return; } if (screen == PLAY && cur != null && cur.video()) { closePlayer(); if (scanner != null && scanner.page.equals(cur.eps.get(0).page)) showScanner(); else home(); return; } if (screen == PLAY) { closePlayer(); season = 0; detail(cur); } else if (screen == DETAIL) home(); else if (screen == SCAN) { cancelScan(); after(); } else if (screen == ADD && !store.all.isEmpty()) home(); else finish(); }
   @Override public void onBackPressed() { if (screen == PLAY && player != null && player.back()) return; back(); }
   @Override public boolean dispatchKeyEvent(KeyEvent e) { if (screen == SCANNER && scanner != null && scanner.key(e)) return true; if (screen == PLAY && player != null && player.key(e)) return true; return super.dispatchKeyEvent(e); }
   @Override protected void onResume() { super.onResume(); visible = true; h.removeCallbacks(poller); h.postDelayed(poller, 500); }
   @Override protected void onPause() { super.onPause(); visible = false; h.removeCallbacks(poller); if (player != null) player.save(false); }
-  @Override protected void onStop() { super.onStop(); cancelPre(); if (screen == PLAY) back(); else if (screen == SCANNER) { stopScanner(); scanView.update(); } }
+  @Override protected void onStop() { super.onStop(); cancelPre(); if (screen == PLAY) back(); if (screen == SCANNER) { stopScanner(); scanView.update(); } }
   @Override protected void onDestroy() { stopScanner(); cancelPre(); cancelScan(); closePlayer(); h.removeCallbacksAndMessages(null); super.onDestroy(); }
 }

@@ -39,7 +39,7 @@ jobs:
       matrix:
         include:
           - { zweig: ci-test, skript: uitest, ziel: android-tv, arch: x86, profil: tv_1080p }
-          - { zweig: ci-mess, skript: messung, ziel: android-tv, arch: x86, profil: tv_1080p }
+          - { zweig: ci-mess, skript: wahl, ziel: android-tv, arch: x86, profil: tv_1080p }
           - { zweig: ci-handy, skript: handytest, ziel: google_apis, arch: x86_64, profil: pixel_6 }
     steps:
       - uses: actions/checkout@v4
