@@ -37,6 +37,8 @@ jobs:
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null
           (python3 testseite/server.py > /tmp/srv.log 2>&1 &); for i in $(seq 90); do grep -q bereit /tmp/srv.log && break; sleep 1; done; cat /tmp/srv.log
           mkdir -p uit test/o; javac -nowarn -d test/o app/src/main/java/com/kerim/dizitv/Probe.java test/P.java && java -cp test/o com.kerim.dizitv.P | tee uit/probe.txt
+          curl -sfL -o /tmp/l1 https://easylist.to/easylist/easylist.txt; curl -sfL -o /tmp/l2 https://easylist.to/easylistgermany/easylistgermany.txt; curl -sfL -o /tmp/l3 https://filters.adtidy.org/extension/ublock/filters/13.txt; ls -l /tmp/l1 /tmp/l2 /tmp/l3 | tee uit/listen_ci.txt
+          javac -nowarn -d test/o app/src/main/java/com/kerim/dizitv/Blocker.java test/B.java && java -cp test/o com.kerim.dizitv.B /tmp/l1 /tmp/l2 /tmp/l3 | tee -a uit/listen_ci.txt || true
       - name: Virtueller Android TV
         uses: reactivecircus/android-emulator-runner@v2
         with:

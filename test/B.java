@@ -1,0 +1,10 @@
+package com.kerim.dizitv;
+public class B { static int bad; static void eq(Object a,Object b){ if(!String.valueOf(a).equals(String.valueOf(b))){bad++;System.out.println("FEHLER "+a+" != "+b+" @"+new Exception().getStackTrace()[1].getLineNumber());} }
+ public static void main(String[] z) throws Exception {
+  String P="https://www.seite.com.tr/film";
+  eq(Blocker.site("cdn.a.com.tr"),"a.com.tr");eq(Blocker.site("www.beispiel.de"),"beispiel.de");eq(Blocker.site("10.0.2.2"),"10.0.2.2");eq(Blocker.host("https://u:p@A.de:81/x"),"a.de");
+  eq(Blocker.ad("https://googleads.g.doubleclick.net/x",P),true);eq(Blocker.ad("https://cdn.seite.com.tr/v.m3u8",P),false);eq(Blocker.ad("https://video-cdn.net/v.mp4",P),false);eq(Blocker.ad("https://popads.net/","https://popads.net/x"),false);
+  Blocker.Rules r=Blocker.parse(new Blocker.Rules(),"! Kommentar\n[Adblock]\n||werbung.de^\n||teil.de/ads/*$third-party\n||nurpopup.de^$popup\n||mitdomain.de^$domain=seite.com.tr\n||andere.de^$domain=x.de\n@@||werbung.de/gut/\n||kaputt.de^$csp=x\nseite.com.tr##.banner\n##.allgemein\nseite.com.tr##div:has-text(x)\n||a.de^$script,third-party\n||bild.de/x|\n");Blocker.rules=r;
+  eq(Blocker.ad("https://www.werbung.de/a.js",P),true);eq(Blocker.ad("https://werbung.de/gut/a.js",P),false);eq(Blocker.ad("https://teil.de/ads/1",P),true);eq(Blocker.ad("https://teil.de/film/ads/1",P),false);eq(Blocker.ad("https://nurpopup.de/",P),false);eq(Blocker.ad("https://nurpopup.de/",P,true),true);eq(Blocker.ad("https://mitdomain.de/",P),true);eq(Blocker.ad("https://andere.de/",P),false);eq(Blocker.ad("https://kaputt.de/",P),false);eq(Blocker.ad("https://a.de/",P),true);eq(Blocker.ad("https://nichtwerbung.de/",P),false);eq(Blocker.css(P).trim(),".banner{display:none!important}");
+  for(String f:z){String t=new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(f)),"UTF-8");long a=System.nanoTime();Blocker.Rules q=Blocker.parse(new Blocker.Rules(),t);System.out.println(f+": "+q.lines+" Regeln, "+q.hosts.size()+" Server, "+(System.nanoTime()-a)/1000000+" ms");}
+  System.out.println(bad==0?"Werbeblocker-Pruefungen ok":"Fehler: "+bad);}}

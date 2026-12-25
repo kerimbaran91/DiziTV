@@ -10,7 +10,7 @@
 | Videos unter 20 Minuten und Livestreams wurden übersprungen | Gilt nur noch bei der automatischen Folgenerkennung von Kanal D |
 | Nur MP4, HLS | Zusätzlich WebM, DASH, SmoothStreaming, MKV, MOV, FLV, AVI, OGG u. a. |
 
-Der Scanner (`Scanner`, `Probe`, `ScanView`) enthält keine Listen erlaubter oder gesperrter Domains und keine Filter
+Abgesehen vom abschaltbaren Werbeblocker enthält der Scanner (`Scanner`, `Probe`, `ScanView`) keine Listen erlaubter oder gesperrter Domains und keine Filter
 nach Anbieter, Kategorie, Dauer, Größe oder Auflösung. Es gibt auch keine Sonderbehandlung einzelner Anbieter.
 
 ## Nur in der Kanal-D-Serienlogik (`Web`, `Hls`, `Store.slug`)
@@ -19,6 +19,16 @@ nach Anbieter, Kategorie, Dauer, Größe oder Auflösung. Es gibt auch keine Son
 - Fragmane und Zusammenfassungen zählen nicht als Folge.
 - Die Einwilligungsabfrage wird nur hier automatisch bestätigt. Auf anderen Seiten entscheidet der Nutzer über „Seite anzeigen“.
 - Kurze Kanal-D-Videos sind über „Nur nach Videos scannen“ erreichbar.
+
+## Werbeblocker (seit 1.7, abschaltbar)
+
+Auf Wunsch des Nutzers. Schalter in der Quellenliste, dazu „Ohne Werbeblocker neu scannen“, wenn nichts gefunden wird.
+
+- Blockiert Anfragen an fremde Werbe- und Trackingserver nach öffentlichen Filterlisten: EasyList, EasyList Germany und AdGuard Turkish. Die Listen werden beim Nutzer geladen und alle 4 Tage erneuert.
+- Die aufgerufene Seite selbst wird nie gesperrt. Medienquellen von Werbeservern werden nicht blockiert, sondern als „Werbung“ gekennzeichnet.
+- Wechsel zu fremden Webseiten: bekannte Werbung wird verhindert, sonst fragt die App. Beim unsichtbaren Scan bleibt sie auf der Seite.
+- Ausgewertet werden Regeln mit fester Serveradresse (`||server^`) und seitenbezogene Ausblendregeln, nicht der volle Umfang der Listen.
+- Werbung, die fest im Video steckt, bleibt. Kanal-D-Serien sind vom Blocker nicht betroffen.
 
 ## Technische Grenzen
 

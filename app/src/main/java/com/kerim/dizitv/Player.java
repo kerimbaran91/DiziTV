@@ -41,7 +41,7 @@ class Player extends FrameLayout {
   /** Video aus dem universellen Scanner: gemerkte Quelle direkt, bei Fehler die Seite neu scannen. */
   void findVideo(final int my) {
     final Ep e = ep(); if (retries == 0) { play(e.src, Scanner.headers(e.src, e.ua, e.ref), e.kind); return; }
-    step2("Quelle wird neu gesucht"); final Scanner[] me = new Scanner[1]; me[0] = rescan = new Scanner(act, act.webHost, e.page, () -> { if (!closed && search == my && rescan == me[0]) { Probe.Src x = me[0].same(e.src); if (x != null) use(me[0], x); } }); rescan.start();
+    step2("Quelle wird neu gesucht"); final Scanner[] me = new Scanner[1]; me[0] = rescan = new Scanner(act, act.webHost, e.page, act.blockAds(), () -> { if (!closed && search == my && rescan == me[0]) { Probe.Src x = me[0].same(e.src); if (x != null) use(me[0], x); } }); rescan.start();
     h.postDelayed(() -> { if (closed || search != my || rescan != me[0]) return; List<Probe.Src> l = rescan.list(); if (!l.isEmpty() && l.get(0).ok) { use(rescan, l.get(0)); return; } String m = rescan.pageError.length() > 0 ? rescan.pageError : l.isEmpty() ? "Auf der Seite wurde kein Video mehr gefunden." : l.get(0).error; rescan.stop(); rescan = null; problem("Video nicht erreichbar", lastError + (lastError.length() > 0 ? "\n\n" : "") + m); }, 40000);
   }
   String lastError = "";

@@ -8,7 +8,7 @@ public class MainActivity extends Activity {
   final Handler h = new Handler(Looper.getMainLooper());
 
   @Override protected void onCreate(Bundle b) {
-    super.onCreate(b); Ui.D = getResources().getDisplayMetrics().density; Net.dir = new File(getCacheDir(), "img"); Net.dir.mkdirs(); store = new Store(this); Web.quiet(this, false); crashLog();
+    super.onCreate(b); Ui.D = getResources().getDisplayMetrics().density; Net.dir = new File(getCacheDir(), "img"); Net.dir.mkdirs(); store = new Store(this); if (blockAds()) Lists.start(this); Web.quiet(this, false); crashLog();
     root = new FrameLayout(this); root.setBackgroundColor(Ui.BG); webHost = new Host(this); ui = new FrameLayout(this); ui.setBackgroundColor(Ui.BG); ui.setClickable(true); root.addView(ui, -1, -1); root.addView(webHost, -1, -1); setContentView(root); immersive();
     if (store.all.isEmpty()) add(); else home(); handle(getIntent());
     Updater.check(new Updater.Cb() { public void result(Updater.Rel r, String e) { if (r != null && visible && screen == HOME) offer(r); else update = r; } });
@@ -114,7 +114,11 @@ public class MainActivity extends Activity {
   static final String NOLINK = "Das ist keine Webadresse. Beispiel: https://www.beispiel.de/video";
   // ---------------- Universeller Scanner: jede HTTP(S)-Adresse ----------------
   Scanner scanner; ScanView scanView; String lastUrl = "";
-  void scanner(String url) { cancelPre(); cancelScan(); closePlayer(); stopScanner(); cur = null; final Scanner[] me = new Scanner[1]; me[0] = scanner = new Scanner(this, webHost, url, () -> { if (scanner == me[0] && screen == SCANNER && scanView != null) scanView.update(); }); showScanner(); scanner.start(); }
+  boolean blockAds() { return store.prefs().getBoolean("ads", true); }
+  void toggleAds(Scanner sc) { boolean on = !sc.block; store.prefs().edit().putBoolean("ads", on).apply(); toast(on ? "Werbeblocker ist an" : "Werbeblocker ist aus"); scanner(sc.page, on); }
+  void askOpen(String u, Runnable yes) { Ui.panel(this, "Andere Webseite \u00f6ffnen?", "Die Seite m\u00f6chte zu " + host(u) + " wechseln. Oft ist das Werbung.\n\n" + (u.length() > 200 ? u.substring(0, 200) + "\u2026" : u), new String[]{"Hier bleiben", "\u00d6ffnen"}, i -> { if (i == 1) yes.run(); }); }
+  void scanner(String url) { scanner(url, blockAds()); }
+  void scanner(String url, boolean block) { cancelPre(); cancelScan(); closePlayer(); stopScanner(); cur = null; final Scanner[] me = new Scanner[1]; me[0] = scanner = new Scanner(this, webHost, url, block, () -> { if (scanner == me[0] && screen == SCANNER && scanView != null) scanView.update(); }); scanner.ask = this::askOpen; showScanner(); scanner.start(); }
   void showScanner() { scanView = new ScanView(this, scanner); show(scanView, SCANNER); focus(scanner.closed && scanView.rows.getChildCount() > 0 ? scanView.rows.getChildAt(0) : scanView.show); }
   void stopScanner() { if (scanner != null) scanner.stop(); }
   void openPage() { if (scanner == null || scanner.web == null) return; scanner.show(true); toast("Pfeile bewegen den Zeiger, OK klickt, Zur\u00fcck zeigt die Quellen"); }

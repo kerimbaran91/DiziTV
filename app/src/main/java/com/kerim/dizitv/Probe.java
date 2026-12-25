@@ -5,7 +5,7 @@ class Probe {
   static final int UNKNOWN = -1, FILE = 0, HLS = 1, DASH = 2, BLOB = 3;
   /** Eine gefundene Quelle. */
   static class Src {
-    String url = "", mime = "", how = "", frame = "", referer = "", error = "", container = ""; int kind = UNKNOWN, w, h, tries; double secs; long size; boolean checked, checking, ok, drm, live, media = true; final TreeSet<String> sizes = new TreeSet<String>(new Comparator<String>() { public int compare(String a, String b) { int x = hgt(b) - hgt(a); return x != 0 ? x : a.compareTo(b); } });
+    String url = "", mime = "", how = "", frame = "", referer = "", error = "", container = ""; int kind = UNKNOWN, w, h, tries; double secs; long size; boolean checked, checking, ok, drm, live, ad, media = true; final TreeSet<String> sizes = new TreeSet<String>(new Comparator<String>() { public int compare(String a, String b) { int x = hgt(b) - hgt(a); return x != 0 ? x : a.compareTo(b); } });
     static int hgt(String s) { int i = s.indexOf('x'); try { return Integer.parseInt(s.substring(i + 1).trim()); } catch (NumberFormatException e) { return 0; } }
     String type() { return kind == HLS ? "HLS" : kind == DASH ? "DASH" : kind == BLOB ? "Blob" : container.length() > 0 ? container : "Video"; }
     String res() { if (sizes.isEmpty()) return w > 0 && h > 0 ? w + "x" + h : ""; StringBuilder b = new StringBuilder(); for (String s : sizes) b.append(b.length() > 0 ? ", " : "").append(s); return b.toString(); }

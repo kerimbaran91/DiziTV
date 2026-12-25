@@ -21,6 +21,10 @@ var m=new MediaSource(),v=document.createElement('video');v.muted=true;v.src=URL
 '/rahmen':'<title>r</title><video id=v width=200></video><script>setTimeout(function(){v.src="/versteckt";},1500)</script>',
 '/klick':'''<title>Erst nach Klick</title><style>body{margin:0}div{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;background:#246}</style><div onclick="this.innerHTML='&lt;video width=300 autoplay muted src=/kurz.mp4>&lt;/video>'">Hier klicken</div>''',
 '/umleitung':'',
+'/werbung':'''<title>Seite mit Werbung</title><script src="https://googleads.g.doubleclick.net/pagead/x.js"></script><style>body{margin:0}#d{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#264;font-size:40px}</style>
+<div id=d onclick="this.innerHTML='&lt;video width=300 autoplay muted src=/kurz.mp4>&lt;/video>'">Film starten</div><div id=u style="position:fixed;inset:0;z-index:9999" onclick="window.open('https://popads.net/x')"></div>
+<video src="https://ad.doubleclick.net/spot.mp4" width=1></video><script>setTimeout(function(){location.href='https://popads.net/weg'},3000)</script>''',
+'/fremd':'''<title>Fremder Link</title><style>body{margin:0}a{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;background:#426}</style><a href="https://example.com/" target=_blank>Anderer Link</a>''',
 '/leer':'<title>Ohne Video</title><p>Nur Text</p>'}
 class H(http.server.SimpleHTTPRequestHandler):
     protocol_version='HTTP/1.1'
