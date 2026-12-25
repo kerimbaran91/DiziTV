@@ -8,11 +8,23 @@ public class MainActivity extends Activity {
   final Handler h = new Handler(Looper.getMainLooper());
 
   @Override protected void onCreate(Bundle b) {
-    super.onCreate(b); Ui.D = getResources().getDisplayMetrics().density; Net.dir = new File(getCacheDir(), "img"); Net.dir.mkdirs(); store = new Store(this); if (blockAds()) Lists.start(this); Web.quiet(this, false); crashLog();
+    super.onCreate(b); touch = getPackageManager().hasSystemFeature("android.hardware.touchscreen"); Ui.D = getResources().getDisplayMetrics().density; Net.dir = new File(getCacheDir(), "img"); Net.dir.mkdirs(); store = new Store(this); Trace.on = store.prefs().getBoolean("debug", false); if (blockAds()) Lists.start(this); Web.quiet(this, false); crashLog();
     root = new FrameLayout(this); root.setBackgroundColor(Ui.BG); webHost = new Host(this); ui = new FrameLayout(this); ui.setBackgroundColor(Ui.BG); ui.setClickable(true); root.addView(ui, -1, -1); root.addView(webHost, -1, -1); setContentView(root); immersive();
     if (store.all.isEmpty()) add(); else home(); handle(getIntent());
     Updater.check(new Updater.Cb() { public void result(Updater.Rel r, String e) { if (r != null && visible && screen == HOME) offer(r); else update = r; } });
   }
+  boolean touch;
+  /** Sprungweite beim Doppeltippen in Sekunden. */
+  int jump() { return store.prefs().getInt("jump", 10); }
+  void settings() {
+    List<String> l = new ArrayList<String>(); final List<Runnable> r = new ArrayList<Runnable>(); final SharedPreferences p = store.prefs();
+    if (touch) { l.add("Doppeltippen springt: " + jump() + " Sekunden"); r.add(this::jumps); }
+    l.add("Werbeblocker: " + (blockAds() ? "An" : "Aus")); r.add(() -> { p.edit().putBoolean("ads", !blockAds()).apply(); if (blockAds()) Lists.start(this); settings(); });
+    l.add("Debug-Modus: " + (Trace.on ? "An" : "Aus")); r.add(() -> { Trace.on = !Trace.on; p.edit().putBoolean("debug", Trace.on).apply(); settings(); });
+    l.add("Letzte Messungen ansehen"); r.add(() -> { String t = Trace.read(this); Ui.wide(this, "Letzte Messungen", t.length() == 0 ? "Noch keine Messung. Debug-Modus einschalten und eine Folge starten." : t, () -> { Trace.file(this).delete(); toast("Messungen gel\u00f6scht"); }); });
+    Ui.panel(this, "Einstellungen", null, l.toArray(new String[0]), i -> r.get(i).run());
+  }
+  void jumps() { final int[] v = {5, 10, 15, 20, 30}; String[] t = new String[v.length]; for (int i = 0; i < v.length; i++) t[i] = v[i] + " Sekunden" + (v[i] == 10 ? " (Standard)" : "") + (v[i] == jump() ? "   \u2713" : ""); Ui.panel(this, "Doppeltippen springt", null, t, i -> { store.prefs().edit().putInt("jump", v[i]).apply(); settings(); }); }
   void immersive() { getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION); }
   @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if (f) immersive(); }
   void crashLog() {
@@ -28,7 +40,7 @@ public class MainActivity extends Activity {
   // ---------------- Startseite ----------------
   void home() {
     cancelPre(); stopScanner(); scanner = null; cur = null; ScrollView sv = new ScrollView(this); sv.setFocusable(false); sv.setVerticalScrollBarEnabled(false); LinearLayout b = Ui.box(this, true); b.setPadding(Ui.dp(42), Ui.dp(20), 0, Ui.dp(24)); sv.addView(b);
-    LinearLayout t = Ui.box(this, false); t.setGravity(Gravity.CENTER_VERTICAL); t.addView(Ui.tv(this, "Dizi TV", 26, Ui.TXT, true, 1), Ui.lp(0, -2, 1, 6, 0, 0, 0)); t.addView(Ui.button(this, "Version " + Updater.NAME + "  \u00b7  Update suchen", new View.OnClickListener() { public void onClick(View v) { searchUpdate(); } }), Ui.lp(-2, -2, 0, 0, 0, 42, 0)); b.addView(t);
+    LinearLayout t = Ui.box(this, false); t.setGravity(Gravity.CENTER_VERTICAL); t.addView(Ui.tv(this, "Dizi TV", 26, Ui.TXT, true, 1), Ui.lp(0, -2, 1, 6, 0, 0, 0)); t.addView(Ui.button(this, "Einstellungen", v -> settings()), Ui.lp(-2, -2, 0, 0, 0, 10, 0)); t.addView(Ui.button(this, "Version " + Updater.NAME + "  \u00b7  Update suchen", new View.OnClickListener() { public void onClick(View v) { searchUpdate(); } }), Ui.lp(-2, -2, 0, 0, 0, 42, 0)); b.addView(t);
     View first = null, wish = null; List<Series> hist = store.history(); List<Series> vids = new ArrayList<Series>(); for (Series x : store.all) if (x.video()) vids.add(x);
     if (!hist.isEmpty()) { b.addView(head("Verlauf")); LinearLayout r = row(b);
       for (final Series s : hist) { int i = Math.max(0, store.resume(s)); Ep e = s.eps.get(i); Ui.Card c = tile(r, s, e.img.length() > 0 ? e.img : s.img, (s.video() ? host(e.page) : "S" + e.season + " F" + e.num) + (store.startPos(e) > 0 ? "  \u00b7  " + Ui.time(store.pos(e)) : ""), true); progress(c, e, true); if (first == null) first = c.root; if (fromHistory && s.id.equals(focusId)) wish = c.root; } }
@@ -95,8 +107,8 @@ public class MainActivity extends Activity {
   void preSearch(final Ep e) { final Web w = new Web(this, webHost); pre = w; preEp = e; w.resolve(e, new Web.PlayCb() { public void step(String t) { } public void ready(String u, Map<String,String> hd) { if (pre == w) pre = null; store.putStream(e, u, hd.get("User-Agent")); setFresh(e); android.util.Log.i("DiziTV", "vorbereitet: Folge " + e.num); } public void error(String m, String d) { if (pre == w) pre = null; } }); }
   Web takePre(Ep e) { Web w = pre; if (w == null || preEp != e) { cancelPre(); return null; } pre = null; return w; }
   void cancelPre() { preRun++; if (pre != null) { Web w = pre; pre = null; w.close(); } }
-  void play(Series s, int i, int ms) { cur = s; if (preEp != s.eps.get(i)) cancelPre(); preRun++; closePlayer(); player = new Player(this, s, i, ms); show(player, PLAY); focus(player); }
-  void closePlayer() { if (player != null) { player.close(); player = null; } }
+  void play(Series s, int i, int ms) { cur = s; if (preEp != s.eps.get(i)) cancelPre(); preRun++; closePlayer(); if (touch) setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR); player = new Player(this, s, i, ms); show(player, PLAY); focus(player); }
+  void closePlayer() { if (player != null) { player.close(); player = null; if (touch) setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE); } }
 
   // ---------------- Serie hinzufuegen ----------------
   void add() {
@@ -125,18 +137,23 @@ public class MainActivity extends Activity {
   void refresh(Series s) { if (!s.web()) { scan(s.id); return; } scanner(s.page); if (scanner != null && scanner.eps != null) scanner.eps.force = true; }
   /** Quellen und Seite einer einzelnen Folge zeigen. */
   void episodePage(Series s, Ep e) { scanner(e.page, blockAds(), false, s, e); }
-  void scanner(String url, boolean block, boolean auto, Series fs, Ep fe) { cancelPre(); cancelScan(); closePlayer(); stopScanner(); cur = null; final Scanner[] me = new Scanner[1]; me[0] = scanner = new Scanner(this, webHost, url, block, () -> { if (scanner == me[0] && screen == SCANNER && scanView != null) scanView.update(); }); scanner.ask = this::askOpen; scanner.forS = fs; scanner.forE = fe; scanner.eps = new Folgen(scanner, auto, fe, () -> { if (scanner == me[0] && screen == SCANNER && scanView != null) scanView.update(); }, x -> { if (scanner == me[0] && screen == SCANNER) episodes(x); }); showScanner(); scanner.start(); }
+  void scanner(String url, boolean block, boolean auto, Series fs, Ep fe) { cancelPre(); cancelScan(); closePlayer(); stopScanner(); cur = null; final Scanner[] me = new Scanner[1]; me[0] = scanner = new Scanner(this, webHost, url, block, () -> { if (scanner == me[0] && screen == SCANNER && scanView != null) scanView.update(); }); scanner.ask = this::askOpen; scanner.forS = fs; scanner.forE = fe; scanner.eps = new Folgen(scanner, auto, fe, () -> { if (scanner == me[0] && screen == SCANNER && scanView != null) scanView.update(); }, x -> { if (scanner == me[0] && screen == SCANNER) episodes(x); }); final Scanner sc = me[0]; sc.tr = Trace.start(url); if (auto) sc.hit = x -> direct(sc, x); showScanner(); scanner.start(); }
+  /** Seite zeigt genau ein klares Video und keine Folgenliste: sofort abspielen. Mit Zurueck kommt die Quellenliste. */
+  void direct(final Scanner sc, final Probe.Src x) {
+    if (sc != scanner || screen != SCANNER || sc.open || sc.eps.running || sc.eps.force || sc.eps.offer() != null || !sc.eps.maybe().isEmpty()) return; if (!sc.alone(x)) { if (SystemClock.elapsedRealtime() - sc.t0 < 9000) h.postDelayed(() -> { Probe.Src y = sc.pick(); if (y != null) direct(sc, y); }, 700); return; }
+    long left = sc.dom == 0 ? 800 : 600 - (SystemClock.elapsedRealtime() - sc.dom); if (left > 0) { h.postDelayed(() -> direct(sc, x), left); return; } playSource(sc, x);
+  }
   void showScanner() { scanView = new ScanView(this, scanner); show(scanView, SCANNER); focus(scanner.closed && scanView.rows.getChildCount() > 0 ? scanView.rows.getChildAt(0) : scanView.show); }
   void stopScanner() { if (scanner != null) scanner.stop(); }
   void openPage() { if (scanner == null || scanner.web == null) return; scanner.show(true); toast("Pfeile bewegen den Zeiger, OK klickt, Zur\u00fcck zeigt die Quellen"); }
   /** Folgenliste fertig: speichern und wie eine Serie anzeigen. Schon bekannte Folgen bleiben erhalten. */
   void episodes(Series s) {
-    Series o = store.get(s.id); int neu = s.eps.size(); if (o != null) { Map<String,Ep> k = new HashMap<String,Ep>(); for (Ep e : s.eps) k.put(e.season + "x" + e.num, e); for (Ep e : o.eps) { Ep n = k.get(e.season + "x" + e.num); if (n == null) s.eps.add(e); else if (n.url.equals(e.url)) { n.src = e.src; n.ref = e.ref; n.ua = e.ua; n.kind = e.kind; n.srcAt = e.srcAt; } } Folgen.sort(s); neu = s.eps.size() - o.eps.size(); }
+    Series o = store.get(s.id); int neu = s.eps.size(); if (o != null) { Map<String,Ep> k = new HashMap<String,Ep>(); for (Ep e : s.eps) k.put(e.season + "x" + e.num, e); for (Ep e : o.eps) { Ep n = k.get(e.season + "x" + e.num); if (n == null) s.eps.add(e); else if (n.url.equals(e.url)) { n.src = e.src; n.ref = e.ref; n.ua = e.ua; n.kind = e.kind; n.srcAt = e.srcAt; n.head = e.head; } } Folgen.sort(s); neu = s.eps.size() - o.eps.size(); }
     stopScanner(); scanner = null; store.put(s); toast(o == null ? neu + " Folgen hinzugef\u00fcgt" : neu > 0 ? neu + " neue Folgen" : "Alles aktuell"); focusId = s.id; fromHistory = false; season = 0; detail(s);
   }
   void playSource(Scanner sc, Probe.Src x) {
     if (sc.forE != null) { Ep e = sc.forE; Series s = sc.forS; Player.keep(sc, x, e); store.save(); stopScanner(); scanner = null; season = 0; play(s, s.eps.indexOf(e), store.startPos(e)); return; }
-    String id = "v" + Integer.toHexString((sc.page + "|" + ScanView.address(x)).hashCode()) + Integer.toHexString(x.type().hashCode()); Series s = new Series(); s.id = id; s.name = sc.title.length() > 0 ? sc.title : host(sc.page); s.img = sc.img; Ep e = new Ep(); e.url = id; e.page = sc.page; e.src = x.url; e.ref = x.referer; e.ua = sc.ua; e.kind = Math.max(0, x.kind); e.title = s.name; e.img = sc.img; e.num = 1; e.dur = x.live ? "LIVE" : x.secs > 0 ? Ui.time((int) (x.secs * 1000)) : ""; s.eps.add(e); store.put(s); focusId = id; fromHistory = false; stopScanner(); play(s, 0, store.startPos(e));
+    String id = "v" + Integer.toHexString((sc.page + "|" + ScanView.address(x)).hashCode()) + Integer.toHexString(x.type().hashCode()); Series s = new Series(); s.id = id; s.name = sc.title.length() > 0 ? sc.title : host(sc.page); s.img = sc.img; Ep e = new Ep(); e.url = id; e.page = sc.page; Player.keep(sc, x, e); e.title = s.name; e.img = sc.img; e.num = 1; e.dur = x.live ? "LIVE" : x.secs > 0 ? Ui.time((int) (x.secs * 1000)) : ""; s.eps.add(e); store.put(s); focusId = id; fromHistory = false; stopScanner(); play(s, 0, store.startPos(e));
   }
   void submit(String t) { String id = Store.slug(t); String u = Probe.link(t); if (u != null) lastUrl = u; if (id == null && u != null) { hideKeyboard(); scanner(u); return; } if (id == null) { String m = NOLINK; if (screen == ADD && status != null) status.setText(m); else toast(m); return; } hideKeyboard(); scan(id); }
   void hideKeyboard() { View v = getCurrentFocus(); if (v != null) ((android.view.inputmethod.InputMethodManager) getSystemService(INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(v.getWindowToken(), 0); }

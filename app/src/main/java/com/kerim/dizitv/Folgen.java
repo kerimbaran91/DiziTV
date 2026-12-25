@@ -12,7 +12,7 @@ class Folgen {
   private final LinkedHashMap<String,JSONObject> rep = new LinkedHashMap<String,JSONObject>(); private final Map<String,JavaScriptReplyProxy> to = new HashMap<String,JavaScriptReplyProxy>();
   private final LinkedHashMap<String,Ep> eps = new LinkedHashMap<String,Ep>(); private final ArrayDeque<Step> pages = new ArrayDeque<Step>(), seasons = new ArrayDeque<Step>(); private final Set<String> seen = new HashSet<String>();
   private String group = "", name = "", here; private int season, idle; private boolean loading, overTried, clicked; private long clickAt;
-  Folgen(Scanner s, boolean a, Ep t, Runnable c, Done d) { sc = s; auto = a; target = t != null && t.click.length() > 0 ? t : null; changed = c; done = d; here = s.page; seen.add(key(s.page)); if (a) Net.UI.postDelayed(watch, 2000); }
+  Folgen(Scanner s, boolean a, Ep t, Runnable c, Done d) { sc = s; auto = a; target = t != null && t.click.length() > 0 ? t : null; changed = c; done = d; here = s.page; seen.add(key(s.page)); if (a) Net.UI.postDelayed(watch, 1000); }
 
   /** Neue Seite im Scanner: alte Funde gelten nicht mehr. */
   void moved() { rep.clear(); to.clear(); loading = false; }
@@ -21,7 +21,7 @@ class Folgen {
   boolean mayLeave() { return clicked && android.os.SystemClock.elapsedRealtime() - clickAt < 10000; }
   void report(JSONObject o, JavaScriptReplyProxy p) {
     if (stopped || loading) return; String f = o.optString("f"); if (p != null) to.put(f, p); JSONObject alt = rep.get(f); if (alt != null && alt.toString().equals(o.toString())) return; if (o.optBoolean("top")) for (Iterator<JSONObject> i = rep.values().iterator(); i.hasNext();) if (i.next().optBoolean("top")) i.remove(); rep.put(f, o);
-    if (target != null || running) { Net.UI.removeCallbacks(settle); Net.UI.postDelayed(settle, 1800); } changed.run();
+    if (target != null || running) { Net.UI.removeCallbacks(settle); Net.UI.postDelayed(settle, target != null ? (season == target.season ? 900 : 60) : 1200); } changed.run();
   }
   private final Runnable settle = new Runnable() { public void run() { if (stopped) return; if (target != null) press(); else if (running) take(); } };
   private final Runnable next = new Runnable() { public void run() { if (!stopped && running) go(); } };
@@ -71,7 +71,8 @@ class Folgen {
   private void go() { if (sc.web == null) { finish(); return; } Step s = pages.poll(); if (s == null) { s = seasons.poll(); idle = 0; } while (s != null && s.q.length() + s.u.length() == 0) s = seasons.poll(); if (s == null) finish(); else step(s); }
   private void step(Step s) { season = s.season; Net.UI.removeCallbacks(next); if (s.u.length() > 0) { if (seen.contains("done " + key(s.u))) { go(); return; } seen.add("done " + key(s.u)); seen.add(key(s.u)); load(s.u); Net.UI.postDelayed(next, 15000); } else { click(s.frame, s.q); Net.UI.postDelayed(next, 7000); } changed.run(); }
   private void load(String u) { loading = true; rep.clear(); here = u; if (sc.web != null) sc.web.loadUrl(u); }
-  private void click(String f, String q) { JavaScriptReplyProxy p = to.get(f); try { if (p != null) p.postMessage(new JSONObject().put("click", q).toString()); else if (sc.web != null) sc.web.evaluateJavascript("window.__dzclick&&window.__dzclick(" + JSONObject.quote(q) + ")", null); } catch (Throwable e) { } }
+  private void click(String f, String q) { click(f, q, ""); }
+  private void click(String f, String q, String text) { JavaScriptReplyProxy p = to.get(f); try { if (p != null) p.postMessage(new JSONObject().put("click", q).put("x", text).toString()); else if (sc.web != null) sc.web.evaluateJavascript("window.__dzclick&&window.__dzclick(" + JSONObject.quote(q) + "," + JSONObject.quote(text) + ")", null); } catch (Throwable e) { } }
   /** Fertig oder vom Nutzer abgekuerzt. */
   void finish() {
     if (!running) return; running = false; auto = false; Net.UI.removeCallbacks(next); Net.UI.removeCallbacks(settle); Log.i("DiziTV", "Folgen fertig: " + eps.size());
@@ -83,7 +84,7 @@ class Folgen {
   // ---------------- Folge ohne eigene Adresse ----------------
   private void press() {
     if (clicked) return;
-    for (int pass = 0; pass < 2; pass++) for (JSONObject o : rep.values()) { int cur = o.optInt("cur") > 0 ? o.optInt("cur") : season; for (JSONObject g : groups(o)) { JSONArray a = g.optJSONArray("items"); for (int i = 0; i < a.length(); i++) { JSONObject x = a.optJSONObject(i); int s = x.optInt("s") > 0 ? x.optInt("s") : cur > 0 ? cur : 1; if (s != target.season || x.optInt("e") != target.num || pass == 0 && !x.optString("x").equals(target.text)) continue; clicked = true; target = null; clickAt = android.os.SystemClock.elapsedRealtime(); Log.i("DiziTV", "Folge angeklickt: " + x.optString("x")); if (x.optString("u").length() > 0 && sc.web != null) sc.web.loadUrl(x.optString("u")); else click(o.optString("f"), x.optString("q")); return; } } }
+    for (int pass = 0; pass < 2; pass++) for (JSONObject o : rep.values()) { int cur = o.optInt("cur") > 0 ? o.optInt("cur") : season; for (JSONObject g : groups(o)) { JSONArray a = g.optJSONArray("items"); for (int i = 0; i < a.length(); i++) { JSONObject x = a.optJSONObject(i); int s = x.optInt("s") > 0 ? x.optInt("s") : cur > 0 ? cur : 1; if (s != target.season || x.optInt("e") != target.num || pass == 0 && !x.optString("x").equals(target.text)) continue; clicked = true; target = null; clickAt = android.os.SystemClock.elapsedRealtime(); Log.i("DiziTV", "Folge angeklickt: " + x.optString("x")); if (x.optString("u").length() > 0 && sc.web != null) sc.web.loadUrl(x.optString("u")); else click(o.optString("f"), x.optString("q"), x.optString("x")); return; } } }
     if (season == target.season) return; for (JSONObject o : rep.values()) { JSONArray z = o.optJSONArray("seasons"); for (int i = 0; z != null && i < z.length(); i++) { JSONObject x = z.optJSONObject(i); if (x.optInt("n") != target.season) continue; season = target.season; if (x.optString("u").length() > 0) load(x.optString("u")); else click(o.optString("f"), x.optString("q")); Net.UI.postDelayed(settle, 6000); return; } }
   }
 }

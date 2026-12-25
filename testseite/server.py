@@ -1,6 +1,6 @@
 """Testseite mit allen Quellenarten. Port 8000 = Seite, Port 8001 = fremde Seite im iFrame."""
 import sys;sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
-import serien,urllib.parse,http.server,threading,os,subprocess,functools,re
+import time,serien,urllib.parse,http.server,threading,os,subprocess,functools,re
 D='/tmp/ts';os.makedirs(D,exist_ok=True);os.chdir(D)
 def ff(*a):subprocess.run(['ffmpeg','-y','-loglevel','error',*a],check=True)
 def src(s,c,d=40):return['-f','lavfi','-i',f'testsrc2=s={s}:r=25:d={d}','-f','lavfi','-i',f'sine=f=440:d={d}','-c:v',c,'-pix_fmt','yuv420p','-g','50','-t',str(d)]
@@ -13,6 +13,9 @@ if not os.path.exists('ok'):
     ff(*src('320x240','libx264',3),'-c:a','aac','-movflags','+faststart','kurz.mp4')
     open('hls/live.m3u8','w').write(open('hls/lo.m3u8').read().replace('#EXT-X-PLAYLIST-TYPE:VOD\n','').replace('#EXT-X-ENDLIST',''))
     m=open('dash/m.mpd').read();open('dash/drm.mpd','w').write(re.sub(r'(<AdaptationSet[^>]*>)',r'\1<ContentProtection schemeIdUri="urn:uuid:edef8ba9-79d6-4ace-a3c8-27dcd51d21ed"/>',m))
+    ff('-stream_loop','3','-i','a.mp4','-c','copy','-movflags','+faststart','lang.mp4');ff('-i','lang.mp4','-c','copy','-hls_time','4','-hls_playlist_type','vod','-hls_segment_filename','hls/lang%d.ts','hls/lang.m3u8')
+    ff('-i','b.webm','-an','-c','copy','mse.webm')
+    open('geheim','wb').write(bytes(x^90 for x in open('mse.webm','rb').read()))
     open('ok','w').write('1')
 P={'/':'''<title>Alle Formate</title><h3>MP4</h3><video src="/a.mp4" width=200 preload=metadata></video><h3>WebM im Shadow DOM</h3><div id=s></div><h3>iFrame fremde Seite</h3><iframe src="http://HOST:8001/rahmen" width=300 height=200></iframe>
 <h3>Erst nach Klick</h3><button class="play-button" id=k>Start</button><div id=z></div><a href="/verboten.mp4">Download</a>
@@ -38,6 +41,11 @@ class H(http.server.SimpleHTTPRequestHandler):
         x=serien.seite(p,dict(urllib.parse.parse_qsl(urllib.parse.urlparse(s.path).query)))
         if x:return s.out(200,'text/html; charset=utf-8',x.replace('HOST',s.headers['Host'].split(':')[0]).encode())
         if p in P:return s.out(200,'text/html; charset=utf-8',P[p].replace('HOST',s.headers['Host'].split(':')[0]).encode())
+        if p=='/langsam.js':time.sleep(8);return s.out(200,'text/javascript',b'')
+        if p=='/api/lang':return s.out(200,'application/vnd.apple.mpegurl',open(D+'/hls/lang.m3u8').read().replace('lang','/hls/lang').encode())
+        if p.startswith('/nurmitorigin/'):
+            if ':8001' not in s.headers.get('Origin',''):return s.out(403,'text/plain',b'Origin fehlt')
+            return s.out(200,'application/vnd.apple.mpegurl',open(D+'/hls/lang.m3u8').read().replace('lang','/hls/lang').encode())
         if p=='/verboten.mp4':return s.out(403,'text/plain',b'nein')
         if p=='/api/strom':p='/hls/master.m3u8';b=open(D+p).read().replace('lo.m3u8','/hls/lo.m3u8').replace('hi.m3u8','/hls/hi.m3u8').encode();return s.out(200,'application/vnd.apple.mpegurl',b)
         if p=='/versteckt':p='/a.mp4'

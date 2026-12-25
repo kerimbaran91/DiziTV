@@ -1,0 +1,10 @@
+package com.kerim.dizitv;
+import android.content.Context; import android.widget.FrameLayout;
+/** Bildflaeche des Players: eigener Player (Vid) oder der Player der Webseite (WebVid). */
+abstract class Bild extends FrameLayout {
+  interface Cb { void ready(); void picture(); void buffering(boolean on); void error(String m); void ended(); }
+  Bild(Context c) { super(c); }
+  abstract boolean isLive(); abstract boolean isPlaying(); abstract void pause(); abstract void start(); abstract int getCurrentPosition(); abstract int getDuration(); abstract void seekTo(int ms); abstract void stopPlayback();
+  /** Laesst sich spulen? Livestreams ohne Rueckspulbereich nicht. */
+  abstract boolean canSeek();
+}

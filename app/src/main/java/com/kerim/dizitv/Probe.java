@@ -5,7 +5,7 @@ class Probe {
   static final int UNKNOWN = -1, FILE = 0, HLS = 1, DASH = 2, BLOB = 3;
   /** Eine gefundene Quelle. */
   static class Src {
-    String url = "", mime = "", how = "", frame = "", referer = "", error = "", container = ""; int kind = UNKNOWN, w, h, tries; double secs; long size; boolean checked, checking, ok, drm, live, ad, media = true; final TreeSet<String> sizes = new TreeSet<String>(new Comparator<String>() { public int compare(String a, String b) { int x = hgt(b) - hgt(a); return x != 0 ? x : a.compareTo(b); } });
+    String url = "", mime = "", how = "", frame = "", referer = "", error = "", container = ""; String fid = "", poster = ""; double area = -1; boolean el, playing, bg, adlike, ended, script, failed, small; long born; Map<String,String> head; int kind = UNKNOWN, w, h, tries; double secs; long size; boolean checked, checking, ok, drm, live, ad, media = true; final TreeSet<String> sizes = new TreeSet<String>(new Comparator<String>() { public int compare(String a, String b) { int x = hgt(b) - hgt(a); return x != 0 ? x : a.compareTo(b); } });
     static int hgt(String s) { int i = s.indexOf('x'); try { return Integer.parseInt(s.substring(i + 1).trim()); } catch (NumberFormatException e) { return 0; } }
     String type() { return kind == HLS ? "HLS" : kind == DASH ? "DASH" : kind == BLOB ? "Blob" : container.length() > 0 ? container : "Video"; }
     String res() { if (sizes.isEmpty()) return w > 0 && h > 0 ? w + "x" + h : ""; StringBuilder b = new StringBuilder(); for (String s : sizes) b.append(b.length() > 0 ? ", " : "").append(s); return b.toString(); }
@@ -19,16 +19,24 @@ class Probe {
   }
   static boolean part(String url, String mime) { String m = mime.toLowerCase(Locale.ROOT); return PARTS.contains(ext(url)) || m.contains("mp2t") || m.contains("iso.segment"); }
 
-  static void check(Src s, Map<String,String> h) {
+  /** Text einer Liste, den die Seite selbst schon geladen hat: keine weitere Anfrage noetig. */
+  static void text(Src s, String body) {
+    s.error = ""; s.ok = false; s.drm = false; try { Res r = new Res(); r.url = s.url; r.data = body.getBytes("UTF-8"); int k = sniff(r.data, s); s.kind = k; if (k == HLS) hls(s, r, null); else if (k == DASH) dash(s, r, null); else s.error = "Liste nicht lesbar"; } catch (Exception e) { s.error = net(e); }
+    drm(s); s.checked = true;
+  }
+  private static void drm(Src s) { if (s.drm) { s.ok = false; s.error = "Kopierschutz (DRM): Die Quelle ist verschl\u00fcsselt und wird nicht abgespielt."; } }
+  static void check(Src s, Map<String,String> h) { check(s, h, false); }
+  /** quick = nur feststellen, ob es ein abspielbares Medium ist; die Laenge liefert spaeter der Player. */
+  static void check(Src s, Map<String,String> h, boolean quick) {
     s.error = ""; s.ok = false; s.drm = false;
     if (s.kind == BLOB) { s.error = "Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht."; s.checked = true; return; }
     try {
       Res r = get(s.url, h, true); if (r.code >= 400) { s.error = http(r.code); s.checked = true; return; }
       if (r.type.length() > 0) s.mime = r.type; int k = sniff(r.data, s); boolean page = r.type.equals("text/html") || r.type.equals("application/xhtml+xml") || r.type.startsWith("image/"); if (k == UNKNOWN && !page) { k = kind(r.url, r.type); if (k == UNKNOWN && s.kind != UNKNOWN && !r.type.startsWith("text/")) k = s.kind; }
       if (k == UNKNOWN) { s.media = false; s.error = page ? "Unter dieser Adresse liegt eine Webseite, kein Video" : "Kein Video (" + (r.type.length() > 0 ? r.type : "unbekannter Inhalt") + ")"; s.checked = true; return; }
-      s.kind = k; s.size = r.total; if (k == HLS) hls(s, r, h); else if (k == DASH) dash(s, r, h); else { s.ok = true; if (s.container.length() == 0) { String e = ext(r.url); s.container = e.length() > 0 && FILES.contains(e) ? e.toUpperCase(Locale.ROOT) : s.mime.startsWith("video/") ? s.mime.substring(6).toUpperCase(Locale.ROOT) : ""; } }
+      s.kind = k; s.size = r.total; if (k == HLS) hls(s, r, quick ? null : h); else if (k == DASH) dash(s, r, h); else { s.ok = true; if (s.container.length() == 0) { String e = ext(r.url); s.container = e.length() > 0 && FILES.contains(e) ? e.toUpperCase(Locale.ROOT) : s.mime.startsWith("video/") ? s.mime.substring(6).toUpperCase(Locale.ROOT) : ""; } }
     } catch (Exception e) { s.error = net(e); }
-    if (s.drm) { s.ok = false; s.error = "Kopierschutz (DRM): Die Quelle ist verschl\u00fcsselt und wird nicht abgespielt."; } s.checked = true;
+    drm(s); s.checked = true;
   }
   static String http(int c) { return c == 401 ? "Zugriff verweigert (HTTP 401): Anmeldung n\u00f6tig" : c == 403 ? "Zugriff verweigert (HTTP 403): Der Server gibt die Datei nicht frei" : c == 404 || c == 410 ? "Nicht mehr vorhanden (HTTP " + c + ")" : c == 451 ? "Aus rechtlichen Gr\u00fcnden gesperrt (HTTP 451)" : "Server antwortet mit HTTP " + c; }
   static String net(Exception e) { String n = e.getClass().getSimpleName(); return e instanceof UnknownHostException ? "Server nicht gefunden" : e instanceof SocketTimeoutException ? "Server antwortet nicht" : n.startsWith("SSL") || n.startsWith("Cert") ? "Unsichere Verbindung: Zertifikat ung\u00fcltig" : "Verbindungsfehler: " + n + (e.getMessage() == null ? "" : " " + e.getMessage()); }
@@ -45,13 +53,13 @@ class Probe {
   static int sniff(byte[] d, Src s) {
     String t; try { t = new String(d, 0, Math.min(d.length, 1200), "ISO-8859-1"); } catch (UnsupportedEncodingException e) { return UNKNOWN; }
     if (t.replace("\u00ef\u00bb\u00bf", "").trim().startsWith("#EXTM3U")) return HLS; if (t.contains("<MPD")) return DASH; if (t.length() > 12 && t.startsWith("ftyp", 4)) { s.container = t.startsWith("qt", 8) ? "MOV" : "MP4"; return FILE; }
-    if (t.startsWith("\u001aE\u00df\u00a3")) { s.container = t.contains("webm") ? "WebM" : "MKV"; return FILE; } if (t.startsWith("FLV")) { s.container = "FLV"; return FILE; } if (t.startsWith("OggS")) { s.container = "OGG"; return FILE; } return UNKNOWN;
+    if (t.startsWith("\u001aE\u00df\u00a3")) { s.container = t.contains("webm") ? "WebM" : "MKV"; return FILE; } if (t.startsWith("FLV")) { s.container = "FLV"; return FILE; } if (t.startsWith("OggS")) { s.container = "OGG"; return FILE; } if (d.length > 376 && d[0] == 0x47 && d[188] == 0x47 && d[376] == 0x47 || t.startsWith("styp", 4) || t.startsWith("moof", 4) || t.startsWith("sidx", 4)) s.mime = "video/iso.segment"; return UNKNOWN;
   }
   private static String attr(String l, String n) { Matcher m = Pattern.compile("(?:^|[,:\\s])" + n + "=(\"[^\"]*\"|[^,\\s>]*)").matcher(l); return m.find() ? m.group(1).replace("\"", "") : ""; }
   static void hls(Src s, Res r, Map<String,String> h) throws IOException {
     String t = new String(r.data, "UTF-8"), next = null; boolean want = false; keys(t, s);
     if (t.contains("#EXT-X-STREAM-INF")) { for (String l : t.split("\r?\n")) { l = l.trim(); if (l.startsWith("#EXT-X-STREAM-INF")) { String x = attr(l, "RESOLUTION"); if (x.length() > 0) s.sizes.add(x); want = true; } else if (want && l.length() > 0 && !l.startsWith("#")) { if (next == null) next = l; want = false; } }
-      if (next == null) { s.error = "Leere HLS-Liste"; return; } Res q = get(new URL(new URL(r.url), next).toString(), h, false); if (q.code >= 400) { s.error = http(q.code); return; } t = new String(q.data, "UTF-8"); keys(t, s); }
+      if (next == null) { s.error = "Leere HLS-Liste"; return; } if (h == null) { s.ok = true; return; } Res q = get(new URL(new URL(r.url), next).toString(), h, false); if (q.code >= 400) { s.error = http(q.code); return; } t = new String(q.data, "UTF-8"); keys(t, s); }
     double d = 0; int parts = 0; for (String l : t.split("\r?\n")) if (l.startsWith("#EXTINF:")) { parts++; String x = l.substring(8); int c = x.indexOf(','); try { d += Double.parseDouble((c >= 0 ? x.substring(0, c) : x).trim()); } catch (NumberFormatException e) { } }
     s.live = !t.contains("#EXT-X-ENDLIST") && !t.contains("PLAYLIST-TYPE:VOD"); s.secs = s.live ? 0 : d; s.ok = parts > 0 || s.live && t.contains("#EXT-X-PART"); if (!s.ok) s.error = "HLS-Liste enth\u00e4lt keine Videoteile";
   }

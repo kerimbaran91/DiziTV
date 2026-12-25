@@ -19,3 +19,24 @@ def seite(p,q):
         return '<title>Blockserie</title><h1>Blockserie</h1><a href="#a">Staffel 1</a><a href="#b">Staffel 2</a>'+''.join('<ul class="episodes" id="%s">'%k+''.join('<li><a href="/watch/%s%d">Episode %d</a></li>'%(k*3,i,i) for i in range(1,6))+'</ul>' for k in 'ab')
     if p=='/portal':return '<title>Portal</title><h1>Neue Folgen</h1><div class="episodes">'+''.join('<a class=e href="/%s-%d-bolum">%s %d. Bölüm</a>'%(n.lower(),i,n,i) for n,i in(('Alfa',12),('Beta',5),('Gama',33),('Delta',7),('Epsilon',21)))+'</div>'
     if p=='/drmfolge':return '<title>DRM-Serie</title><h1>DRM-Serie</h1><div class="episodes"><a href="/leer?folge-1">Folge 1</a><a href="/leer?folge-2">Folge 2</a><a href="/leer?folge-3">Folge 3</a></div>'
+    if p.startswith('/bau/'):
+        k=p[5:];return '<title>%s</title><h1>%s</h1><div class="episodes"><a href="/bauf/%s?folge-1">Folge 1</a><a href="/bauf/%s?folge-2">Folge 2</a></div>'%(k,k,k,k)
+    if p.startswith('/bauf/'):return '<title>Folge</title><h1>Folge</h1><p>Text</p><iframe src="http://HOST:8001/baup/%s" width=640 height=360 allow="autoplay" allowfullscreen></iframe>'%p[6:]
+    if p.startswith('/baup/'):return '<style>body{margin:0;background:#000;color:#fff}video{width:100vw;height:100vh}.play-button{width:80px;height:80px;margin:120px auto;background:red}</style>'+BAU[p[6:]]
+L='/lang.mp4'
+VID="<video autoplay src=/lang.mp4></video>"
+BAU={
+'sofort':VID,
+'nach10s':'<div id=x></div><script>setTimeout(()=>{x.innerHTML=\'<div class="play-button" onclick="go()">P</div>\'},10000);function go(){x.innerHTML="%s"}</script>'%VID,
+'zweiklick':'<div id=x><div class="play-button" onclick="k()">P</div></div><script>var n=0;function k(){n++;if(n==1)window.open("https://example.com/");else x.innerHTML="%s"}</script>'%VID,
+'echteklick':'<div id=x><div class="play-button">P</div></div><script>x.firstChild.onclick=e=>{if(e.isTrusted)x.innerHTML="%s"}</script>'%VID,
+'unbekannt':'<div id=x style="width:100vw;height:100vh;cursor:pointer"><svg width=80 height=80><path d="M10 10 L70 40 L10 70 z" fill=red /></svg></div><script>x.onclick=()=>{x.onclick=null;x.innerHTML="%s"}</script>'%VID,
+'langsam':VID+'<script src=/langsam.js></script>',
+'worker':'<video id=v autoplay muted></video><script>var m=new MediaSource();v.src=URL.createObjectURL(m);m.onsourceopen=()=>{var b=m.addSourceBuffer(\'video/webm; codecs="vp9"\');fetch("/mse.webm").then(r=>r.arrayBuffer()).then(a=>b.appendBuffer(a))};new Worker(URL.createObjectURL(new Blob(["fetch(\'"+location.origin+"/api/lang?id=6\')"])))</script>',
+'mime':'<button class="play-button" onclick="k()">P</button><script>function k(){fetch("/api/lang?id=5")}</script>',
+'schatten':'<div id=s></div><script>setTimeout(()=>{s.attachShadow({mode:"closed"}).innerHTML="%s"},500)</script>'%VID,
+'vorspann':'<div id=x class="preroll"><video id=v autoplay src=/kurz.mp4></video></div><script>v.onended=()=>{x.className="player";x.innerHTML="%s"}</script>'%VID,
+'hintergrund':'<video autoplay muted loop src=/kurz.mp4 style="width:200px;height:110px"></video><div id=x></div><script>setTimeout(()=>{x.innerHTML="%s"},1500)</script>'%VID,
+'nurseite':'<video id=v style="width:300px;height:170px"></video><button class="play-button" onclick="v.play()">P</button><script>var m=new MediaSource();v.src=URL.createObjectURL(m);m.onsourceopen=()=>{var b=m.addSourceBuffer(\'video/webm; codecs="vp9"\');fetch("/geheim").then(r=>r.arrayBuffer()).then(a=>{var q=new Uint8Array(a);for(var i=0;i<q.length;i++)q[i]^=90;b.appendBuffer(q);b.addEventListener("updateend",()=>m.endOfStream(),{once:true})})}</script>',
+'origin':'<script>fetch("http://"+location.hostname+":8000/nurmitorigin/strom").then(r=>r.text())</script>',
+}
