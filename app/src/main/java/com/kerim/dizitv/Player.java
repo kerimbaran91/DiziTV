@@ -110,7 +110,7 @@ class Player extends FrameLayout {
   void play(String u, Map<String,String> hd) { play(u, hd, Hls.kind(u) == 1 ? Probe.HLS : Probe.FILE); }
   void play(String u, Map<String,String> hd, int kind) {
     step2("Player startet"); prepared = false; paused = false; final Bild[] me = new Bild[1];
-    boolean site = s.web() || s.video(); if (site) tr.at("\u00dcbergabe an ExoPlayer"); final Bild v = new Vid(act, u, kind, hd, startAt, site, !test && s.pick.endsWith("|3") ? 3 : 0, site ? au : "", akind, au.length() > 0 ? Scanner.map(ahead) : hd, !test && s.pick.contains("|") ? s.pick.split("\\|", -1)[1] : "", events(me)); attach(me, v);
+    boolean site = s.web() || s.video(); if (site) tr.at("\u00dcbergabe an ExoPlayer"); final Bild v = new Vid(act, u, kind, hd, startAt, site, !test && s.pick.endsWith("|3") ? 3 : 0, site ? au : "", akind, au.length() > 0 ? Scanner.map(ahead) : hd, !test && s.pick.contains("|") ? s.pick.split("\\|", -1)[1] : "", events(me)); if (site && !test && s.qual > 0) ((Vid) v).vorab(s.qual); attach(me, v);
   }
   /** Seite zeigt das Video selbst (keine direkte Quelle). */
   void playPage(Scanner sc) { step2("Player der Webseite startet"); prepared = false; paused = false; final Bild[] me = new Bild[1]; rescan = null; attach(me, new WebVid(act, sc, startAt, events(me))); }

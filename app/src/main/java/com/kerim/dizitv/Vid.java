@@ -48,6 +48,8 @@ import java.util.*;
     for (int i = 0; i < g.length; i++) for (int j = 0; j < g.get(i).length; j++) { Format f = g.get(i).getFormat(j); int t = g.get(i).type; if (t == C.TRACK_TYPE_VIDEO || MimeTypes.getVideoMediaMimeType(f.codecs) != null) r[0] |= 1; if (t == C.TRACK_TYPE_AUDIO || MimeTypes.getAudioMediaMimeType(f.codecs) != null) r[0] |= 2; if (f.width * f.height > r[1] * r[2]) { r[1] = f.width; r[2] = f.height; } } return r;
   }
   @Override List<Integer> heights() { TreeSet<Integer> r = new TreeSet<Integer>(Collections.reverseOrder()); for (Tracks.Group g : p.getCurrentTracks().getGroups()) if (g.getType() == C.TRACK_TYPE_VIDEO) for (int i = 0; i < g.length; i++) if (g.isTrackSupported(i) && g.getTrackFormat(i).height > 0) r.add(g.getTrackFormat(i).height); return new ArrayList<Integer>(r); }
+  /** Gemerkte Qualitaet schon vor dem ersten Bild, damit nicht mitten im Start umgeschaltet wird. */
+  void vorab(int h) { p.setTrackSelectionParameters(p.getTrackSelectionParameters().buildUpon().setMaxVideoSize(Integer.MAX_VALUE, h).build()); }
   @Override void quality(int h) {
     TrackSelectionParameters.Builder b = p.getTrackSelectionParameters().buildUpon().clearOverridesOfType(C.TRACK_TYPE_VIDEO); if (h <= 0) { p.setTrackSelectionParameters(b.clearVideoSizeConstraints().build()); return; }
     TrackGroup best = null; int at = 0, d = 1 << 30; long rate = -1; for (Tracks.Group g : p.getCurrentTracks().getGroups()) if (g.getType() == C.TRACK_TYPE_VIDEO) for (int i = 0; i < g.length; i++) { Format f = g.getTrackFormat(i); int x = Math.abs(f.height - h); if (!g.isTrackSupported(i) || f.height <= 0 || x > d || x == d && f.bitrate <= rate) continue; d = x; rate = f.bitrate; best = g.getMediaTrackGroup(); at = i; }
