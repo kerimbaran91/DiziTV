@@ -10,7 +10,7 @@ class Scanner {
   interface Cb { void changed(); }
   interface Ask { void open(String url, Runnable yes); }
   private static final ExecutorService CHECK = Executors.newFixedThreadPool(4), META = Executors.newFixedThreadPool(2);
-  final Activity act; final Host host; final String page; Cb cb; WebView web; volatile String ua = ""; boolean open, closed, messages; String title = "", img = "", pageError = "", drmSystem = ""; boolean encrypted, mse; int parts, over; final java.util.concurrent.atomic.AtomicInteger ads = new java.util.concurrent.atomic.AtomicInteger(); int popups; final boolean block; Ask ask; volatile String now; private boolean loaded; private String allowed = ""; final Set<String> frames = new LinkedHashSet<String>(); final LinkedHashMap<String,Probe.Src> all = new LinkedHashMap<String,Probe.Src>(); final long t0 = SystemClock.elapsedRealtime(); private boolean pending; Cursor cursor;
+  final Activity act; final Host host; final String page; Cb cb; WebView web; volatile String ua = ""; boolean open, closed, messages; String title = "", img = "", pageError = "", drmSystem = ""; boolean encrypted, mse; int parts, over; final java.util.concurrent.atomic.AtomicInteger ads = new java.util.concurrent.atomic.AtomicInteger(); int popups; final boolean block; Ask ask; Series forS; Ep forE; Folgen eps; volatile String now; private boolean loaded; private String allowed = ""; final Set<String> frames = new LinkedHashSet<String>(); final LinkedHashMap<String,Probe.Src> all = new LinkedHashMap<String,Probe.Src>(); final long t0 = SystemClock.elapsedRealtime(); private boolean pending; Cursor cursor;
   Scanner(Activity a, Host h, String url, boolean blockAds, Cb c) { act = a; host = h; page = url; now = url; block = blockAds; cb = c; }
 
   void start() {
@@ -18,15 +18,15 @@ class Scanner {
     WebSettings w = web.getSettings(); w.setJavaScriptEnabled(true); w.setDomStorageEnabled(true); w.setMediaPlaybackRequiresUserGesture(false); w.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW); w.setUseWideViewPort(true); w.setLoadWithOverviewMode(true); w.setSupportMultipleWindows(block); w.setJavaScriptCanOpenWindowsAutomatically(false);
     ua = w.getUserAgentString().replace("; wv", "").replaceFirst("Version/[0-9.]+ ", ""); w.setUserAgentString(ua); CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
     messages = WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER); boolean early = WebViewFeature.isFeatureSupported(WebViewFeature.DOCUMENT_START_SCRIPT); Set<String> every = Collections.singleton("*");
-    if (messages) WebViewCompat.addWebMessageListener(web, "dzv", every, (v, m, origin, main, reply) -> { if (v == web) try { report(new JSONObject(String.valueOf(m.getData()))); } catch (JSONException e) { } });
-    final String clean = block ? Js.CLEAN.replace("__CSS__", JSONObject.quote(Blocker.css(page))) : ""; if (early) { WebViewCompat.addDocumentStartJavaScript(web, Js.SCAN, every); if (block) WebViewCompat.addDocumentStartJavaScript(web, clean, every); }
+    if (messages) WebViewCompat.addWebMessageListener(web, "dzv", every, (v, m, origin, main, reply) -> { if (v == web) try { JSONObject o = new JSONObject(String.valueOf(m.getData())); if (o.optString("t").equals("eps")) { if (eps != null) eps.report(o, reply); } else report(o); } catch (JSONException e) { } });
+    final String clean = block ? Js.CLEAN.replace("__CSS__", JSONObject.quote(Blocker.css(page))) : ""; if (early) { WebViewCompat.addDocumentStartJavaScript(web, Js.SCAN, every); WebViewCompat.addDocumentStartJavaScript(web, Js.EPS, every); if (block) WebViewCompat.addDocumentStartJavaScript(web, clean, every); }
     web.setWebChromeClient(new WebChromeClient() {
       /** Neue Fenster (nur bei eingeschaltetem Werbeblocker): Adresse erst ansehen, dann entscheiden. */
       @Override public boolean onCreateWindow(WebView v, boolean dialog, boolean gesture, Message m) { if (v != web) return false; final WebView t = new WebView(act); final boolean[] done = {false}; t.setWebViewClient(new WebViewClient() { private void got(String u) { if (done[0] || u == null || u.startsWith("about:")) return; done[0] = true; Net.UI.post(() -> { t.stopLoading(); t.destroy(); }); window(u); } @Override public boolean shouldOverrideUrlLoading(WebView x, WebResourceRequest q) { got(q.getUrl().toString()); return true; } @Override public void onPageStarted(WebView x, String u, Bitmap f) { got(u); } }); ((WebView.WebViewTransport) m.obj).setWebView(t); m.sendToTarget(); return true; }
       @Override public boolean onJsAlert(WebView v, String u, String m, JsResult r) { if (open) return false; r.cancel(); return true; } @Override public boolean onJsConfirm(WebView v, String u, String m, JsResult r) { if (open) return false; r.cancel(); return true; } });
     web.setWebViewClient(new WebViewClient() {
-      @Override public void onPageStarted(WebView v, String u, Bitmap f) { if (v != web) return; now = u; if (!early) { v.evaluateJavascript(Js.SCAN, null); if (block) v.evaluateJavascript(clean, null); } }
-      @Override public void onPageFinished(WebView v, String u) { if (v == web) { loaded = true; v.evaluateJavascript(Js.SCAN, null); } }
+      @Override public void onPageStarted(WebView v, String u, Bitmap f) { if (v != web) return; now = u; if (eps != null) eps.moved(); if (!early) { v.evaluateJavascript(Js.SCAN, null); v.evaluateJavascript(Js.EPS, null); if (block) v.evaluateJavascript(clean, null); } }
+      @Override public void onPageFinished(WebView v, String u) { if (v == web) { loaded = true; v.evaluateJavascript(Js.SCAN, null); v.evaluateJavascript(Js.EPS, null); } }
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest q) { return request(q); }
       // Alle Webadressen sind erlaubt, auch auf andere Domains. Nur App-Links (intent:, market: ...) kann eine WebView technisch nicht laden.
       @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest q) { String s = String.valueOf(q.getUrl().getScheme()).toLowerCase(Locale.ROOT); if (!(s.equals("http") || s.equals("https") || s.equals("about") || s.equals("data") || s.equals("blob"))) return true; return block && q.isForMainFrame() && leave(q.getUrl().toString()); }
@@ -46,9 +46,9 @@ class Scanner {
     if (on) { web.evaluateJavascript("window.__dzoff=1", null); cursor = new Cursor(act); host.addView(cursor, -1, -1); web.requestFocus(); }
   }
   /** Fuer sehr alte WebViews ohne Nachrichtenkanal: nur das Hauptdokument, dazu wie immer alle Netzwerkanfragen. */
-  private void poll() { Net.UI.postDelayed(() -> { if (web == null) return; web.evaluateJavascript("(function(){var q=window.__dzq||[];window.__dzq&&(window.__dzq.length=0);return JSON.stringify(q);})()", v -> { try { JSONArray a = new JSONArray((String) new JSONTokener(v).nextValue()); for (int i = 0; i < a.length(); i++) report(a.getJSONObject(i)); } catch (Exception e) { } }); poll(); }, 1000); }
+  private void poll() { Net.UI.postDelayed(() -> { if (web == null) return; web.evaluateJavascript("(function(){var q=window.__dzq||[];window.__dzq&&(window.__dzq.length=0);return JSON.stringify(q);})()", v -> { try { JSONArray a = new JSONArray((String) new JSONTokener(v).nextValue()); for (int i = 0; i < a.length(); i++) { JSONObject o = a.getJSONObject(i); if (o.optString("t").equals("eps")) { if (eps != null) eps.report(o, null); } else report(o); } } catch (Exception e) { } }); poll(); }, 1000); }
   /** Seite beenden, Liste behalten. */
-  void stop() { if (closed) return; closed = true; open = false; host.show(false); if (cursor != null) { host.removeView(cursor); cursor = null; } if (web != null) { WebView w = web; web = null; w.stopLoading(); host.removeView(w); w.destroy(); } Web.quiet(act, false); }
+  void stop() { if (closed) return; closed = true; open = false; if (eps != null) eps.stop(); host.show(false); if (cursor != null) { host.removeView(cursor); cursor = null; } if (web != null) { WebView w = web; web = null; w.stopLoading(); host.removeView(w); w.destroy(); } Web.quiet(act, false); }
 
   /** Hauptseite soll wechseln. true = nicht wechseln. Umleitungen beim ersten Laden und Wechsel innerhalb derselben Webseite sind frei. */
   private boolean leave(String u) {
@@ -57,7 +57,7 @@ class Scanner {
   /** Neues Fenster: gleiche Webseite direkt laden, sonst wie ein Seitenwechsel behandeln. */
   private void window(String u) { if (web == null || !u.startsWith("http")) return; if (Blocker.site(Blocker.host(u)).equals(Blocker.site(Blocker.host(now))) && !Blocker.ad(u, now, true)) { web.loadUrl(u); return; } popup(u); }
   private void popup(String u) {
-    final boolean ad = Blocker.ad(u, now, true); android.util.Log.i("DiziTV", (ad ? "Werbefenster blockiert: " : open ? "Nachfrage: " : "Seitenwechsel im Hintergrund verhindert: ") + u); if (ad || !open || ask == null) { popups++; changed(); return; }
+    final boolean ad = Blocker.ad(u, now, true); if (!ad && !open && eps != null && eps.mayLeave()) { android.util.Log.i("DiziTV", "Folge fuehrt zu: " + u); Net.UI.post(() -> { if (web != null) { allowed = u; web.loadUrl(u); } }); return; } android.util.Log.i("DiziTV", (ad ? "Werbefenster blockiert: " : open ? "Nachfrage: " : "Seitenwechsel im Hintergrund verhindert: ") + u); if (ad || !open || ask == null) { popups++; changed(); return; }
     Net.UI.post(() -> { if (open) ask.open(u, () -> { if (web != null) { allowed = u; web.loadUrl(u); } }); });
   }
   private WebResourceResponse request(WebResourceRequest q) {
@@ -87,6 +87,8 @@ class Scanner {
   static Map<String,String> headers(String url, String ua, String ref) { Map<String,String> h = new HashMap<String,String>(); if (ua.length() > 0) h.put("User-Agent", ua); if (ref.startsWith("http")) h.put("Referer", ref); String c = url.startsWith("http") ? CookieManager.getInstance().getCookie(url) : null; if (c != null) h.put("Cookie", c); return h; }
   private void changed() { if (pending) return; pending = true; Net.UI.postDelayed(() -> { pending = false; if (cb != null) cb.changed(); }, 250); }
 
+  /** Beste Quelle fuer eine Folge; kurze Videos (oft Vorspann) nur, wenn nichts Laengeres da ist. */
+  Probe.Src pick() { Probe.Src k = null; for (Probe.Src s : list()) if (s.ok && !s.ad) { if (s.live || s.secs <= 0 || s.secs >= 120) return s; if (k == null || s.secs > k.secs) k = s; } return k; }
   /** Alle Medienquellen: abspielbare zuerst, dann nach Aufloesung und Dauer. Weggelassen wird nur, was nachweislich kein Medium ist. */
   List<Probe.Src> list() {
     List<Probe.Src> l = new ArrayList<Probe.Src>(); for (Probe.Src s : all.values()) if (s.media && (s.kind != Probe.UNKNOWN || s.checked && s.how.contains("Videoelement")) || !s.media && s.how.contains("Videoelement")) l.add(s);

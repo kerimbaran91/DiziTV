@@ -1,5 +1,6 @@
 """Testseite mit allen Quellenarten. Port 8000 = Seite, Port 8001 = fremde Seite im iFrame."""
-import http.server,threading,os,subprocess,functools,re
+import sys;sys.path.insert(0,__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
+import serien,urllib.parse,http.server,threading,os,subprocess,functools,re
 D='/tmp/ts';os.makedirs(D,exist_ok=True);os.chdir(D)
 def ff(*a):subprocess.run(['ffmpeg','-y','-loglevel','error',*a],check=True)
 def src(s,c,d=40):return['-f','lavfi','-i',f'testsrc2=s={s}:r=25:d={d}','-f','lavfi','-i',f'sine=f=440:d={d}','-c:v',c,'-pix_fmt','yuv420p','-g','50','-t',str(d)]
@@ -34,6 +35,8 @@ class H(http.server.SimpleHTTPRequestHandler):
         if p=='/umleitung':
             s.send_response(302);s.send_header('Location','http://%s:8001/rahmen'%s.headers['Host'].split(':')[0]);s.send_header('Content-Length','0');s.end_headers();return
         if p.startswith('/nur/'):return s.out(200,'text/html; charset=utf-8',('<title>Nur %s</title><a href="/%s">Video</a>'%(p[5:],p[5:])).encode())
+        x=serien.seite(p,dict(urllib.parse.parse_qsl(urllib.parse.urlparse(s.path).query)))
+        if x:return s.out(200,'text/html; charset=utf-8',x.replace('HOST',s.headers['Host'].split(':')[0]).encode())
         if p in P:return s.out(200,'text/html; charset=utf-8',P[p].replace('HOST',s.headers['Host'].split(':')[0]).encode())
         if p=='/verboten.mp4':return s.out(403,'text/plain',b'nein')
         if p=='/api/strom':p='/hls/master.m3u8';b=open(D+p).read().replace('lo.m3u8','/hls/lo.m3u8').replace('hi.m3u8','/hls/hi.m3u8').encode();return s.out(200,'application/vnd.apple.mpegurl',b)

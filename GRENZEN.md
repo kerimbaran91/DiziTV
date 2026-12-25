@@ -30,6 +30,16 @@ Auf Wunsch des Nutzers. Schalter in der Quellenliste, dazu „Ohne Werbeblocker 
 - Ausgewertet werden Regeln mit fester Serveradresse (`||server^`) und seitenbezogene Ausblendregeln, nicht der volle Umfang der Listen.
 - Werbung, die fest im Video steckt, bleibt. Kanal-D-Serien sind vom Blocker nicht betroffen.
 
+## Folgenerkennung (seit 1.7)
+
+- Allgemeine Regeln statt Domainlisten: Nummern, Begriffe (Folge, Episode, Bölüm, Ep, E01, S01E01), Aufbau der Liste, Staffeln, Seitennummern.
+- Automatisch eingelesen wird nur eine eindeutige Liste. Unklare Listen stehen zur Auswahl in der Quellenliste. „Nur nach Videos scannen“ überspringt die Erkennung.
+- Jede Übersichtsseite wird höchstens einmal geladen, Folgenseiten erst bei Auswahl. Nach zwei Listenseiten ohne neue Folgen endet das Blättern.
+- Trailer, Fragmane und Zusammenfassungen zählen nicht als Folge. Sie bleiben über „Videos der Seite“ erreichbar.
+- Folgen ohne eigene Adresse: Die Seite wird geladen und der Knopf gedrückt. Ändert die Seite ihren Aufbau, hilft „Folgen aktualisieren“.
+- Videos unter 2 Minuten werden bei Folgen erst nach 12 s genommen, weil es oft Vorspann ist. Alle Quellen stehen unter „Quellen“.
+- Eingebettete Player werden alle gleich behandelt. Verschlüsselte oder versteckte Adressen werden nicht entschlüsselt.
+
 ## Technische Grenzen
 
 - **DRM** (Widevine, PlayReady, FairPlay): Die Quelle wird angezeigt, aber nicht abgespielt.

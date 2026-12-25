@@ -22,6 +22,7 @@ adb logcat -c; adb shell input keyevent DPAD_CENTER; waitfor "erstes Bild" 60 &&
 adb logcat -c; adb shell input keyevent DPAD_DOWN; sleep 1; adb shell input keyevent DPAD_DOWN; sleep 1; adb shell input keyevent DPAD_RIGHT; adb shell input keyevent DPAD_RIGHT; sleep 1; shot 13_knopf; adb shell input keyevent DPAD_CENTER; sleep 2; shot 14_naechste_laedt
 waitfor "erstes Bild" 120 && echo "OK Naechste Folge" >> $O/result.txt; adb logcat -d -s DiziTV:* > $O/log4.txt; sleep 10; shot 15_folge3
 adb shell input keyevent BACK; sleep 3; adb shell input keyevent BACK; sleep 3; shot 16_home
+k(){ for x in "$@"; do adb shell input keyevent $x; sleep 1; done; }
 # ---- Universeller Scanner ----
 go(){ adb logcat -d -s DiziTV:* | grep -E "Werbeblocker:|Filterliste" >> $O/listen.txt; adb logcat -c; adb shell am start -n $P/.MainActivity -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "$1" > /dev/null; }
 go "http://10.0.2.2:8000/"; sleep 25; shot 20_scanner; adb logcat -d -s DiziTV:* > $O/scan.txt
@@ -35,11 +36,29 @@ chk(){ adb logcat -d -s DiziTV:* | grep -q "$1" && echo "OK $2" >> $O/result.txt
 go "http://10.0.2.2:8000/werbung"; sleep 18; shot 50_werbung; chk "Werbung blockiert: https://googleads" "Werbeserver blockiert"; chk "blockiert: https://popads.net/weg" "Umleitung zu Werbung verhindert"; chk "Unsichtbare Werbeflaeche entfernt" "Unsichtbare Flaeche entfernt"
 adb shell input keyevent DPAD_CENTER; sleep 3; adb shell input keyevent DPAD_CENTER; sleep 4; shot 51_klick; adb shell input keyevent BACK; sleep 2; shot 52_liste; chk "Quelle: MP4.*kurz.mp4" "Klick trifft das Video statt der Werbung"; adb logcat -d -s DiziTV:* > $O/werbung.txt
 go "http://10.0.2.2:8000/fremd"; sleep 8; adb shell input keyevent DPAD_CENTER; sleep 3; adb shell input keyevent DPAD_CENTER; sleep 4; shot 53_nachfrage; chk "Nachfrage: https://example.com" "Nachfrage bei fremder Seite"; adb shell input keyevent DPAD_DOWN; sleep 1; adb shell input keyevent DPAD_CENTER; sleep 6; shot 54_geoeffnet; adb shell input keyevent BACK; sleep 1
-adb shell input keyevent DPAD_RIGHT; adb shell input keyevent DPAD_RIGHT; sleep 1; shot 55_schalter; adb shell input keyevent DPAD_CENTER; sleep 8; shot 56_aus
-go "http://10.0.2.2:8000/werbung"; sleep 9; chk "Werbung blockiert" "FALSCH: blockiert trotz Aus"; adb shell input keyevent DPAD_RIGHT; adb shell input keyevent DPAD_RIGHT; adb shell input keyevent DPAD_CENTER; sleep 5; shot 57_wieder_an
+k DPAD_UP DPAD_UP DPAD_RIGHT DPAD_RIGHT; shot 55_schalter; k DPAD_CENTER; sleep 8; shot 56_aus
+go "http://10.0.2.2:8000/werbung"; sleep 9; adb logcat -d -s DiziTV:* | grep -q "Werbung blockiert" && echo "FEHLER: blockiert trotz Aus" >> $O/result.txt || echo "OK Werbeblocker laesst sich ausschalten" >> $O/result.txt; k DPAD_UP DPAD_UP DPAD_RIGHT DPAD_RIGHT DPAD_CENTER; sleep 5; shot 57_wieder_an
 adb logcat -d | grep "Werbeblocker:" >> $O/werbung.txt
+# ---- Folgenerkennung ----
+fertig(){ waitfor "Folgen fertig: $1\$" $3 && echo "OK $2: $1 Folgen" >> $O/result.txt || { echo "FEHLT: $2: $1 Folgen" >> $O/result.txt; adb logcat -d -s DiziTV:* | tail -5 >> $O/result.txt; }; sleep 2; }
+bild(){ waitfor "erstes Bild" 75 && echo "OK $1" >> $O/result.txt; adb logcat -d -s DiziTV:* >> $O/folgen.txt; sleep 2; }
+S=http://10.0.2.2:8000
+go "$S/serie"; sleep 7; shot 60_liest; fertig 45 "Karten, 2 Staffeln, Seiten" 90; shot 61_serie; adb logcat -d -s DiziTV:* >> $O/folgen.txt
+adb logcat -c; k DPAD_CENTER; sleep 3; shot 62_folge_laedt; bild "Folge spielt (iFrame im iFrame)"; shot 63_folge
+adb logcat -c; k DPAD_DOWN; k DPAD_DOWN; shot 64_knoepfe; k DPAD_RIGHT DPAD_RIGHT DPAD_CENTER; bild "Naechste Folge"; chk "S1 F2 .*folge" "Naechste ist Folge 2" ; chk "Folgenquelle: S1 F2" "Richtige Folge 2"
+k BACK; sleep 2; shot 65_zurueck; k DPAD_DOWN DPAD_LEFT DPAD_DOWN; shot 66_staffel2
+go "$S/zahlen"; fertig 50 "Nur Zahlen" 60; shot 67_zahlen
+go "$S/knoepfe"; fertig 6 "Knoepfe ohne Adresse" 60; shot 68_knoepfe; adb logcat -c; k DPAD_DOWN DPAD_RIGHT DPAD_CENTER; bild "Knopf-Folge spielt"; chk "Folgenquelle: S1 F2 .*n=2" "Knopf fuehrt zur richtigen Folge"; k BACK; sleep 2
+go "$S/reiter"; fertig 9 "Staffelknoepfe" 60; shot 69_reiter; k DPAD_DOWN DPAD_LEFT DPAD_DOWN DPAD_CENTER; shot 70_reiter2; adb logcat -c; k DPAD_RIGHT DPAD_CENTER; bild "Folge aus Staffel 2 spielt"; chk "Folgenquelle: S2 F2 .*n=s2e2" "Richtige Staffel und Folge"; k BACK; sleep 2
+go "$S/start"; fertig 50 "Startseite fuehrt zur Uebersicht" 60
+go "$S/bloecke"; fertig 10 "Staffelbloecke" 60
+go "$S/unklar"; sleep 15; shot 71_unklar; chk "Folgen einlesen" "FALSCH: unklare Liste automatisch"; k DPAD_DOWN DPAD_CENTER; fertig 4 "Auswahl von Hand" 30; shot 72_vonhand
+go "$S/portal"; sleep 14; shot 73_portal; chk "Folgen einlesen" "FALSCH: Portal automatisch"
+go "$S/blog"; sleep 14; shot 74_blog; chk "Folgen einlesen" "FALSCH: Blog"
+go "$S/drmfolge"; fertig 3 "Folgen ohne Video" 60; k DPAD_CENTER; waitfor "Folge ohne Video" 70 && echo "OK Meldung bei Folge ohne Video" >> $O/result.txt; sleep 1; shot 75_ohne_video; k DPAD_DOWN DPAD_CENTER; sleep 6; shot 76_quellen; k BACK; sleep 2; shot 77_zurueck
+go "$S/serie"; fertig 45 "Nochmal einlesen" 90; shot 78_nochmal
 go "http://10.0.2.2:8000/gibtsnicht"; sleep 8; shot 44_404;
 adb shell am start -n $P/.MainActivity -a android.intent.action.MAIN; adb shell input keyevent BACK; sleep 3; shot 46_home
-adb logcat -d -b crash > $O/crash.txt; adb logcat -d | grep -E "ANR in|FATAL EXCEPTION" > $O/anr.txt; go "https://www.kanald.com.tr/canli-yayin"; sleep 30; shot 45_kanald_live; adb logcat -d -s DiziTV:* > $O/live.txt
+adb logcat -d -b crash > $O/crash.txt; adb logcat -d | grep -E "ANR in|FATAL EXCEPTION" > $O/anr.txt
 cat $O/result.txt
 true

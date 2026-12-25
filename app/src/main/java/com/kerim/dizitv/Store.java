@@ -1,9 +1,11 @@
 package com.kerim.dizitv;
 import android.content.*; import java.util.*; import java.util.regex.*; import org.json.*;
-class Ep { String url = "", title = "", img = "", dur = "", page = "", src = "", ref = "", ua = ""; int kind; int season = 1, num;
+class Ep { String url = "", title = "", img = "", dur = "", page = "", src = "", ref = "", ua = "", click = "", text = ""; long srcAt; int kind; int season = 1, num;
   int secs() { int s = 0; for (String p : dur.split(":")) try { s = s * 60 + Integer.parseInt(p.trim()); } catch (NumberFormatException e) { return 0; } return s; } }
-class Series { String id = "", name = "", img = "", last = ""; long lastAt; List<Ep> eps = new ArrayList<Ep>();
-  boolean video() { return !eps.isEmpty() && eps.get(0).page.length() > 0; }
+class Series { String id = "", name = "", img = "", last = "", page = ""; long lastAt; List<Ep> eps = new ArrayList<Ep>();
+  /** Serie von einer beliebigen Webseite (Folgenerkennung des Scanners). */
+  boolean web() { return page.length() > 0; }
+  boolean video() { return !web() && !eps.isEmpty() && eps.get(0).page.length() > 0; }
   int index(String u) { for (int i = 0; i < eps.size(); i++) if (eps.get(i).url.equals(u)) return i; return -1; }
   List<Integer> seasons() { TreeSet<Integer> t = new TreeSet<Integer>(); for (Ep e : eps) t.add(e.season); return new ArrayList<Integer>(t); } }
 
@@ -14,14 +16,14 @@ class Store {
   private void load() {
     try { prog = new JSONObject(p.getString("progress", "{}")); } catch (JSONException e) { }
     try { JSONArray a = new JSONArray(p.getString("series", "[]"));
-      for (int i = 0; i < a.length(); i++) { JSONObject o = a.getJSONObject(i); Series s = new Series(); s.id = o.getString("id"); s.name = o.optString("name"); s.img = o.optString("img"); s.last = o.optString("last"); s.lastAt = o.optLong("at");
-        JSONArray q = o.getJSONArray("eps"); for (int j = 0; j < q.length(); j++) { JSONObject x = q.getJSONObject(j); Ep e = new Ep(); e.url = x.getString("u"); e.title = x.optString("x"); e.img = x.optString("i"); e.dur = x.optString("t"); e.season = x.optInt("s", 1); e.num = x.optInt("n"); e.page = x.optString("pg"); e.src = x.optString("sr"); e.ref = x.optString("rf"); e.ua = x.optString("ua"); e.kind = x.optInt("kd"); s.eps.add(e); }
+      for (int i = 0; i < a.length(); i++) { JSONObject o = a.getJSONObject(i); Series s = new Series(); s.id = o.getString("id"); s.name = o.optString("name"); s.img = o.optString("img"); s.last = o.optString("last"); s.lastAt = o.optLong("at"); s.page = o.optString("pg");
+        JSONArray q = o.getJSONArray("eps"); for (int j = 0; j < q.length(); j++) { JSONObject x = q.getJSONObject(j); Ep e = new Ep(); e.url = x.getString("u"); e.title = x.optString("x"); e.img = x.optString("i"); e.dur = x.optString("t"); e.season = x.optInt("s", 1); e.num = x.optInt("n"); e.page = x.optString("pg"); e.src = x.optString("sr"); e.ref = x.optString("rf"); e.ua = x.optString("ua"); e.kind = x.optInt("kd"); e.click = x.optString("ck"); e.text = x.optString("tx"); e.srcAt = x.optLong("sa"); s.eps.add(e); }
         all.add(s); }
     } catch (JSONException e) { }
   }
   void save() {
-    try { JSONArray a = new JSONArray(); for (Series s : all) { JSONArray q = new JSONArray(); for (Ep e : s.eps) { JSONObject x = new JSONObject().put("u", e.url).put("x", e.title).put("i", e.img).put("t", e.dur).put("s", e.season).put("n", e.num); if (e.page.length() > 0) x.put("pg", e.page).put("sr", e.src).put("rf", e.ref).put("ua", e.ua).put("kd", e.kind); q.put(x); }
-        a.put(new JSONObject().put("id", s.id).put("name", s.name).put("img", s.img).put("last", s.last).put("at", s.lastAt).put("eps", q)); }
+    try { JSONArray a = new JSONArray(); for (Series s : all) { JSONArray q = new JSONArray(); for (Ep e : s.eps) { JSONObject x = new JSONObject().put("u", e.url).put("x", e.title).put("i", e.img).put("t", e.dur).put("s", e.season).put("n", e.num); if (e.page.length() > 0) x.put("pg", e.page).put("sr", e.src).put("rf", e.ref).put("ua", e.ua).put("kd", e.kind).put("ck", e.click).put("tx", e.text).put("sa", e.srcAt); q.put(x); }
+        a.put(new JSONObject().put("id", s.id).put("name", s.name).put("img", s.img).put("last", s.last).put("at", s.lastAt).put("pg", s.page).put("eps", q)); }
       p.edit().putString("series", a.toString()).apply(); } catch (JSONException e) { }
   }
   Series get(String id) { for (Series s : all) if (s.id.equals(id)) return s; return null; }
