@@ -1,0 +1,49 @@
+"""Testseite mit allen Quellenarten. Port 8000 = Seite, Port 8001 = fremde Seite im iFrame."""
+import http.server,threading,os,subprocess,functools,re
+D='/tmp/ts';os.makedirs(D,exist_ok=True);os.chdir(D)
+def ff(*a):subprocess.run(['ffmpeg','-y','-loglevel','error',*a],check=True)
+def src(s,c,d=40):return['-f','lavfi','-i',f'testsrc2=s={s}:r=25:d={d}','-f','lavfi','-i',f'sine=f=440:d={d}','-c:v',c,'-pix_fmt','yuv420p','-g','50','-t',str(d)]
+if not os.path.exists('ok'):
+    ff(*src('1280x720','libx264'),'-c:a','aac','-movflags','+faststart','a.mp4');ff(*src('640x360','libvpx-vp9'),'-deadline','realtime','-cpu-used','8','-c:a','libopus','b.webm')
+    os.makedirs('hls',exist_ok=True);os.makedirs('dash',exist_ok=True)
+    for n,s in(('lo','640x360'),('hi','1280x720')):ff(*src(s,'libx264'),'-c:a','aac','-hls_time','4','-hls_playlist_type','vod','-hls_segment_filename',f'hls/{n}%d.ts',f'hls/{n}.m3u8')
+    open('hls/master.m3u8','w').write('#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlo.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=2500000,RESOLUTION=1280x720\nhi.m3u8\n')
+    ff(*src('854x480','libx264'),'-c:a','aac','-f','dash','-seg_duration','4','dash/m.mpd')
+    ff(*src('320x240','libx264',3),'-c:a','aac','-movflags','+faststart','kurz.mp4')
+    open('hls/live.m3u8','w').write(open('hls/lo.m3u8').read().replace('#EXT-X-PLAYLIST-TYPE:VOD\n','').replace('#EXT-X-ENDLIST',''))
+    m=open('dash/m.mpd').read();open('dash/drm.mpd','w').write(re.sub(r'(<AdaptationSet[^>]*>)',r'\1<ContentProtection schemeIdUri="urn:uuid:edef8ba9-79d6-4ace-a3c8-27dcd51d21ed"/>',m))
+    open('ok','w').write('1')
+P={'/':'''<title>Alle Formate</title><h3>MP4</h3><video src="/a.mp4" width=200 preload=metadata></video><h3>WebM im Shadow DOM</h3><div id=s></div><h3>iFrame fremde Seite</h3><iframe src="http://HOST:8001/rahmen" width=300 height=200></iframe>
+<h3>Erst nach Klick</h3><button class="play-button" id=k>Start</button><div id=z></div><a href="/verboten.mp4">Download</a>
+<script>document.querySelector('#s').attachShadow({mode:'open'}).innerHTML='<video src="/b.webm" width=200 preload=metadata></video>';
+k.onclick=function(){fetch('/api/strom').then(r=>r.text()).then(function(){});var x=new XMLHttpRequest();x.open('GET','/dash/m.mpd');x.send();var y=new XMLHttpRequest();y.open('GET','/dash/drm.mpd');y.send();
+var m=new MediaSource(),v=document.createElement('video');v.muted=true;v.src=URL.createObjectURL(m);z.appendChild(v);m.onsourceopen=async function(){var b=m.addSourceBuffer('video/webm; codecs="vp9,opus"');b.appendBuffer(await(await fetch('/b.webm')).arrayBuffer());};};</script>''',
+'/rahmen':'<title>r</title><video id=v width=200></video><script>setTimeout(function(){v.src="/versteckt";},1500)</script>',
+'/klick':'''<title>Erst nach Klick</title><style>body{margin:0}div{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-size:40px;background:#246}</style><div onclick="this.innerHTML='&lt;video width=300 autoplay muted src=/kurz.mp4>&lt;/video>'">Hier klicken</div>''',
+'/umleitung':'',
+'/leer':'<title>Ohne Video</title><p>Nur Text</p>'}
+class H(http.server.SimpleHTTPRequestHandler):
+    protocol_version='HTTP/1.1'
+    def log_message(s,*a):pass
+    def do_GET(s):
+        p=s.path.split('?')[0];t=None
+        if p=='/umleitung':
+            s.send_response(302);s.send_header('Location','http://%s:8001/rahmen'%s.headers['Host'].split(':')[0]);s.send_header('Content-Length','0');s.end_headers();return
+        if p.startswith('/nur/'):return s.out(200,'text/html; charset=utf-8',('<title>Nur %s</title><a href="/%s">Video</a>'%(p[5:],p[5:])).encode())
+        if p in P:return s.out(200,'text/html; charset=utf-8',P[p].replace('HOST',s.headers['Host'].split(':')[0]).encode())
+        if p=='/verboten.mp4':return s.out(403,'text/plain',b'nein')
+        if p=='/api/strom':p='/hls/master.m3u8';b=open(D+p).read().replace('lo.m3u8','/hls/lo.m3u8').replace('hi.m3u8','/hls/hi.m3u8').encode();return s.out(200,'application/vnd.apple.mpegurl',b)
+        if p=='/versteckt':p='/a.mp4'
+        f=D+p
+        if not os.path.isfile(f):return s.out(404,'text/plain',b'')
+        t={'mp4':'video/mp4','webm':'video/webm','m3u8':'application/vnd.apple.mpegurl','mpd':'application/dash+xml','ts':'video/mp2t','m4s':'video/iso.segment'}.get(p.split('.')[-1],'application/octet-stream');b=open(f,'rb').read();r=re.match(r'bytes=(\d+)-(\d*)',s.headers.get('Range',''))
+        if r:a=int(r[1]);e=min(int(r[2] or len(b)-1),len(b)-1);return s.out(206,t,b[a:e+1],f'bytes {a}-{e}/{len(b)}')
+        s.out(200,t,b)
+    def out(s,c,t,b,cr=None):
+        s.send_response(c);s.send_header('Content-Type',t);s.send_header('Content-Length',str(len(b)));s.send_header('Accept-Ranges','bytes');s.send_header('Access-Control-Allow-Origin','*')
+        if cr:s.send_header('Content-Range',cr)
+        s.end_headers()
+        try:s.wfile.write(b)
+        except OSError:pass
+if __name__=='__main__':
+    threading.Thread(target=http.server.ThreadingHTTPServer(('0.0.0.0',8001),H).serve_forever,daemon=True).start();print('bereit',flush=True);http.server.ThreadingHTTPServer(('0.0.0.0',8000),H).serve_forever()

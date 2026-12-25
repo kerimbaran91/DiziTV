@@ -2,7 +2,7 @@ plugins { id("com.android.application") }
 android {
     namespace = "com.kerim.dizitv"
     compileSdk = 35
-    defaultConfig { applicationId = "com.kerim.dizitv"; minSdk = 23; targetSdk = 34; versionCode = 6; versionName = "1.5" }
+    defaultConfig { applicationId = "com.kerim.dizitv"; minSdk = 23; targetSdk = 34; versionCode = 7; versionName = "1.6" }
     // Signiert wird ausserhalb: der Schluessel gehoert nicht in dieses oeffentliche Projekt.
     buildTypes { release { isMinifyEnabled = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard.pro") } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_1_8; targetCompatibility = JavaVersion.VERSION_1_8 }
@@ -11,6 +11,9 @@ android {
 dependencies {
     implementation("androidx.media3:media3-exoplayer:1.5.0")
     implementation("androidx.media3:media3-exoplayer-hls:1.5.0")
+    implementation("androidx.media3:media3-exoplayer-dash:1.5.0")
+    implementation("androidx.media3:media3-exoplayer-smoothstreaming:1.5.0")
     implementation("androidx.media3:media3-ui:1.5.0")
+    implementation("androidx.webkit:webkit:1.12.1")
     implementation("com.google.zxing:core:3.5.3")
 }

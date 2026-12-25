@@ -38,7 +38,7 @@ class Web {
       @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest q) {
         final WebView from = v; final String u = q.getUrl().toString(); String h = q.getUrl().getHost(); if (h != null) hosts.add(h);
         if (Hls.kind(u) != 0) Net.UI.post(new Runnable() { public void run() { if (!dead && play != null && from == web) found(u); } }); return null; }
-      @Override public boolean shouldOverrideUrlLoading(WebView v, String u) { String h = Uri.parse(u).getHost(); return h == null || !(h.equals("kanald.com.tr") || h.endsWith(".kanald.com.tr")); }
+      @Override public boolean shouldOverrideUrlLoading(WebView v, String u) { return !(u.startsWith("http://") || u.startsWith("https://") || u.startsWith("about:")); }
       @Override public void onReceivedError(WebView v, WebResourceRequest q, WebResourceError e) { if (q.isForMainFrame()) pageError = String.valueOf(e.getDescription()); }
       @Override public void onReceivedHttpError(WebView v, WebResourceRequest q, WebResourceResponse e) { if (q.isForMainFrame()) pageError = "HTTP " + e.getStatusCode(); }
     });

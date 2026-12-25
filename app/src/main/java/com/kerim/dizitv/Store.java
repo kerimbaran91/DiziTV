@@ -1,8 +1,9 @@
 package com.kerim.dizitv;
 import android.content.*; import java.util.*; import java.util.regex.*; import org.json.*;
-class Ep { String url = "", title = "", img = "", dur = ""; int season = 1, num;
+class Ep { String url = "", title = "", img = "", dur = "", page = "", src = "", ref = "", ua = ""; int kind; int season = 1, num;
   int secs() { int s = 0; for (String p : dur.split(":")) try { s = s * 60 + Integer.parseInt(p.trim()); } catch (NumberFormatException e) { return 0; } return s; } }
 class Series { String id = "", name = "", img = "", last = ""; long lastAt; List<Ep> eps = new ArrayList<Ep>();
+  boolean video() { return !eps.isEmpty() && eps.get(0).page.length() > 0; }
   int index(String u) { for (int i = 0; i < eps.size(); i++) if (eps.get(i).url.equals(u)) return i; return -1; }
   List<Integer> seasons() { TreeSet<Integer> t = new TreeSet<Integer>(); for (Ep e : eps) t.add(e.season); return new ArrayList<Integer>(t); } }
 
@@ -14,12 +15,12 @@ class Store {
     try { prog = new JSONObject(p.getString("progress", "{}")); } catch (JSONException e) { }
     try { JSONArray a = new JSONArray(p.getString("series", "[]"));
       for (int i = 0; i < a.length(); i++) { JSONObject o = a.getJSONObject(i); Series s = new Series(); s.id = o.getString("id"); s.name = o.optString("name"); s.img = o.optString("img"); s.last = o.optString("last"); s.lastAt = o.optLong("at");
-        JSONArray q = o.getJSONArray("eps"); for (int j = 0; j < q.length(); j++) { JSONObject x = q.getJSONObject(j); Ep e = new Ep(); e.url = x.getString("u"); e.title = x.optString("x"); e.img = x.optString("i"); e.dur = x.optString("t"); e.season = x.optInt("s", 1); e.num = x.optInt("n"); s.eps.add(e); }
+        JSONArray q = o.getJSONArray("eps"); for (int j = 0; j < q.length(); j++) { JSONObject x = q.getJSONObject(j); Ep e = new Ep(); e.url = x.getString("u"); e.title = x.optString("x"); e.img = x.optString("i"); e.dur = x.optString("t"); e.season = x.optInt("s", 1); e.num = x.optInt("n"); e.page = x.optString("pg"); e.src = x.optString("sr"); e.ref = x.optString("rf"); e.ua = x.optString("ua"); e.kind = x.optInt("kd"); s.eps.add(e); }
         all.add(s); }
     } catch (JSONException e) { }
   }
   void save() {
-    try { JSONArray a = new JSONArray(); for (Series s : all) { JSONArray q = new JSONArray(); for (Ep e : s.eps) q.put(new JSONObject().put("u", e.url).put("x", e.title).put("i", e.img).put("t", e.dur).put("s", e.season).put("n", e.num));
+    try { JSONArray a = new JSONArray(); for (Series s : all) { JSONArray q = new JSONArray(); for (Ep e : s.eps) { JSONObject x = new JSONObject().put("u", e.url).put("x", e.title).put("i", e.img).put("t", e.dur).put("s", e.season).put("n", e.num); if (e.page.length() > 0) x.put("pg", e.page).put("sr", e.src).put("rf", e.ref).put("ua", e.ua).put("kd", e.kind); q.put(x); }
         a.put(new JSONObject().put("id", s.id).put("name", s.name).put("img", s.img).put("last", s.last).put("at", s.lastAt).put("eps", q)); }
       p.edit().putString("series", a.toString()).apply(); } catch (JSONException e) { }
   }
@@ -41,6 +42,8 @@ class Store {
     try { boolean f = ended || (dur > 600000 && dur - pos < 120000); prog.put(e.url, new JSONObject().put("p", ended ? 0 : pos).put("d", dur).put("f", f)); } catch (JSONException x) { }
     p.edit().putString("progress", prog.toString()).apply(); long now = System.currentTimeMillis(); boolean fresh = !e.url.equals(s.last) || now - s.lastAt > 60000; if (fresh) { s.last = e.url; s.lastAt = now; save(); }
   }
+  /** Livestreams haben keine Stelle zum Merken, erscheinen aber im Verlauf. */
+  void touch(Series s, Ep e) { long now = System.currentTimeMillis(); if (e.url.equals(s.last) && now - s.lastAt < 60000) return; s.last = e.url; s.lastAt = now; save(); }
   void mark(Ep e, boolean seen) { try { if (seen) prog.put(e.url, new JSONObject().put("p", 0).put("d", 1).put("f", true)); else prog.remove(e.url); } catch (JSONException x) { } p.edit().putString("progress", prog.toString()).apply(); }
   void clearHistory(Series s) { for (Ep e : s.eps) prog.remove(e.url); s.last = ""; s.lastAt = 0; p.edit().putString("progress", prog.toString()).apply(); save(); }
   void delete(Series s) { clearHistory(s); all.remove(s); save(); }
