@@ -57,6 +57,16 @@ Auf Wunsch des Nutzers. Schalter in der Quellenliste, dazu „Ohne Werbeblocker 
 - Listen aus dem Speicher der Seite (Blob, data:, POST) spielt die App direkt. Sie werden nicht gespeichert, weil sie beim nächsten Mal neu erzeugt werden.
 - Die gewählte Auflösung ist die Obergrenze, niedriger wird nur bei langsamer Verbindung geschaltet.
 
+## Videokatalog und Einordnung (seit 2.4)
+
+- Der Katalog startet nur über „Als Videokatalog öffnen“ und arbeitet getrennt von der Serienerkennung (`Katalog`, `js/kat.js`).
+- Videokacheln werden am Aufbau erkannt (Bild, Ziel, Titel, Dauer, gleiche Bauart), ohne Domainlisten. Videoseiten öffnet die App erst nach der Auswahl.
+- Nachladen: Knopf „Mehr laden“, nächste Seite oder Herunterrollen. Kommt auf allen drei Wegen nichts Neues, ist der Katalog vollständig.
+- Ausgeblendet werden Vorschauclips (klein oder vielfach gleich **und** mindestens ein weiteres Zeichen), Streamteile, einzelne Auflösungen, Werbung und Vorschauadressen aus Seitendaten. Die Länge allein blendet nichts aus. „Alle Medienquellen anzeigen“ zeigt alles.
+- „Qualität“ gibt es, wenn der Stream mehrere Auflösungen in einer Hauptliste anbietet.
+- LIVE: nur bei fehlender Endmarke **und** kurzem Fenster, Uhrzeit oder fortlaufender Nummer.
+- Abfragen zu Cookies, Alter oder Anmeldung bestätigt der Nutzer selbst über „Seite anzeigen“.
+
 ## Technische Grenzen
 
 - **DRM** (Widevine, PlayReady, FairPlay): Die Quelle wird angezeigt, aber nicht abgespielt.
