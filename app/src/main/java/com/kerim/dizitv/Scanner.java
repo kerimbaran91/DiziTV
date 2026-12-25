@@ -103,15 +103,16 @@ class Scanner {
 
   // ---------------- Hauptvideo bestimmen ----------------
   /** Punkte aus Groesse, Wiedergabe, Dauer und Art. Nichts davon schliesst ein Video aus, es bestimmt nur die Reihenfolge. */
-  int score(Probe.Src s) {
+  int score(Probe.Src s) { return score(s, true); }
+  private int score(Probe.Src s, boolean run) {
     double area = s.area, secs = s.secs; boolean play = s.playing, bg = s.bg, ad = s.adlike; if (!s.el && (s.kind == Probe.HLS || s.kind == Probe.DASH)) { El e = els.get(s.fid); if (e == null) for (El x : els.values()) if (!x.bg && (e == null || x.area > e.area)) e = x; if (e != null) { area = e.area; if (secs <= 0) secs = e.secs; play |= e.playing; ad |= e.ad; } }
-    int n = 0; if (area >= 0) n += (int) (Math.min(area, 1) * 40); if (play) n += 20; if (s.live) n += 15; else if (secs > 0) n += secs >= 600 ? 30 : secs >= 240 ? 22 : secs >= 60 ? 12 : 0; if (s.kind == Probe.HLS || s.kind == Probe.DASH) n += 15; if (s.best() >= 720) n += 4; if (bg) n -= 40; if (ad) n -= 25; if (s.ad) n -= 60; if (s.ended) n -= 40; if (s.script && !s.el) n -= 5; if (WORDS.matcher(s.url).find()) n -= 25; return n;
+    int n = 0; if (area >= 0) n += (int) (Math.min(area, 1) * 40); if (play && run) n += 20; if (s.live) n += 15; else if (secs > 0) n += secs >= 600 ? 30 : secs >= 240 ? 22 : secs >= 60 ? 12 : 0; if (s.kind == Probe.HLS || s.kind == Probe.DASH) n += 15; if (s.best() >= 720) n += 4; if (bg) n -= 40; if (ad) n -= 25; if (s.ad) n -= 60; if (s.ended) n -= 40; if (s.script && !s.el) n -= 5; if (WORDS.matcher(s.url).find()) n -= 25; return n;
   }
   private static final java.util.regex.Pattern WORDS = java.util.regex.Pattern.compile("trailer|teaser|preview|fragman|preroll|tanitim|promo|vorschau", 2);
   /** Zeichen dafuer, dass es nicht das Hauptvideo ist. Dann wird kurz auf ein besseres gewartet, ausgeschlossen wird nichts. */
   private boolean doubt(Probe.Src s) { return s.bg || s.ad || s.adlike || s.ended || WORDS.matcher(s.url).find() || s.el && s.area >= 0 && s.area < 0.08 || adhint && s.secs > 0 && s.secs < 90 && !s.live; }
   /** Ist die Quelle eindeutig, also ohne aehnlich gute andere? (Fuer das direkte Abspielen aus der Quellenliste.) */
-  boolean alone(Probe.Src s) { for (Probe.Src x : all.values()) if (x != s && !x.ad && !x.failed && x.kind != Probe.BLOB && x.media && (x.ok ? score(x) > score(s) - 20 : !x.checked && x.kind != Probe.UNKNOWN)) return false; return !doubt(s); }
+  boolean alone(Probe.Src s) { for (Probe.Src x : all.values()) if (x != s && !x.ad && !x.failed && x.kind != Probe.BLOB && x.media && (x.ok ? score(x, false) > score(s, false) - 15 : !x.checked && x.kind != Probe.UNKNOWN)) return false; return !doubt(s); }
   /** Bewertet nach jedem Ereignis neu und uebergibt sofort, sobald ein klarer Treffer da ist. */
   final Runnable judge = new Runnable() { public void run() {
     if (closed || fired || hit == null) return; Net.UI.removeCallbacks(this); long t = SystemClock.elapsedRealtime(); Probe.Src s = pick();
