@@ -75,6 +75,16 @@ Auf Wunsch des Nutzers. Schalter in der Quellenliste, dazu „Ohne Werbeblocker 
 - Weitere Blöcke zählen dazu, wenn sie zur selben Webseite führen, Querformat-Bilder und Titel haben und ihre Adressen gleich tief sind wie beim Hauptblock. Querformat-Kategorien können deshalb mitkommen.
 - Läuft das Video im Player der Webseite, werden Vorschläge nur mitgelesen, nicht nachgeladen.
 
+## Seriencover und Folgenbilder (seit 2.7)
+
+- Nur im Serienbereich (`Bilder`, `Standbild`). Katalog, Vorschläge und Einzelvideos benutzen das Modul nicht.
+- Reihenfolge Cover: gespeichertes Bild, JSON-LD, Open Graph (nicht, wenn die Startseite dasselbe Bild angibt), Poster und Banner, zuletzt ein Folgenbild oder Standbild.
+- Reihenfolge Folge: gespeichertes Bild, eigenes Bild der Folgenseite (nicht, wenn zwei Folgen dasselbe angeben), Standbild bei 10 % der Laufzeit, bei schwarzem Bild später.
+- Es läuft immer nur ein Auftrag, nur auf Startseite und Serienseite, nie während Wiedergabe oder Scan und erst 2 Sekunden nach der letzten Taste.
+- Kein Standbild gibt es bei Kopierschutz, Livestreams und Folgen, die nur im Player der Webseite laufen. Bei Letzteren kann das Bild beim Anschauen entstehen (ab Android 8, Videos ab 1 Minute).
+- Werbung und Vorspann werden nicht erkannt, nur durch die Stelle im Video möglichst umgangen.
+- Die Bilder liegen dauerhaft in der App und werden mit der Serie gelöscht. Fehlversuche wiederholt die App nach 3 Tagen oder bei „Folgen aktualisieren“.
+
 ## Technische Grenzen
 
 - **DRM** (Widevine, PlayReady, FairPlay): Die Quelle wird angezeigt, aber nicht abgespielt.
