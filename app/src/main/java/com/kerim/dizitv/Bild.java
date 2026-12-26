@@ -15,4 +15,6 @@ abstract class Bild extends FrameLayout {
   void quality(int h) { }
   /** Laesst sich spulen? Livestreams ohne Rueckspulbereich nicht. */
   abstract boolean canSeek();
+  /** Bildformat: 0 Original, 1 Vollbild (beschnitten), 2 staerker vergroessert, 3 gestreckt. Nur Anzeige, die Wiedergabe laeuft weiter. */
+  void format(int f) { }
 }

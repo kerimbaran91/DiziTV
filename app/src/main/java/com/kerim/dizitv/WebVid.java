@@ -17,6 +17,7 @@ class WebVid extends Bild {
   boolean isLive() { return live; } boolean isPlaying() { return !paused && !ended; } void pause() { paused = true; post("pause", 0); } void start() { paused = false; post("play", 0); }
   int getCurrentPosition() { return pos; } int getDuration() { return dur; } boolean canSeek() { return ready && seek && dur > 0; } void seekTo(int ms) { if (!seek) return; pos = ms; post("seek", ms); }
   int tracks() { return bits; }
+  @Override void format(int f) { post("fit", f); }
   /** keep = beim Testen: Seite geladen lassen und zurueck in den Hintergrund legen. */
   void stopPlayback() { cb = null; sc.page2 = null; if (!keep) { sc.stop(); return; } post("pause", 0); if (sc.web != null) { removeView(sc.web); sc.show(false); } }
   // Beruehrungen gehoeren dem Player der App, nicht der Webseite

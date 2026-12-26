@@ -85,6 +85,12 @@ Auf Wunsch des Nutzers. Schalter in der Quellenliste, dazu „Ohne Werbeblocker 
 - Werbung und Vorspann werden nicht erkannt, nur durch die Stelle im Video möglichst umgangen.
 - Die Bilder liegen dauerhaft in der App und werden mit der Serie gelöscht. Fehlversuche wiederholt die App nach 3 Tagen oder bei „Folgen aktualisieren“.
 
+## Bildformat (seit 2.8)
+
+- Reine Anzeige: Original, Vollbild (beschnitten), stärker vergrößern (1,34-fach, für fest eingebaute Balken), strecken.
+- Gemerkt je Serie oder Einzelvideo, bei Katalogvideos gemeinsam.
+- Im Player der Webseite über CSS am Videoelement; Seiten mit eigenen Regeln können das verhindern.
+
 ## Technische Grenzen
 
 - **DRM** (Widevine, PlayReady, FairPlay): Die Quelle wird angezeigt, aber nicht abgespielt.
