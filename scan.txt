@@ -1,0 +1,30 @@
+--------- beginning of main
+12-26 04:37:42.726  2953  2953 I DiziTV  : Messung 29 ms  (+29)  Seitenaufruf
+12-26 04:37:42.924  2953  2953 I DiziTV  : Messung 227 ms  (+198)  Seite antwortet
+12-26 04:37:42.946  2953  2953 I DiziTV  : Messung 250 ms  (+23)  Erster Player: Videoelement
+12-26 04:37:42.947  2953  2953 I DiziTV  : Messung 250 ms  (+0)  Erste Medienquelle: Video, Videoelement
+12-26 04:37:42.969  2953  2953 I DiziTV  : Messung 272 ms  (+22)  Quelle geprüft in 20 ms: WebM ok
+12-26 04:37:42.969  2953  2953 I DiziTV  : Quelle: WebM [Quelltext, Videoelement]  http://10.0.2.2:8000/b.webm
+12-26 04:37:42.969  2953  2953 I DiziTV  : Messung 272 ms  (+0)  Quelle geprüft in 21 ms: Zugriff verweigert (HTTP 403): Der Server gibt die Datei nicht frei
+12-26 04:37:42.969  2953  2953 I DiziTV  : Quelle nicht nutzbar: Zugriff verweigert (HTTP 403): Der Server gibt die Datei nicht frei [Link] http://10.0.2.2:8000/verboten.mp4
+12-26 04:37:42.971  2953  2953 I DiziTV  : Messung 274 ms  (+2)  Quelle geprüft in 16 ms: DASH ok
+12-26 04:37:42.971  2953  2953 I DiziTV  : Quelle: DASH [Quelltext] 854x480 http://10.0.2.2:8000/dash/m.mpd
+12-26 04:37:42.973  2953  2953 I DiziTV  : Messung 276 ms  (+2)  Quelle geprüft in 4 ms: Kopierschutz (DRM): Die Quelle ist verschlüsselt und wird nicht abgespielt.
+12-26 04:37:42.973  2953  2953 I DiziTV  : Quelle: DASH DRM [Quelltext] 854x480 http://10.0.2.2:8000/dash/drm.mpd
+12-26 04:37:43.019  2953  2953 I DiziTV  : Inhalt: DASH 854x480 Bild und Ton http://10.0.2.2:8000/dash/m.mpd
+12-26 04:37:43.033  2953  2953 I DiziTV  : Messung 336 ms  (+60)  Seitengerüst fertig
+12-26 04:37:43.090  2953  2953 I DiziTV  : Inhalt: WebM 640x360 Bild und Ton http://10.0.2.2:8000/b.webm
+12-26 04:37:43.463  2953  2953 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 1280x720 http://10.0.2.2:8000/a.mp4
+12-26 04:37:43.463  2953  2953 I DiziTV  : Messung 766 ms  (+430)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:37:43.510  2953  2953 I DiziTV  : Messung 814 ms  (+48)  Berührung auf den Player
+12-26 04:37:43.604  2953  2953 I DiziTV  : Messung 907 ms  (+93)  Seite vollständig geladen
+12-26 04:37:43.663  2953  2953 I DiziTV  : Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8000/a.mp4
+12-26 04:37:44.066  2953  2953 I DiziTV  : Messung 1370 ms  (+463)  Berührung auf den Player
+12-26 04:37:44.199  2953  2953 I DiziTV  : Messung 1503 ms  (+133)  Video läuft in der Seite
+12-26 04:37:44.200  2953  2953 I DiziTV  : Quelle: HLS [Netzwerk] 1280x720, 640x360 http://10.0.2.2:8000/api/strom
+12-26 04:37:44.218  2953  2953 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement] blob:http://10.0.2.2:8000/d8b83781-e6df-4926-9b4c-542b62893ce9
+12-26 04:37:44.708  2953  2953 I DiziTV  : Quelle: DASH DRM [Quelltext, Netzwerk] http://10.0.2.2:8000/dash/drm.mpd
+12-26 04:37:45.314  2953  2953 I DiziTV  : Quelle: Video [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/versteckt
+12-26 04:37:45.646  2953  2953 I DiziTV  : Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8000/api/strom
+12-26 04:37:45.737  2953  2953 I DiziTV  : Inhalt: Video 1280x720 Bild und Ton http://10.0.2.2:8001/versteckt
+12-26 04:37:45.913  2953  2953 I DiziTV  : Messung 3216 ms  (+1713)  Quelle am Inhalt erkannt

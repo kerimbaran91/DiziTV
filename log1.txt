@@ -1,0 +1,3 @@
+--------- beginning of main
+12-26 04:36:03.209  2953  2953 I DiziTV  : erstes Bild nach 1737 ms
+12-26 04:36:03.339  2953  2953 I DiziTV  : bereit nach 1867 ms, Laenge 6563680
