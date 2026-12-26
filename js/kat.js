@@ -35,9 +35,11 @@ function run(f){tm=0;if(!document.body||window.top!==window)return;try{var r=sca
 function soon(ms){if(!tm)tm=setTimeout(run,ms);}
 /* Mehr Ergebnisse holen: Knopf druecken, sonst ans Ende rollen (Endlosseiten). Die naechste Seite laedt die App selbst. */
 function mehr(o){var e=o.q&&document.querySelector(o.q);if(e){try{e.scrollIntoView({block:'center',behavior:'instant'});}catch(x){}e.click();return;}var y=0,s=0,H=document.documentElement;(function r(){y=H.scrollHeight;scrollTo({top:Math.max(0,y-innerHeight*1.6),behavior:'instant'});setTimeout(function(){scrollTo({top:y,behavior:'instant'});window.dispatchEvent(new Event('scroll'));if(++s<3)setTimeout(r,450);},90);})();}
+/* Vorschlaege: die Seite Stueck fuer Stueck durchrollen, denn viele Bloecke laden erst, wenn sie ins Bild kommen. */
+var rollt=0;function durch(){if(rollt)return;rollt=1;var n=0,y=0,e=0,H=document.documentElement;(function s(){y+=innerHeight*.8;var h=H.scrollHeight-innerHeight;scrollTo({top:Math.min(y,h),behavior:'instant'});window.dispatchEvent(new Event('scroll'));if(y>=h)e++;if(++n<45&&e<4)setTimeout(s,y>=h?550:170);else{rollt=0;last='';run(true);}})();}
 function klick(o){var e=document.querySelector(o.q);if(!e||o.x&&tx(e).indexOf(o.x.slice(0,20))<0&&o.x.length>2){var l=document.querySelectorAll('[onclick],[role=link],[role=button],a,div,li');for(var i=0;i<l.length;i++)if(o.x&&tx(l[i]).indexOf(o.x)>=0&&l[i].querySelector(ME)&&!l[i].querySelector('[onclick],[role=link]')){e=l[i];break;}}if(e)e.click();}
-window.__dzkat={mehr:mehr,klick:klick,neu:function(){last='';run(true);}};
-if(window.dzv&&window.dzv.addEventListener)window.dzv.addEventListener('message',function(m){try{var o=JSON.parse(m.data);if(o.kat=='mehr')mehr(o);else if(o.kat=='klick')klick(o);else if(o.kat=='neu'){last='';run(true);}}catch(e){}});
+window.__dzkat={mehr:mehr,durch:durch,klick:klick,neu:function(){last='';run(true);}};
+if(window.dzv&&window.dzv.addEventListener)window.dzv.addEventListener('message',function(m){try{var o=JSON.parse(m.data);if(o.kat=='mehr')mehr(o);else if(o.kat=='durch')durch();else if(o.kat=='klick')klick(o);else if(o.kat=='neu'){last='';run(true);}}catch(e){}});
 new MutationObserver(function(){soon(250);}).observe(document,{childList:true,subtree:true,attributes:true,attributeFilter:['src','data-src','href','style']});
 document.addEventListener('DOMContentLoaded',function(){run(true);});window.addEventListener('load',function(){soon(80);});[1200,3500].forEach(function(x){setTimeout(function(){run(true);},x);});run();
 })()
