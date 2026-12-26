@@ -1,0 +1,16 @@
+dailymotion.com/vi 876 frei sofort 0 durch 0 nochmal 0 mehr False Hoehe 1031 Links 0
+dailymotion.com/vi 438 frei sofort 0 durch 0 nochmal 0 mehr False Hoehe 1146 Links 0
+dailymotion.com/vi 438 ohne iframe sofort 0 durch 0 nochmal 0 mehr False Hoehe 3325 Links 0
+dailymotion.com/vi 438 wie App sofort 0 durch 0 nochmal 0 mehr False Hoehe 3325 Links 0
+dailymotion.com/vi 876 wie App sofort 0 durch 0 nochmal 0 mehr False Hoehe 1054 Links 0
+dailymotion.com/vi 1280 wie App sofort 0 durch 0 nochmal 0 mehr False Hoehe 1253 Links 0
+dailymotion.com/vi 876 ohne iframe sofort 0 durch 0 nochmal 0 mehr False Hoehe 1054 Links 0
+dailymotion.com/vi 876 nur Medien zu sofort 0 durch 0 nochmal 0 mehr False Hoehe 1031 Links 0
+ardmediathek.de/vi 876 frei sofort 0 durch 0 nochmal 0 mehr False Hoehe 833 Links 2
+ardmediathek.de/vi 438 frei sofort 0 durch 0 nochmal 0 mehr False Hoehe 863 Links 2
+ardmediathek.de/vi 438 ohne iframe sofort 0 durch 0 nochmal 0 mehr False Hoehe 863 Links 2
+ardmediathek.de/vi 438 wie App sofort 0 durch 0 nochmal 0 mehr False Hoehe 863 Links 2
+ardmediathek.de/vi 876 wie App sofort 0 durch 0 nochmal 0 mehr False Hoehe 833 Links 2
+ardmediathek.de/vi 1280 wie App sofort 0 durch 0 nochmal 0 mehr False Hoehe 930 Links 2
+ardmediathek.de/vi 876 ohne iframe sofort 0 durch 0 nochmal 0 mehr False Hoehe 833 Links 2
+ardmediathek.de/vi 876 nur Medien zu sofort 0 durch 0 nochmal 0 mehr False Hoehe 833 Links 2
