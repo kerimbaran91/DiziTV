@@ -1,0 +1,5 @@
+OK    https://www.dailymotion.com/search/istanbul/videos nach 4 s: Folgenquelle: S1 F1 https://cdndirector.dailymotion.com/cdn/manifest/video/xc5cveu.m3u8?sec=pmy1Qjbeyn8IVltHfFu2ZU0lNZDu | Vorschlaege gelesen: 5
+OK    https://www.ardmediathek.de/ nach 3 s: Folgenquelle: S1 F1 https://wdradaptiv-vh.akamaihd.net/i/media/p/public/weltweit/2026/12/21/e4e59fd0-31c7-41e3-9dfd-3cc5 | Vorschlaege gelesen: 9
+NICHT https://www.zdf.de/filme: Folge ohne Video: Auf der Folgenseite wurde keine zugängliche Videoquelle gefunden. | 
+OK    https://www.hurriyet.com.tr/video/ nach 6 s: Folgenquelle: S1 F1 https://cdndirector.dailymotion.com/cdn/manifest/video/xc873ae.m3u8?sec=JxKTA3fw9b4uDfaDvxs7-hLDx_W8 | Vorschlaege gelesen: 6
+OK    https://www.arte.tv/de/ nach 4 s: Folgenquelle: S1 F1 https://manifest-arte.akamaized.net/api/manifest/v1/Generate/ae4be50a-b80a-409e-87ae-7ee1dad1bfda/de | Vorschlaege gelesen: 48
