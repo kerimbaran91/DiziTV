@@ -1,0 +1,459 @@
+== suche
+--------- beginning of main
+12-26 04:36:25.861  4218  4218 I DiziTV  : Katalog: http://10.0.2.2:8000/kat/suche
+12-26 04:36:26.951  4218  4218 I DiziTV  : Katalog: erste Kacheln nach 1093 ms
+12-26 04:36:27.553  4218  4218 I DiziTV  : Katalog: 24 Videos
+12-26 04:36:34.680  4218  4218 I DiziTV  : Katalog: 48 Videos
+12-26 04:36:39.729  4218  4218 I DiziTV  : Katalog: 72 Videos
+12-26 04:36:44.730  4218  4218 I DiziTV  : Katalog: 96 Videos
+12-26 04:36:53.015  4218  4218 I DiziTV  : Katalog vollstaendig: 96
+== film
+--------- beginning of main
+12-26 04:36:58.789  4218  4218 I DiziTV  : Kachel: Testvideo Nummer 86 http://10.0.2.2:8000/kat/film?id=86
+12-26 04:36:58.832  4218  4218 I DiziTV  : Messung 25 ms  (+25)  Seitenaufruf
+12-26 04:36:58.989  4218  4218 I DiziTV  : Messung 186 ms  (+161)  Erster Player: Videoelement
+12-26 04:36:58.989  4218  4218 I DiziTV  : Messung 186 ms  (+0)  Erste Medienquelle: Video, Videoelement
+12-26 04:36:59.010  4218  4218 I DiziTV  : Messung 207 ms  (+21)  Seitengerüst fertig
+12-26 04:36:59.014  4218  4218 I DiziTV  : Messung 211 ms  (+4)  Seite antwortet
+12-26 04:36:59.267  4218  4218 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=1
+12-26 04:36:59.267  4218  4218 I DiziTV  : Messung 464 ms  (+253)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:36:59.267  4218  4218 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=2
+12-26 04:36:59.267  4218  4218 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=3
+12-26 04:36:59.267  4218  4218 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=4
+12-26 04:36:59.267  4218  4218 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=5
+12-26 04:36:59.267  4218  4218 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=6
+12-26 04:36:59.268  4218  4218 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=7
+12-26 04:36:59.268  4218  4218 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=8
+12-26 04:36:59.268  4218  4218 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=11
+12-26 04:36:59.268  4218  4218 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=12
+12-26 04:36:59.268  4218  4218 I DiziTV  : Messung 465 ms  (+1)  Berührung auf den Player
+12-26 04:36:59.269  4218  4218 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=10
+12-26 04:36:59.269  4218  4218 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=9
+12-26 04:36:59.305  4218  4218 I DiziTV  : Messung 503 ms  (+38)  Seite vollständig geladen
+12-26 04:36:59.486  4218  4218 I DiziTV  : Messung 683 ms  (+180)  Quelle geprüft in 181 ms: HLS ok
+12-26 04:36:59.488  4218  4218 I DiziTV  : Quelle: HLS [Quelltext] 1280x720, 640x360 http://10.0.2.2:8001/kat/haupt.m3u8?id=86
+12-26 04:36:59.707  4218  4218 I DiziTV  : Messung 904 ms  (+221)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 54 Punkte
+12-26 04:36:59.707  4218  4218 I DiziTV  : Folgenquelle: S1 F1 http://10.0.2.2:8001/kat/haupt.m3u8?id=86
+12-26 04:36:59.708  4218  4218 I DiziTV  : Messung 905 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:36:59.980  4218  4218 I DiziTV  : Quelle: HLS [Netzwerk] 640x360 http://10.0.2.2:8001/hls/lo.m3u8
+12-26 04:36:59.981  4218  4218 I DiziTV  : Quelle: HLS [Netzwerk] 1280x720 http://10.0.2.2:8001/hls/lang.m3u8
+12-26 04:37:00.026  4218  4218 I DiziTV  : Katalog: erste Kacheln nach 57 ms
+12-26 04:37:00.026  4218  4218 I DiziTV  : Vorschlaege: 12
+12-26 04:37:01.484  4218  4218 I DiziTV  : erstes Bild nach 2681 ms
+12-26 04:37:01.484  4218  4218 I DiziTV  : Messung 2682 ms  (+1777)  Erstes Bild
+12-26 04:37:01.622  4218  4218 I DiziTV  : Messung 2819 ms  (+137)  Player bereit
+12-26 04:37:01.622  4218  4218 I DiziTV  : bereit nach 2819 ms, Laenge 40000
+12-26 04:37:05.470  4218  4373 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=1
+12-26 04:37:05.843  4218  4373 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=2
+12-26 04:37:05.937  4218  4373 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=3
+12-26 04:37:05.946  4218  4373 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=4
+12-26 04:37:05.946  4218  4373 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=8
+12-26 04:37:05.946  4218  4373 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=9
+12-26 04:37:05.947  4218  4373 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=10
+12-26 04:37:05.947  4218  4373 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=11
+12-26 04:37:05.947  4218  4385 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=6
+12-26 04:37:05.947  4218  4389 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=7
+12-26 04:37:05.947  4218  4377 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=5
+12-26 04:37:05.979  4218  4375 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=12
+== kurz
+--------- beginning of main
+12-26 04:38:05.221  5242  5242 I DiziTV  : Katalog: http://10.0.2.2:8000/kat/suche
+12-26 04:38:05.690  5242  5242 I DiziTV  : Katalog: erste Kacheln nach 472 ms
+12-26 04:38:06.289  5242  5242 I DiziTV  : Katalog: 24 Videos
+12-26 04:38:10.087  5242  5242 I DiziTV  : Kachel: Testvideo Nummer 5 http://10.0.2.2:8000/kat/film?id=5
+12-26 04:38:10.102  5242  5242 I DiziTV  : Messung 6 ms  (+6)  Seitenaufruf
+12-26 04:38:10.316  5242  5242 I DiziTV  : Messung 222 ms  (+216)  Seite antwortet
+12-26 04:38:10.343  5242  5242 I DiziTV  : Messung 248 ms  (+26)  Erster Player: Videoelement
+12-26 04:38:10.344  5242  5242 I DiziTV  : Messung 249 ms  (+1)  Erste Medienquelle: Video, Videoelement
+12-26 04:38:10.362  5242  5242 I DiziTV  : Messung 268 ms  (+19)  Seitengerüst fertig
+12-26 04:38:10.615  5242  5242 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=1
+12-26 04:38:10.617  5242  5242 I DiziTV  : Messung 522 ms  (+254)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:38:10.617  5242  5242 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=3
+12-26 04:38:10.617  5242  5242 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=5
+12-26 04:38:10.617  5242  5242 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=4
+12-26 04:38:10.617  5242  5242 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=2
+12-26 04:38:10.752  5242  5242 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=7
+12-26 04:38:11.726  5242  5242 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=6
+12-26 04:38:11.727  5242  5242 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=8
+12-26 04:38:11.727  5242  5242 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=9
+12-26 04:38:11.727  5242  5242 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=10
+12-26 04:38:11.727  5242  5242 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 320x240 http://10.0.2.2:8001/kurz.mp4?haupt=5
+12-26 04:38:11.727  5242  5242 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=11
+12-26 04:38:11.728  5242  5242 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=12
+12-26 04:38:11.862  5242  5242 I DiziTV  : Messung 1768 ms  (+1246)  Seite vollständig geladen
+12-26 04:38:11.863  5242  5242 I DiziTV  : Messung 1768 ms  (+0)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, 40 Punkte
+12-26 04:38:11.863  5242  5242 I DiziTV  : Folgenquelle: S1 F1 http://10.0.2.2:8001/kurz.mp4?haupt=5
+12-26 04:38:11.864  5242  5242 I DiziTV  : Messung 1769 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:38:12.016  5242  5242 I DiziTV  : Katalog: erste Kacheln nach 67 ms
+12-26 04:38:12.016  5242  5242 I DiziTV  : Vorschlaege: 12
+12-26 04:38:12.668  5242  5242 I DiziTV  : erstes Bild nach 2573 ms
+12-26 04:38:12.669  5242  5242 I DiziTV  : Messung 2574 ms  (+805)  Erstes Bild
+12-26 04:38:12.847  5242  5242 I DiziTV  : Messung 2752 ms  (+178)  Player bereit
+12-26 04:38:12.847  5242  5242 I DiziTV  : bereit nach 2752 ms, Laenge 3000
+== endlos
+--------- beginning of main
+12-26 04:38:31.041  5597  5597 I DiziTV  : Katalog: http://10.0.2.2:8000/kat/endlos
+12-26 04:38:31.258  5597  5597 I DiziTV  : Katalog: erste Kacheln nach 219 ms
+12-26 04:38:31.859  5597  5597 I DiziTV  : Katalog: 18 Videos
+12-26 04:38:38.791  5597  5597 I DiziTV  : Katalog: 90 Videos
+12-26 04:38:52.022  5597  5597 I DiziTV  : Katalog vollstaendig: 90
+== knopf
+--------- beginning of main
+12-26 04:39:16.443  5955  5955 I DiziTV  : Kachel fuehrt zu: http://10.0.2.2:8000/kat/film?id=2021
+12-26 04:39:16.443  5955  5955 I DiziTV  : Kachel: Mediathekvideo 21 http://10.0.2.2:8000/kat/film?id=2021
+12-26 04:39:16.499  5955  5955 I DiziTV  : Messung 26 ms  (+26)  Seitenaufruf
+12-26 04:39:16.991  5955  5955 I DiziTV  : Messung 519 ms  (+493)  Seite antwortet
+12-26 04:39:17.231  5955  5955 I DiziTV  : Messung 759 ms  (+240)  Kachel wird geöffnet
+12-26 04:39:17.231  5955  5955 I DiziTV  : Messung 759 ms  (+0)  Seitengerüst fertig
+12-26 04:39:17.337  5955  5955 I DiziTV  : Messung 865 ms  (+106)  Seite vollständig geladen
+12-26 04:39:18.934  5955  5955 I DiziTV  : Messung 2462 ms  (+1597)  Seite wird durchsucht
+12-26 04:39:21.162  5955  5955 I DiziTV  : Messung 4690 ms  (+2228)  Erster Player: Videoelement
+12-26 04:39:21.162  5955  5955 I DiziTV  : Messung 4690 ms  (+0)  Video läuft in der Seite
+12-26 04:39:21.162  5955  5955 I DiziTV  : Messung 4691 ms  (+1)  Erste Medienquelle: Video, Videoelement
+12-26 04:39:21.162  5955  5955 I DiziTV  : Quelle: MP4 [Videoelement] 320x240 http://10.0.2.2:8000/kurz.mp4?v=9
+12-26 04:39:21.163  5955  5955 I DiziTV  : Messung 4691 ms  (+0)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:39:21.163  5955  5955 I DiziTV  : Quelle: MP4 [Videoelement] 320x240 http://10.0.2.2:8000/kurz.mp4?v=11
+12-26 04:39:21.163  5955  5955 I DiziTV  : Quelle: MP4 [Videoelement] 320x240 http://10.0.2.2:8000/kurz.mp4?v=10
+12-26 04:39:21.480  5955  5955 I DiziTV  : Quelle: MP4 [Videoelement] 320x240 http://10.0.2.2:8000/kurz.mp4?v=2
+12-26 04:39:21.481  5955  5955 I DiziTV  : Quelle: MP4 [Videoelement] 320x240 http://10.0.2.2:8000/kurz.mp4?v=5
+12-26 04:39:21.481  5955  5955 I DiziTV  : Quelle: MP4 [Videoelement] 320x240 http://10.0.2.2:8000/kurz.mp4?v=6
+12-26 04:39:21.481  5955  5955 I DiziTV  : Quelle: MP4 [Videoelement] 320x240 http://10.0.2.2:8000/kurz.mp4?v=8
+12-26 04:39:21.482  5955  5955 I DiziTV  : Quelle: MP4 [Videoelement] 320x240 http://10.0.2.2:8000/kurz.mp4?v=7
+12-26 04:39:21.483  5955  5955 I DiziTV  : Quelle: MP4 [Videoelement] 320x240 http://10.0.2.2:8000/kurz.mp4?v=12
+12-26 04:39:22.281  5955  5955 I DiziTV  : Quelle: MP4 [Videoelement] 320x240 http://10.0.2.2:8000/kurz.mp4?v=3
+12-26 04:39:22.283  5955  5955 I DiziTV  : Messung 5811 ms  (+1120)  Berührung auf den Player
+12-26 04:39:22.284  5955  5955 I DiziTV  : Quelle: MP4 [Videoelement] 320x240 http://10.0.2.2:8000/kurz.mp4?v=4
+12-26 04:39:23.338  5955  5955 I DiziTV  : Quelle: MP4 [Videoelement] 320x240 http://10.0.2.2:8000/kurz.mp4?v=1
+12-26 04:39:23.339  5955  5955 I DiziTV  : Messung 6867 ms  (+1056)  Berührung auf den Player
+12-26 04:39:23.619  5955  5955 I DiziTV  : Quelle: HLS [Netzwerk] 1280x720, 640x360 http://10.0.2.2:8001/kat/haupt.m3u8?id=2021
+12-26 04:39:23.762  5955  5955 I DiziTV  : Quelle: HLS [Netzwerk] 640x360 http://10.0.2.2:8001/hls/lo.m3u8
+12-26 04:39:23.764  5955  5955 I DiziTV  : Quelle: HLS [Netzwerk] 1280x720 http://10.0.2.2:8001/hls/lang.m3u8
+12-26 04:39:23.765  5955  5955 I DiziTV  : Messung 7293 ms  (+426)  Hauptvideo gewählt: HLS, Netzwerk, 59 Punkte
+12-26 04:39:23.766  5955  5955 I DiziTV  : Folgenquelle: S1 F1 http://10.0.2.2:8001/kat/haupt.m3u8?id=2021
+12-26 04:39:23.767  5955  5955 I DiziTV  : Messung 7295 ms  (+2)  Übergabe an ExoPlayer
+12-26 04:39:23.965  5955  5955 I DiziTV  : Katalog: erste Kacheln nach 95 ms
+12-26 04:39:23.966  5955  5955 I DiziTV  : Vorschlaege: 12
+12-26 04:39:24.247  5955  5955 I DiziTV  : erstes Bild nach 7775 ms
+12-26 04:39:24.248  5955  5955 I DiziTV  : Messung 7776 ms  (+481)  Erstes Bild
+12-26 04:39:24.430  5955  5955 I DiziTV  : Messung 7958 ms  (+182)  Player bereit
+12-26 04:39:24.430  5955  5955 I DiziTV  : bereit nach 7958 ms, Laenge 40000
+== serien
+--------- beginning of main
+12-26 04:39:43.306  6383  6383 I DiziTV  : Katalog: http://10.0.2.2:8000/kat/serien
+12-26 04:39:43.638  6383  6383 I DiziTV  : Katalog: erste Kacheln nach 335 ms
+12-26 04:39:44.240  6383  6383 I DiziTV  : Katalog: 4 Videos
+12-26 04:39:47.490  6383  6383 I DiziTV  : Kachel: Zahlenserie http://10.0.2.2:8000/zahlen
+12-26 04:39:47.511  6383  6383 I DiziTV  : Messung 6 ms  (+6)  Seitenaufruf
+12-26 04:39:47.658  6383  6383 I DiziTV  : Messung 156 ms  (+150)  Seite antwortet
+12-26 04:39:47.680  6383  6383 I DiziTV  : Messung 178 ms  (+22)  Seitengerüst fertig
+12-26 04:39:47.723  6383  6383 I DiziTV  : Messung 221 ms  (+43)  Seite vollständig geladen
+12-26 04:39:49.239  6383  6383 I DiziTV  : Messung 1738 ms  (+1517)  Seite wird durchsucht
+12-26 04:39:51.503  6383  6383 I DiziTV  : Kachel ist eine Serie: http://10.0.2.2:8000/zahlen
+12-26 04:39:51.503  6383  6383 I DiziTV  : Messung 4001 ms  (+2263)  Abgebrochen
+12-26 04:39:51.514  6383  6383 I DiziTV  : Messung 6 ms  (+6)  Seitenaufruf
+12-26 04:39:51.609  6383  6383 I DiziTV  : Messung 101 ms  (+95)  Seitengerüst fertig
+12-26 04:39:51.642  6383  6383 I DiziTV  : Messung 134 ms  (+33)  Seite antwortet
+12-26 04:39:51.643  6383  6383 I DiziTV  : Messung 134 ms  (+0)  Seite vollständig geladen
+12-26 04:39:53.509  6383  6383 I DiziTV  : Folgen einlesen: http://10.0.2.2:8000/zahlen
+12-26 04:39:54.113  6383  6383 I DiziTV  : Uebersicht: 50 neue Folgen, gesamt 50, offen 3 Seiten, 0 Staffeln
+12-26 04:39:55.345  6383  6383 I DiziTV  : Uebersicht: 0 neue Folgen, gesamt 50, offen 2 Seiten, 0 Staffeln
+12-26 04:39:56.577  6383  6383 I DiziTV  : Uebersicht: 0 neue Folgen, gesamt 50, offen 1 Seiten, 0 Staffeln
+12-26 04:39:56.577  6383  6383 I DiziTV  : Folgen fertig: 50
+12-26 04:39:58.280  6383  6383 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8000/a.mp4?n=zahlenserie-1-bolum
+12-26 04:39:59.319  6383  6383 I DiziTV  : Bild Cover Zahlenserie: fertig, Standbild bei 10 %
+== quellen
+--------- beginning of main
+12-26 04:40:39.922  6757  6757 I DiziTV  : Messung 15 ms  (+15)  Seitenaufruf
+12-26 04:40:40.080  6757  6757 I DiziTV  : Messung 173 ms  (+158)  Seite antwortet
+12-26 04:40:40.105  6757  6757 I DiziTV  : Messung 198 ms  (+25)  Erster Player: Videoelement
+12-26 04:40:40.105  6757  6757 I DiziTV  : Messung 199 ms  (+1)  Erste Medienquelle: Video, Videoelement
+12-26 04:40:40.174  6757  6757 I DiziTV  : Messung 267 ms  (+68)  Seitengerüst fertig
+12-26 04:40:40.419  6757  6757 I DiziTV  : Messung 512 ms  (+245)  Berührung auf den Player
+12-26 04:40:40.421  6757  6757 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=2
+12-26 04:40:40.421  6757  6757 I DiziTV  : Messung 515 ms  (+3)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:40:40.422  6757  6757 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=1
+12-26 04:40:40.422  6757  6757 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=4
+12-26 04:40:40.422  6757  6757 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=9
+12-26 04:40:40.422  6757  6757 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=6
+12-26 04:40:40.422  6757  6757 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=10
+12-26 04:40:40.423  6757  6757 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=11
+12-26 04:40:40.423  6757  6757 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=12
+12-26 04:40:40.423  6757  6757 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=8
+12-26 04:40:40.423  6757  6757 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=5
+12-26 04:40:40.423  6757  6757 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=7
+12-26 04:40:40.424  6757  6757 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=3
+12-26 04:40:40.564  6757  6757 I DiziTV  : Messung 657 ms  (+142)  Seite vollständig geladen
+12-26 04:40:40.710  6757  6757 I DiziTV  : Messung 803 ms  (+146)  Quelle geprüft in 146 ms: HLS ok
+12-26 04:40:40.710  6757  6757 I DiziTV  : Quelle: HLS [Quelltext] 1280x720, 640x360 http://10.0.2.2:8001/kat/haupt.m3u8?id=1
+12-26 04:40:40.771  6757  6757 I DiziTV  : Quelle: HLS [Netzwerk] 1280x720 http://10.0.2.2:8001/hls/lang.m3u8
+12-26 04:40:40.812  6757  6757 I DiziTV  : Quelle: HLS [Netzwerk] 640x360 http://10.0.2.2:8001/hls/lo.m3u8
+12-26 04:40:40.851  6757  6757 I DiziTV  : Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8001/kat/haupt.m3u8?id=1
+12-26 04:40:41.117  6757  6757 I DiziTV  : Messung 1210 ms  (+407)  Video läuft in der Seite
+12-26 04:41:01.046  6757  6757 I DiziTV  : Katalog: http://10.0.2.2:8000/kat/film?id=1
+12-26 04:41:01.378  6757  6757 I DiziTV  : Katalog: erste Kacheln nach 333 ms
+12-26 04:41:01.978  6757  6757 I DiziTV  : Katalog: 12 Videos
+12-26 04:41:07.042  6757  6757 I DiziTV  : Katalog vollstaendig: 12
+== vor1
+--------- beginning of main
+12-26 04:41:51.763  7278  7278 I DiziTV  : Vorschlaege offen: 12
+12-26 04:41:53.282  7278  7278 I DiziTV  : Vorschlaege zu
+12-26 04:41:55.780  7278  7278 I DiziTV  : Vorschlaege vollstaendig: 12
+12-26 04:41:55.885  7278  7278 I DiziTV  : Vorschlaege: Seite geschlossen
+12-26 04:41:56.890  7278  7278 I DiziTV  : Vorschlaege offen: 12
+== vor2
+--------- beginning of main
+12-26 04:41:58.653  7278  7278 I DiziTV  : Kachel: Vorschlag 2 http://10.0.2.2:8000/kat/film?id=3
+12-26 04:41:58.747  7278  7278 I DiziTV  : Messung 16 ms  (+16)  Seitenaufruf
+12-26 04:41:58.888  7278  7278 I DiziTV  : Messung 157 ms  (+141)  Seite antwortet
+12-26 04:41:58.918  7278  7278 I DiziTV  : Messung 187 ms  (+30)  Erster Player: Videoelement
+12-26 04:41:58.919  7278  7278 I DiziTV  : Messung 187 ms  (+0)  Erste Medienquelle: Video, Videoelement
+12-26 04:41:58.997  7278  7278 I DiziTV  : Messung 265 ms  (+78)  Seitengerüst fertig
+12-26 04:41:59.132  7278  7278 I DiziTV  : Messung 401 ms  (+136)  Seite vollständig geladen
+12-26 04:41:59.152  7278  7278 I DiziTV  : Messung 420 ms  (+19)  Quelle geprüft in 56 ms: HLS ok
+12-26 04:41:59.152  7278  7278 I DiziTV  : Quelle: HLS [Quelltext] 1280x720, 640x360 http://10.0.2.2:8001/kat/haupt.m3u8?id=3
+12-26 04:41:59.169  7278  7278 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=2
+12-26 04:41:59.169  7278  7278 I DiziTV  : Messung 438 ms  (+18)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:41:59.285  7278  7278 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=5
+12-26 04:41:59.286  7278  7278 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=7
+12-26 04:41:59.286  7278  7278 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=8
+12-26 04:41:59.286  7278  7278 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=4
+12-26 04:41:59.287  7278  7278 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=9
+12-26 04:41:59.287  7278  7278 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=10
+12-26 04:41:59.287  7278  7278 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=12
+12-26 04:41:59.287  7278  7278 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=1
+12-26 04:41:59.287  7278  7278 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=11
+12-26 04:41:59.288  7278  7278 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=6
+12-26 04:41:59.288  7278  7278 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=3
+12-26 04:41:59.504  7278  7278 I DiziTV  : Messung 773 ms  (+335)  Video läuft in der Seite
+12-26 04:41:59.505  7278  7278 I DiziTV  : Messung 773 ms  (+0)  Hauptvideo gewählt: HLS, Quelltext, 14 Punkte
+12-26 04:41:59.505  7278  7278 I DiziTV  : Folgenquelle: S1 F1 http://10.0.2.2:8001/kat/haupt.m3u8?id=3
+12-26 04:41:59.505  7278  7278 I DiziTV  : Messung 773 ms  (+0)  Übergabe an ExoPlayer
+12-26 04:41:59.561  7278  7278 I DiziTV  : Katalog: erste Kacheln nach 49 ms
+12-26 04:41:59.566  7278  7278 I DiziTV  : Vorschlaege: 12
+12-26 04:41:59.995  7278  7278 I DiziTV  : erstes Bild nach 1264 ms
+12-26 04:41:59.996  7278  7278 I DiziTV  : Messung 1264 ms  (+491)  Erstes Bild
+12-26 04:42:00.164  7278  7278 I DiziTV  : Messung 1432 ms  (+168)  Player bereit
+12-26 04:42:00.270  7278  7278 I DiziTV  : bereit nach 1538 ms, Laenge 40000
+12-26 04:42:03.154  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=1
+12-26 04:42:03.195  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=2
+12-26 04:42:03.195  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=3
+12-26 04:42:03.230  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=4
+12-26 04:42:03.293  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=5
+12-26 04:42:03.301  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=6
+12-26 04:42:03.303  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=7
+12-26 04:42:03.329  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=8
+12-26 04:42:03.338  7278  7380 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=9
+12-26 04:42:03.339  7278  7380 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=11
+12-26 04:42:03.339  7278  7384 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=10
+12-26 04:42:03.340  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=12
+== vor3
+--------- beginning of main
+12-26 04:42:09.483  7278  7278 I DiziTV  : Zurueck zum vorigen Video: Testvideo Nummer 1
+12-26 04:42:09.489  7278  7278 I DiziTV  : Messung 0 ms  (+0)  Gemerkte Quelle wird benutzt
+12-26 04:42:09.489  7278  7278 I DiziTV  : Messung 0 ms  (+0)  Übergabe an ExoPlayer
+12-26 04:42:10.572  7278  7278 I DiziTV  : erstes Bild nach 1083 ms
+12-26 04:42:10.584  7278  7278 I DiziTV  : Messung 1095 ms  (+1095)  Erstes Bild
+12-26 04:42:10.646  7278  7278 I DiziTV  : Messung 1156 ms  (+61)  Player bereit
+12-26 04:42:10.646  7278  7278 I DiziTV  : bereit nach 1156 ms, Laenge 40000
+12-26 04:42:13.593  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=1
+12-26 04:42:13.607  7278  7399 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=2
+12-26 04:42:13.629  7278  7278 I DiziTV  : Katalog: erste Kacheln nach 3045 ms
+12-26 04:42:13.631  7278  7278 I DiziTV  : Vorschlaege: 12
+12-26 04:42:13.645  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=3
+12-26 04:42:13.652  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=4
+12-26 04:42:13.660  7278  7380 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=5
+12-26 04:42:13.661  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=6
+12-26 04:42:13.694  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=7
+12-26 04:42:13.711  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=8
+12-26 04:42:13.722  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=9
+12-26 04:42:13.726  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=10
+12-26 04:42:13.733  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=11
+12-26 04:42:13.738  7278  7379 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=12
+12-26 04:42:14.311  7278  7278 I DiziTV  : Katalog: 12 Videos
+12-26 04:42:25.322  7278  7278 I DiziTV  : Vorschlaege gelesen: 12
+12-26 04:42:25.823  7278  7278 I DiziTV  : Vorschlaege: Seite geschlossen
+== vor4
+--------- beginning of main
+12-26 04:42:36.652  7278  7278 I DiziTV  : Kachel: Testvideo Nummer 1 http://10.0.2.2:8000/kat/film?id=1
+12-26 04:42:36.658  7278  7278 I DiziTV  : Messung 0 ms  (+0)  Gemerkte Quelle wird benutzt
+12-26 04:42:36.658  7278  7278 I DiziTV  : Messung 0 ms  (+0)  Übergabe an ExoPlayer
+12-26 04:42:36.864  7278  7278 I DiziTV  : erstes Bild nach 206 ms
+12-26 04:42:36.864  7278  7278 I DiziTV  : Messung 206 ms  (+206)  Erstes Bild
+12-26 04:42:36.932  7278  7278 I DiziTV  : Messung 274 ms  (+68)  Player bereit
+12-26 04:42:36.936  7278  7278 I DiziTV  : bereit nach 278 ms, Laenge 40000
+== spaet
+--------- beginning of main
+12-26 04:42:57.711  8067  8067 I DiziTV  : Kachel: Spaetes Video 101 http://10.0.2.2:8000/kat/spaet?id=101
+12-26 04:42:57.728  8067  8067 I DiziTV  : Messung 5 ms  (+5)  Seitenaufruf
+12-26 04:42:57.891  8067  8067 I DiziTV  : Messung 168 ms  (+163)  Seite antwortet
+12-26 04:42:57.916  8067  8067 I DiziTV  : Messung 193 ms  (+25)  Seitengerüst fertig
+12-26 04:42:57.947  8067  8067 I DiziTV  : Messung 224 ms  (+31)  Erste Medienquelle: HLS, Quelltext
+12-26 04:42:58.139  8067  8067 I DiziTV  : Messung 416 ms  (+192)  Berührung auf den Player
+12-26 04:42:58.144  8067  8067 I DiziTV  : Messung 421 ms  (+5)  Quelle geprüft in 195 ms: HLS ok
+12-26 04:42:58.144  8067  8067 I DiziTV  : Quelle: HLS [Quelltext] 1280x720, 640x360 http://10.0.2.2:8001/kat/haupt.m3u8?id=101
+12-26 04:42:58.177  8067  8067 I DiziTV  : Messung 454 ms  (+33)  Seite vollständig geladen
+12-26 04:42:58.293  8067  8067 I DiziTV  : Messung 570 ms  (+116)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 14 Punkte
+12-26 04:42:58.293  8067  8067 I DiziTV  : Folgenquelle: S1 F1 http://10.0.2.2:8001/kat/haupt.m3u8?id=101
+12-26 04:42:58.293  8067  8067 I DiziTV  : Messung 571 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:42:58.337  8067  8067 I DiziTV  : Messung 614 ms  (+43)  Erster Player: Videoelement
+12-26 04:42:58.348  8067  8067 I DiziTV  : Quelle: HLS [Netzwerk] 640x360 http://10.0.2.2:8001/hls/lo.m3u8
+12-26 04:42:58.348  8067  8067 I DiziTV  : Messung 626 ms  (+12)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 04:42:58.409  8067  8067 I DiziTV  : Quelle: HLS [Netzwerk] 1280x720 http://10.0.2.2:8001/hls/lang.m3u8
+12-26 04:42:58.630  8067  8067 I DiziTV  : erstes Bild nach 907 ms
+12-26 04:42:58.630  8067  8067 I DiziTV  : Messung 908 ms  (+282)  Erstes Bild
+12-26 04:42:59.007  8067  8067 I DiziTV  : Messung 1212 ms  (+304)  Player bereit
+12-26 04:42:59.008  8067  8067 I DiziTV  : bereit nach 1285 ms, Laenge 40000
+12-26 04:43:03.064  8067  8067 I DiziTV  : Katalog: erste Kacheln nach 4728 ms
+12-26 04:43:03.065  8067  8067 I DiziTV  : Vorschlaege: 6
+12-26 04:43:03.676  8067  8067 I DiziTV  : Katalog: 6 Videos
+12-26 04:43:12.150  8067  8067 I DiziTV  : Vorschlaege offen: 6
+12-26 04:43:14.677  8067  8067 I DiziTV  : Vorschlaege gelesen: 6
+12-26 04:43:15.598  8067  8067 I DiziTV  : Katalog: 12 Videos
+12-26 04:43:16.966  8067  8067 I DiziTV  : Katalog: 18 Videos
+12-26 04:43:22.768  8067  8067 I DiziTV  : Vorschlaege vollstaendig: 18
+12-26 04:43:22.869  8067  8067 I DiziTV  : Vorschlaege: Seite geschlossen
+== unter
+--------- beginning of main
+12-26 04:44:02.805  8435  8435 I DiziTV  : Kachel: Testvideo Nummer 1 http://10.0.2.2:8000/kat/film?id=1
+12-26 04:44:02.821  8435  8435 I DiziTV  : Messung 7 ms  (+7)  Seitenaufruf
+12-26 04:44:02.956  8435  8435 I DiziTV  : Messung 142 ms  (+135)  Seite antwortet
+12-26 04:44:02.981  8435  8435 I DiziTV  : Messung 167 ms  (+25)  Erster Player: Videoelement
+12-26 04:44:02.981  8435  8435 I DiziTV  : Messung 167 ms  (+0)  Erste Medienquelle: Video, Videoelement
+12-26 04:44:03.229  8435  8435 I DiziTV  : Messung 415 ms  (+248)  Seitengerüst fertig
+12-26 04:44:03.232  8435  8435 I DiziTV  : Messung 418 ms  (+3)  Berührung auf den Player
+12-26 04:44:03.423  8435  8435 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=1
+12-26 04:44:03.424  8435  8435 I DiziTV  : Messung 610 ms  (+192)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:44:03.424  8435  8435 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=2
+12-26 04:44:03.424  8435  8435 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=3
+12-26 04:44:03.424  8435  8435 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=4
+12-26 04:44:03.424  8435  8435 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=12
+12-26 04:44:03.424  8435  8435 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=10
+12-26 04:44:03.425  8435  8435 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=11
+12-26 04:44:03.425  8435  8435 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=9
+12-26 04:44:03.425  8435  8435 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=6
+12-26 04:44:03.425  8435  8435 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=5
+12-26 04:44:03.425  8435  8435 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=7
+12-26 04:44:03.425  8435  8435 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4?v=8
+12-26 04:44:03.456  8435  8435 I DiziTV  : Messung 643 ms  (+33)  Quelle geprüft in 176 ms: HLS ok
+12-26 04:44:03.457  8435  8435 I DiziTV  : Quelle: HLS [Quelltext] 1280x720, 640x360 http://10.0.2.2:8001/kat/haupt.m3u8?id=1
+12-26 04:44:03.457  8435  8435 I DiziTV  : Messung 643 ms  (+0)  Seite vollständig geladen
+12-26 04:44:03.602  8435  8435 I DiziTV  : Messung 788 ms  (+145)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 54 Punkte
+12-26 04:44:03.602  8435  8435 I DiziTV  : Folgenquelle: S1 F1 http://10.0.2.2:8001/kat/haupt.m3u8?id=1
+12-26 04:44:03.603  8435  8435 I DiziTV  : Messung 789 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:44:03.772  8435  8435 I DiziTV  : Katalog: erste Kacheln nach 129 ms
+12-26 04:44:03.773  8435  8435 I DiziTV  : Vorschlaege: 12
+12-26 04:44:03.839  8435  8435 I DiziTV  : Quelle: HLS [Netzwerk] 640x360 http://10.0.2.2:8001/hls/lo.m3u8
+12-26 04:44:03.839  8435  8435 I DiziTV  : Quelle: HLS [Netzwerk] 1280x720 http://10.0.2.2:8001/hls/lang.m3u8
+12-26 04:44:04.077  8435  8435 I DiziTV  : erstes Bild nach 1263 ms
+12-26 04:44:04.077  8435  8435 I DiziTV  : Messung 1263 ms  (+474)  Erstes Bild
+12-26 04:44:04.303  8435  8435 I DiziTV  : Messung 1489 ms  (+226)  Player bereit
+12-26 04:44:04.303  8435  8435 I DiziTV  : bereit nach 1489 ms, Laenge 40000
+12-26 04:44:07.348  8435  8536 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=1
+12-26 04:44:07.496  8435  8536 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=2
+12-26 04:44:07.523  8435  8536 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=3
+12-26 04:44:07.524  8435  8537 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=4
+12-26 04:44:07.524  8435  8537 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=8
+12-26 04:44:07.525  8435  8537 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=9
+12-26 04:44:07.525  8435  8537 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=10
+12-26 04:44:07.525  8435  8537 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=11
+12-26 04:44:07.525  8435  8536 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=7
+12-26 04:44:07.525  8435  8538 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=5
+12-26 04:44:07.525  8435  8552 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=6
+12-26 04:44:07.548  8435  8553 I DiziTV  : Leise, nicht geladen: http://10.0.2.2:8000/kurz.mp4?v=12
+== rollen
+--------- beginning of main
+12-26 04:44:38.451  8868  8868 I DiziTV  : Kachel: Rollvideo 1 http://10.0.2.2:8000/kat/roll?id=1
+12-26 04:44:38.465  8868  8868 I DiziTV  : Messung 5 ms  (+5)  Seitenaufruf
+12-26 04:44:38.630  8868  8868 I DiziTV  : Messung 171 ms  (+166)  Seite antwortet
+12-26 04:44:38.685  8868  8868 I DiziTV  : Messung 226 ms  (+55)  Seitengerüst fertig
+12-26 04:44:38.872  8868  8868 I DiziTV  : Messung 412 ms  (+186)  Erste Medienquelle: HLS, Quelltext
+12-26 04:44:38.873  8868  8868 I DiziTV  : Messung 413 ms  (+1)  Berührung auf den Player
+12-26 04:44:38.946  8868  8868 I DiziTV  : Messung 486 ms  (+73)  Seite vollständig geladen
+12-26 04:44:39.099  8868  8868 I DiziTV  : Messung 639 ms  (+153)  Quelle geprüft in 153 ms: HLS ok
+12-26 04:44:39.099  8868  8868 I DiziTV  : Quelle: HLS [Quelltext] 1280x720, 640x360 http://10.0.2.2:8001/kat/haupt.m3u8?id=1
+12-26 04:44:39.140  8868  8868 I DiziTV  : Messung 680 ms  (+41)  Erster Player: Videoelement
+12-26 04:44:39.224  8868  8868 I DiziTV  : Messung 764 ms  (+84)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 54 Punkte
+12-26 04:44:39.224  8868  8868 I DiziTV  : Folgenquelle: S1 F1 http://10.0.2.2:8001/kat/haupt.m3u8?id=1
+12-26 04:44:39.225  8868  8868 I DiziTV  : Messung 765 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:44:39.305  8868  8868 I DiziTV  : Quelle: HLS [Netzwerk] 640x360 http://10.0.2.2:8001/hls/lo.m3u8
+12-26 04:44:39.305  8868  8868 I DiziTV  : Messung 845 ms  (+80)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 04:44:39.305  8868  8868 I DiziTV  : Quelle: HLS [Netzwerk] 1280x720 http://10.0.2.2:8001/hls/lang.m3u8
+12-26 04:44:39.314  8868  8868 I DiziTV  : Katalog: erste Kacheln nach 12 ms
+12-26 04:44:39.314  8868  8868 I DiziTV  : Vorschlaege: 12
+12-26 04:44:39.582  8868  8868 I DiziTV  : erstes Bild nach 1123 ms
+12-26 04:44:39.583  8868  8868 I DiziTV  : Messung 1123 ms  (+278)  Erstes Bild
+12-26 04:44:39.659  8868  8868 I DiziTV  : Messung 1200 ms  (+77)  Player bereit
+12-26 04:44:39.660  8868  8868 I DiziTV  : bereit nach 1200 ms, Laenge 40000
+12-26 04:44:57.595  8868  8868 I DiziTV  : Vorschlaege gelesen: 44
+12-26 04:44:58.096  8868  8868 I DiziTV  : Vorschlaege: Seite geschlossen
+12-26 04:44:58.581  8868  8868 I DiziTV  : Vorschlaege offen: 44
+== bloecke
+--------- beginning of main
+12-26 04:45:21.605  9243  9243 I DiziTV  : Kachel: Doppeltes Video 1 http://10.0.2.2:8000/kat/zwei?id=1
+12-26 04:45:21.625  9243  9243 I DiziTV  : Messung 9 ms  (+9)  Seitenaufruf
+12-26 04:45:21.781  9243  9243 I DiziTV  : Messung 167 ms  (+158)  Seite antwortet
+12-26 04:45:21.872  9243  9243 I DiziTV  : Messung 257 ms  (+90)  Seitengerüst fertig
+12-26 04:45:22.121  9243  9243 I DiziTV  : Messung 507 ms  (+250)  Erste Medienquelle: HLS, Quelltext
+12-26 04:45:22.122  9243  9243 I DiziTV  : Messung 507 ms  (+0)  Berührung auf den Player
+12-26 04:45:22.173  9243  9243 I DiziTV  : Messung 559 ms  (+52)  Seite vollständig geladen
+12-26 04:45:22.195  9243  9243 I DiziTV  : Messung 580 ms  (+21)  Erster Player: Videoelement
+12-26 04:45:22.215  9243  9243 I DiziTV  : Messung 600 ms  (+20)  Quelle geprüft in 42 ms: HLS ok
+12-26 04:45:22.215  9243  9243 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk] 1280x720, 640x360 http://10.0.2.2:8001/kat/haupt.m3u8?id=1
+12-26 04:45:22.215  9243  9243 I DiziTV  : Messung 600 ms  (+0)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 54 Punkte
+12-26 04:45:22.215  9243  9243 I DiziTV  : Folgenquelle: S1 F1 http://10.0.2.2:8001/kat/haupt.m3u8?id=1
+12-26 04:45:22.216  9243  9243 I DiziTV  : Messung 601 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:45:22.351  9243  9243 I DiziTV  : Katalog: erste Kacheln nach 85 ms
+12-26 04:45:22.354  9243  9243 I DiziTV  : Vorschlaege: 24
+12-26 04:45:22.358  9243  9243 I DiziTV  : Quelle: HLS [Netzwerk] 640x360 http://10.0.2.2:8001/hls/lo.m3u8
+12-26 04:45:22.358  9243  9243 I DiziTV  : Messung 743 ms  (+142)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 04:45:22.358  9243  9243 I DiziTV  : Quelle: HLS [Netzwerk] 1280x720 http://10.0.2.2:8001/hls/lang.m3u8
+12-26 04:45:22.578  9243  9243 I DiziTV  : erstes Bild nach 964 ms
+12-26 04:45:22.579  9243  9243 I DiziTV  : Messung 964 ms  (+221)  Erstes Bild
+12-26 04:45:22.638  9243  9243 I DiziTV  : Messung 1023 ms  (+59)  Player bereit
+12-26 04:45:22.638  9243  9243 I DiziTV  : bereit nach 1023 ms, Laenge 40000
+12-26 04:45:31.206  9243  9243 I DiziTV  : Vorschlaege offen: 24
+== ohne
+--------- beginning of main
+12-26 04:45:36.061  9243  9243 I DiziTV  : Messung 13 ms  (+13)  Seitenaufruf
+12-26 04:45:36.094  9243  9243 I DiziTV  : Messung 46 ms  (+33)  Erste Medienquelle: Video, Netzwerk
+12-26 04:45:36.164  9243  9243 I DiziTV  : Messung 116 ms  (+70)  Seite antwortet
+12-26 04:45:36.181  9243  9243 I DiziTV  : Messung 133 ms  (+17)  Seitengerüst fertig
+12-26 04:45:36.201  9243  9243 I DiziTV  : Messung 153 ms  (+20)  Seite vollständig geladen
+12-26 04:45:36.236  9243  9243 I DiziTV  : Messung 188 ms  (+35)  Quelle geprüft in 53 ms: MP4 ok
+12-26 04:45:36.236  9243  9243 I DiziTV  : Quelle: MP4 [Link]  http://10.0.2.2:8000/lang.mp4
+12-26 04:45:36.297  9243  9243 I DiziTV  : Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8000/lang.mp4
+12-26 04:45:36.597  9243  9243 I DiziTV  : Quelle nicht nutzbar: Unter dieser Adresse liegt eine Webseite, kein Video [Netzwerk] http://10.0.2.2:8000/nur/lang.mp4
+12-26 04:45:45.955  9243  9243 I DiziTV  : Test: MP4|1280x720|3 http://10.0.2.2:8000/lang.mp4
+12-26 04:45:45.956  9243  9243 I DiziTV  : Messung 0 ms  (+0)  Übergabe an ExoPlayer
+12-26 04:45:46.173  9243  9243 I DiziTV  : erstes Bild nach 217 ms
+12-26 04:45:46.173  9243  9243 I DiziTV  : Messung 217 ms  (+217)  Erstes Bild
+12-26 04:45:46.268  9243  9243 I DiziTV  : Messung 312 ms  (+95)  Player bereit
+12-26 04:45:46.268  9243  9243 I DiziTV  : bereit nach 312 ms, Laenge 160070
+12-26 04:45:50.077  9243  9243 I DiziTV  : Quelle gewaehlt: MP4|1280x720|3
+12-26 04:46:08.098  9243  9243 I DiziTV  : Vorschlaege gelesen: 0
+12-26 04:46:08.600  9243  9243 I DiziTV  : Vorschlaege: Seite geschlossen
+== update
+--------- beginning of main
+12-26 04:47:22.816 10603 10603 I DiziTV  : Messung 11 ms  (+11)  Seitenaufruf
+12-26 04:47:22.959 10603 10603 I DiziTV  : Messung 154 ms  (+143)  Seite antwortet
+12-26 04:47:22.975 10603 10603 I DiziTV  : Messung 170 ms  (+16)  Erste Medienquelle: HLS, Quelltext
+12-26 04:47:22.976 10603 10603 I DiziTV  : Messung 172 ms  (+2)  Quelle geprüft in 1 ms: HLS ok
+12-26 04:47:22.976 10603 10603 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ganz.m3u8?f=2
+12-26 04:47:22.980 10603 10603 I DiziTV  : Messung 175 ms  (+3)  Quelle geprüft in 2 ms: HLS ok
+12-26 04:47:22.980 10603 10603 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=2
+12-26 04:47:22.981 10603 10603 I DiziTV  : Messung 176 ms  (+1)  Quelle geprüft in 2 ms: HLS ok
+12-26 04:47:22.981 10603 10603 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-26 04:47:22.989 10603 10603 I DiziTV  : Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8000/w/ganz.m3u8?f=2
+12-26 04:47:22.991 10603 10603 I DiziTV  : Messung 187 ms  (+11)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 14 Punkte
+12-26 04:47:22.991 10603 10603 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8000/w/ganz.m3u8?f=2
+12-26 04:47:22.992 10603 10603 I DiziTV  : Messung 187 ms  (+0)  Übergabe an ExoPlayer
+12-26 04:47:23.003 10603 10603 I DiziTV  : Messung 198 ms  (+11)  Seitengerüst fertig
+12-26 04:47:23.019 10603 10603 I DiziTV  : Messung 214 ms  (+16)  Seite vollständig geladen
+12-26 04:47:23.019 10603 10603 I DiziTV  : Messung 215 ms  (+1)  Quelle geprüft in 43 ms: HLS ok
+12-26 04:47:23.019 10603 10603 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/klein.m3u8?f=2
+12-26 04:47:23.045 10603 10603 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=2
+12-26 04:47:23.056 10603 10603 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-26 04:47:23.345 10603 10603 I DiziTV  : erstes Bild nach 541 ms
+12-26 04:47:23.345 10603 10603 I DiziTV  : Messung 541 ms  (+326)  Erstes Bild
+12-26 04:47:23.403 10603 10603 I DiziTV  : Messung 598 ms  (+57)  Player bereit
+12-26 04:47:23.403 10603 10603 I DiziTV  : bereit nach 598 ms, Laenge 40000
