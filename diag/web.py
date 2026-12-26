@@ -7,23 +7,28 @@ def p(*a):
 UA='Mozilla/5.0 (Linux; Android 14; Android TV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
 L=[l.strip() for l in open('diag/seiten.txt') if l.strip()]
 GR='''()=>{const M='img,picture,video,[style*="background-image"]';const r={};document.querySelectorAll('a[href]').forEach(a=>{const i=a.querySelector(M);if(!i)return;const b=i.getBoundingClientRect(),c=a.getBoundingClientRect();let k=a.host.replace(/^www./,'')+a.pathname.split('/').slice(0,-1).join('/').replace(/\\d+/g,'#').slice(0,40)+' | '+(a.className||a.parentElement.className||'').toString().slice(0,40);r[k]=r[k]||{n:0,w:Math.round(b.width),h:Math.round(b.height),aw:Math.round(c.width),ah:Math.round(c.height)};r[k].n++;});return Object.entries(r).sort((a,b)=>b[1].n-a[1].n).slice(0,8)}'''
+NIX="window.__dzkv=1;try{HTMLMediaElement.prototype.play=function(){return new Promise(function(){});};}catch(e){}"
+V=[('876 frei',876,0,0),('438 frei',438,0,0),('438 ohne iframe',438,1,0),('438 wie App',438,1,1),('876 wie App',876,1,1),('1280 wie App',1280,1,1),('876 ohne iframe',876,1,0),('876 nur Medien zu',876,0,1)]
+import re
+MED=re.compile(r'\.(m3u8|mpd|mp4|m4v|webm|ts|m4s|mov)([?#]|$)',re.I)
 with P() as q:
-    b=q.chromium.launch();
-    for n,u in enumerate(L):
-        for groesse in ((876,492),):
-            c=b.new_context(viewport={'width':groesse[0],'height':groesse[1]},user_agent=UA,locale='de-DE',ignore_https_errors=True);g=c.new_page()
+    b=q.chromium.launch()
+    for u in ('https://www.dailymotion.com/video/xc5cveu','https://www.ardmediathek.de/video/3sat-filmkultur/fuer-eine-handvoll-dollar-mit-clint-eastwood/3sat/Y3JpZDovL2JyLmRlL2Jyb2FkY2FzdC8wZjMwY2Nm'):
+        for name,w,fr,med in V:
+            c=b.new_context(viewport={'width':w,'height':492},user_agent=UA,locale='de-DE',ignore_https_errors=True);g=c.new_page()
+            def f(r,fr=fr,med=med,g=g):
+                x=r.request
+                try:
+                    if fr and x.resource_type=='document' and x.frame!=g.main_frame:return r.fulfill(body='',content_type='text/plain')
+                    if med and (MED.search(x.url) or x.resource_type=='media'):return r.fulfill(body='',content_type='text/plain')
+                    r.continue_()
+                except Exception:pass
+            g.route('**/*',f)
+            if med:g.add_init_script(NIX)
             try:
-                if u.startswith('KLICK '):
-                    g.goto(u[6:],timeout=40000,wait_until='domcontentloaded');g.wait_for_timeout(5000);g.evaluate('window.__dzq=[];'+JS);g.wait_for_timeout(1500);r=g.evaluate('window.__dzkr');l=[x for x in r['list'] if x['u']] if r else []
-                    if not l:p('##',u,'keine Kacheln');continue
-                    v=[x for x in l if x['d']] or l;ziel=v[min(2,len(v)-1)]['u']
-                else:ziel=u
-                g=c.new_page();g.goto(ziel,timeout=40000,wait_until='domcontentloaded');p('##',n,ziel[:140]);g.wait_for_timeout(2500);g.evaluate('window.__dzq=[];window.__dzkv=1;'+JS);g.wait_for_timeout(800);r=g.evaluate('window.__dzkr');p('  sofort',len(r['list']) if r else None)
-                for k in range(4):
-                    g.evaluate('__dzkat.mehr({})');g.wait_for_timeout(3000);r=g.evaluate('window.__dzkr');p('  gerollt',k+1,len(r['list']) if r else None,'mehr',bool(r and r['more']))
-                p('  Fehler',g.evaluate('window.__dzkerr||""')[:300]);
-                for x in r['list'][:4]:p('   -',x['t'][:60],'|',x['d'],'|',x['u'][-60:])
-                for k,x in g.evaluate(GR):p('   *',x,k)
-                g.evaluate('scrollTo(0,0)');g.screenshot(path='uit/%02d.jpg'%n,type='jpeg',quality=60,full_page=True,clip={'x':0,'y':0,'width':876,'height':3000})
-            except Exception as e:p('  AUSNAHME',str(e)[:200])
+                g.goto(u,timeout=40000,wait_until='domcontentloaded');g.wait_for_timeout(3000);g.evaluate('window.__dzq=[];window.__dzkv=1;'+JS);g.wait_for_timeout(700);r=g.evaluate('window.__dzkr');n0=len(r['list']) if r else 0
+                g.evaluate('__dzkat.durch()');g.wait_for_timeout(10500);r=g.evaluate('window.__dzkr');n1=len(r['list']) if r else 0
+                g.evaluate('__dzkat.durch()');g.wait_for_timeout(8000);r=g.evaluate('window.__dzkr');p(u[12:30],name,'sofort',n0,'durch',n1,'nochmal',len(r['list']),'mehr',bool(r['more']),'Hoehe',g.evaluate('document.documentElement.scrollHeight'),'Links',g.evaluate("document.querySelectorAll('a[href*=\"/video/\"]').length"))
+                g.evaluate('scrollTo(0,0)');g.screenshot(path='uit/%s_%s.jpg'%('dm' if 'daily' in u else 'ard',name.replace(' ','_')),type='jpeg',quality=50)
+            except Exception as e:p(u[12:30],name,'AUSNAHME',str(e)[:150])
             c.close()
