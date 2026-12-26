@@ -22,6 +22,7 @@ def seite(p,q):
         import serien
         k=p[9:];rel='<h2>Aehnlich</h2>'+''.join('<div class="rel"><a href="/kat/art/%s?id=%d"><img src="/r%d.jpg" width=200 height=112><b>%s</b><span>Verwandt %d</span></a></div>'%(k,50+n,n,dauer(n),n) for n in range(1,13))
         return '<title>Art %s</title><h1>Art %s</h1>'%(k,k)+(ART[k] if k in ART else '<iframe src="http://HOST:8001/baup/%s" width=640 height=360 allow="autoplay" allowfullscreen></iframe>'%k)+('' if k=='folgen' else rel)
+    if p=='/kat/oberliste':return '<title>Themen</title><h1>Themen</h1>'+''.join('<div class=v style="display:inline-block"><a href="/kat/suche?page=%d"><img src="/p%d.jpg" width=200 height=112><b>Themenseite %d</b></a></div>'%(i,i,i) for i in range(1,5))
     if p=='/kat/zweiliste':return '<title>Zweiliste</title><h1>Zwei Bloecke</h1>'+''.join('<div class=v style="display:inline-block"><a href="/kat/zwei?id=%d"><img src="/p%d.jpg" width=200 height=112><b>Doppeltes Video %d</b><i>%s</i></a></div>'%(i,i,i,dauer(i)) for i in range(1,9))
     if p=='/kat/zwei':  # vier aehnliche mit Dauer, darunter anders gebaute ohne Dauer und kleine; Kategorien gehoeren nicht dazu
         i=int(q.get('id','1'));B='<img src="/z%d.jpg" width=%d height=%d>';a=lambda c,u,n,w,h,d='':'<div class="%s" style="display:inline-block"><a href="%s">%s<b class=titel>Blockvideo %d</b>%s</a></div>'%(c,u,B%(n,w,h),n,d)
