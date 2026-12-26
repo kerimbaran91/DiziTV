@@ -1,10 +1,5 @@
-https://peertube.tv/videos/browse
-https://www.dw.com/de/media-center/alle-videos/s-100826
+https://www.zdf.de/dokus
+https://www.ardmediathek.de/
+https://vimeo.com/categories/animation
 https://www.dailymotion.com/search/istanbul/videos
 https://www.trthaber.com/videolar/
-https://archive.org/details/prelinger
-https://www.arte.tv/de/videos/doku-reportage/
-https://www.tagesschau.de/multimedia
-https://www.ntv.com.tr/video
-https://vimeo.com/categories/animation
-https://www.zdf.de/dokus
