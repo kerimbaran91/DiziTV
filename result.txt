@@ -1,0 +1,6 @@
+OK    vielemp4 nach 1 s: Folgenquelle: S1 F1 http://10.0.2.2:8001/lang.mp4?q=1080 | Vorschlaege gelesen: 12
+OK    galerie nach 11 s: Folgenquelle: S1 F1 http://10.0.2.2:8001/lang.mp4?nr=0 | Vorschlaege gelesen: 12
+OK    stumm nach 7 s: Webseiten-Player: S1 F1 | Vorschlaege gelesen: 12
+OK    nurseite nach 4 s: Webseiten-Player: S1 F1 | Vorschlaege gelesen: 12
+OK    sofort nach 1 s: Folgenquelle: S1 F1 http://10.0.2.2:8001/lang.mp4 | Vorschlaege gelesen: 12
+OK    nach10s nach 11 s: Folgenquelle: S1 F1 http://10.0.2.2:8001/lang.mp4 | Vorschlaege gelesen: 12
