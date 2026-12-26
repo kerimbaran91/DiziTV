@@ -100,7 +100,7 @@ class Player extends FrameLayout {
   /** Kachel fuehrt zu einer Serienseite statt zu einem Video: an die bisherige Serienerkennung uebergeben. */
   void serieStatt(final Scanner sc, final int my, final Ep e) { h.postDelayed(new Runnable() { public void run() { if (closed || search != my || rescan != sc || video != null || sc.katq.length() > 0) return; long t = SystemClock.elapsedRealtime() - sc.t0; boolean spielt = sc.pick() != null; for (Scanner.El x : sc.els.values()) if (!x.bg && !x.ad) spielt = true; if (!spielt && sc.eps.serie() && t > (sc.firstTap == 0 ? 4000 : 9000)) { android.util.Log.i("DiziTV", "Kachel ist eine Serie: " + e.page); act.scanner(e.page); return; }
       // Weder Video noch Player, aber viele Kacheln: Die Kachel fuehrt zu einer weiteren Uebersicht
-      if (!spielt && sc.eps.target == null && sc.els.isEmpty() && sc.all.isEmpty() && !sc.mse && !sc.encrypted && t > 5000) { vorschlag(sc); if (t > 7000 && uebersicht()) { android.util.Log.i("DiziTV", "Kachel ist eine Uebersicht: " + e.page); act.toast("Das ist eine \u00dcbersicht mit weiteren Videos"); act.unterKatalog(e.page, true); return; } }
+      if (!spielt && !e.video && sc.eps.target == null && sc.frames.isEmpty() && sc.nurVorschau() && t > 5000) { vorschlag(sc); if (t > 7000 && uebersicht()) { android.util.Log.i("DiziTV", "Kachel ist eine Uebersicht: " + e.page); act.toast("Das ist eine \u00dcbersicht mit weiteren Videos"); act.unterKatalog(e.page, true); return; } }
       if (t < 30000) h.postDelayed(this, 500); } }, 2500); }
   /** Zeit abgelaufen, ohne dass etwas Abspielbares da war: genauen Grund nennen. */
   void nothing(Scanner sc) {

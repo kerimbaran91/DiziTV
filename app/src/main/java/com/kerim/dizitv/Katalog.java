@@ -83,7 +83,7 @@ class Katalog {
     spielen(k);
   }
   private void spielen(Kachel k) { Series s = act.store.get(id(k)); if (s == null) s = serie(k); if (klein != null) act.empfohlen(s); else act.launch(s, 0, act.store.startPos(s.eps.get(0))); }
-  private Series serie(Kachel k) { Series s = new Series(); s.id = id(k); s.name = k.title.length() > 0 ? k.title : MainActivity.host(page); s.img = k.img; s.kachel = true; Ep e = new Ep(); e.url = s.id; e.page = k.url.length() > 0 ? k.url : cur; e.katq = k.q; e.text = k.title; e.title = s.name; e.img = k.img; e.num = 1; e.dur = k.dur.contains(":") ? k.dur : ""; s.eps.add(e); return s; }
+  private Series serie(Kachel k) { Series s = new Series(); s.id = id(k); s.name = k.title.length() > 0 ? k.title : MainActivity.host(page); s.img = k.img; s.kachel = true; Ep e = new Ep(); e.url = s.id; e.page = k.url.length() > 0 ? k.url : cur; e.katq = k.q; e.text = k.title; e.title = s.name; e.img = k.img; e.num = 1; e.dur = k.dur.contains(":") ? k.dur : ""; e.video = k.dur.length() > 0; s.eps.add(e); return s; }
 
   /** Kachel ohne Adresse: auf der Uebersicht druecken und das Ziel abfangen. Ist sie nach einer Rueckkehr noch nicht geladen, wird erst bis dorthin nachgeladen. */
   private Kachel wunsch; private int suche;

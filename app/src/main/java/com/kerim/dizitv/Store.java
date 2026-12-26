@@ -1,6 +1,6 @@
 package com.kerim.dizitv;
 import android.content.*; import java.util.*; import java.util.regex.*; import org.json.*;
-class Ep { String url = "", title = "", img = "", dur = "", page = "", src = "", ref = "", ua = "", click = "", text = "", katq = "", head = "", au = "", ahead = ""; int akind; long srcAt; int kind; int season = 1, num;
+class Ep { /** Die Kachel nannte eine Dauer: sicher ein Video und keine Uebersicht. */ boolean video; String url = "", title = "", img = "", dur = "", page = "", src = "", ref = "", ua = "", click = "", text = "", katq = "", head = "", au = "", ahead = ""; int akind; long srcAt; int kind; int season = 1, num;
   int secs() { int s = 0; for (String p : dur.split(":")) try { s = s * 60 + Integer.parseInt(p.trim()); } catch (NumberFormatException e) { return 0; } return s; } }
 class Series { String id = "", name = "", img = "", last = "", page = ""; long lastAt, wayAt;
   /** Beim Testen gewaehlte Quelle, z. B. "HLS|1280x720|3". Gilt fuer alle Folgen. */

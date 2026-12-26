@@ -236,6 +236,8 @@ class Scanner {
   private void stufen() { if (!prim) return; Probe.Src k = null; int n = 0; for (Probe.Src s : all.values()) if (s.pv && Einordnung.guete(s.url) > 0) { n++; if (k == null || besser(s, k)) k = s; } if (n >= 2 && !k.ok && k.tries == 0) { k.pv = false; check(k); } }
   private final Runnable nochmal = new Runnable() { public void run() { if (closed || fired || !prim) return; for (Probe.Src s : new ArrayList<Probe.Src>(all.values())) if (s.pv && s.tries == 0 && !s.ok && !s.checking) check(s); wake(); } };
   boolean fertig() { return loaded; }
+  /** Auf der Seite gibt es kein Video ausser Vorschauclips. */
+  boolean nurVorschau() { if (mse || encrypted) return false; for (El e : els.values()) if (!e.bg) return false; for (Probe.Src s : all.values()) if (!s.ad && (!Einordnung.weg(this, s) || Einordnung.zweifel(this, s) == 2)) return false; return true; }
   /** Alle Medienquellen: abspielbare zuerst, dann nach Aufloesung und Dauer. Weggelassen wird nur, was nachweislich kein Medium ist. */
   List<Probe.Src> list() {
     List<Probe.Src> l = new ArrayList<Probe.Src>(); for (Probe.Src s : all.values()) if (s.media && (s.kind != Probe.UNKNOWN || s.checked && s.how.contains("Videoelement")) || !s.media && s.how.contains("Videoelement")) l.add(s);
