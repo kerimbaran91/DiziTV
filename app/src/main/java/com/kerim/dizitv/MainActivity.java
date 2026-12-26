@@ -10,7 +10,7 @@ public class MainActivity extends Activity {
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b); touch = getPackageManager().hasSystemFeature("android.hardware.touchscreen"); Ui.D = getResources().getDisplayMetrics().density; Net.dir = new File(getCacheDir(), "img"); Net.dir.mkdirs(); store = new Store(this); Trace.on = store.prefs().getBoolean("debug", false); if (blockAds()) Lists.start(this); Web.quiet(this, false); crashLog();
     root = new FrameLayout(this); root.setBackgroundColor(Ui.BG); webHost = new Host(this); ui = new FrameLayout(this); ui.setBackgroundColor(Ui.BG); ui.setClickable(true); root.addView(ui, -1, -1); root.addView(webHost, -1, -1); setContentView(root); immersive();
-    if (store.all.isEmpty()) add(); else home(); handle(getIntent());
+    if (leer()) add(); else home(); handle(getIntent());
     Updater.check(new Updater.Cb() { public void result(Updater.Rel r, String e) { if (r != null && visible && screen == HOME) offer(r); else update = r; } });
   }
   boolean touch;
@@ -48,12 +48,14 @@ public class MainActivity extends Activity {
   void katalog(String url) { davor.clear(); lastUrl = url; cancelPre(); cancelScan(); closePlayer(); stopScanner(); scanner = null; cur = null; if (kat != null) kat.stop(); kat = new Katalog(this, url); kat.start(); }
   /** Aus einem Video oder einer Serie zurueck: in den Katalog, wenn man von dort kam, sonst wie bisher. */
   void heim() { davor.clear(); if (kat != null) { stopScanner(); scanner = null; cur = null; kat.zeigen(); } else home(); }
+  /** Noch nichts da, was die Startseite zeigen koennte. */
+  boolean leer() { if (!Katalog.alle(store.prefs()).isEmpty()) return false; for (Series x : store.all) if (!x.kachel) return false; return true; }
   void home() {
     davor.clear();
     if (kat != null) { kat.stop(); kat = null; }
     cancelPre(); stopScanner(); scanner = null; cur = null; ScrollView sv = new ScrollView(this); sv.setFocusable(false); sv.setVerticalScrollBarEnabled(false); LinearLayout b = Ui.box(this, true); b.setPadding(Ui.dp(42), Ui.dp(20), 0, Ui.dp(24)); sv.addView(b);
     LinearLayout t = Ui.box(this, false); t.setGravity(Gravity.CENTER_VERTICAL); t.addView(Ui.tv(this, "Dizi TV", 26, Ui.TXT, true, 1), Ui.lp(0, -2, 1, 6, 0, 0, 0)); t.addView(Ui.button(this, "Einstellungen", v -> settings()), Ui.lp(-2, -2, 0, 0, 0, 10, 0)); t.addView(Ui.button(this, "Version " + Updater.NAME + "  \u00b7  Update suchen", new View.OnClickListener() { public void onClick(View v) { searchUpdate(); } }), Ui.lp(-2, -2, 0, 0, 0, 42, 0)); b.addView(t);
-    View first = null, wish = null; List<Series> hist = store.history(); List<Series> vids = new ArrayList<Series>(); for (Series x : store.all) if (x.video()) vids.add(x);
+    View first = null, wish = null; List<Series> hist = new ArrayList<Series>(); for (Series x : store.history()) if (!x.kachel) hist.add(x); /* Katalogvideos stehen nur im Katalog */ List<Series> vids = new ArrayList<Series>(); for (Series x : store.all) if (x.video() && !x.kachel) vids.add(x);
     if (!hist.isEmpty()) { b.addView(head("Verlauf")); LinearLayout r = row(b);
       for (final Series s : hist) { int i = Math.max(0, store.resume(s)); Ep e = s.eps.get(i); Ui.Card c = tile(r, s, e.img.length() > 0 ? e.img : s.img, (s.video() ? host(e.page) : "S" + e.season + " F" + e.num) + (store.startPos(e) > 0 ? "  \u00b7  " + Ui.time(store.pos(e)) : ""), true); progress(c, e, true); if (first == null) first = c.root; if (fromHistory && s.id.equals(focusId)) wish = c.root; } }
     b.addView(head("Serien")); LinearLayout r = row(b);
@@ -188,7 +190,7 @@ public class MainActivity extends Activity {
       public void done(Series s) { if (scan != w) return; scan = null; Series o = store.get(s.id); int neu = o == null ? 0 : s.eps.size() - o.eps.size(); store.put(s); toast(o == null ? s.eps.size() + " Folgen hinzugef\u00fcgt" : neu > 0 ? neu + " neue Folgen" : "Alles aktuell"); focusId = s.id; fromHistory = false; season = 0; detail(s); }
       public void error(String m) { if (scan != w) return; scan = null; w.close(); Ui.panel(MainActivity.this, "Nicht geklappt", m, new String[]{"Nochmal versuchen", "Seite nach Videos scannen", "Zur\u00fcck"}, new Ui.Pick() { public void on(int i) { if (i == 0) scan(id); else if (i == 1) scanner(Store.slug(lastUrl) != null && id.equals(Store.slug(lastUrl)) ? lastUrl : Web.BASE + id); else after(); } }).setOnCancelListener(new DialogInterface.OnCancelListener() { public void onCancel(DialogInterface d) { after(); } }); } });
   }
-  void after() { if (store.all.isEmpty()) add(); else home(); }
+  void after() { if (leer()) add(); else home(); }
   void cancelScan() { if (scan != null) { scan.close(); scan = null; } }
 
   // ---------------- Update ----------------
@@ -206,7 +208,7 @@ public class MainActivity extends Activity {
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); handle(i); }
 
   // ---------------- Tasten und Lebenslauf ----------------
-  void back() { if (screen == SCANNER) { if (scanner.hideCustom()) return; if (scanner.open) { scanner.show(false); scanView.update(); focus(scanView.good != null ? scanView.good : scanView.show); return; } Series fs = scanner.forS; stopScanner(); scanner = null; if (fs != null && fs.web()) { season = 0; detail(fs); } else if (kat != null) heim(); else after(); return; } if (screen == PLAY && player != null && player.test) { Scanner sc = player.tsc; closePlayer(); if (sc.web != null) sc.hush(false); scanner = sc; showScanner(); return; } if (screen == PLAY && cur != null && cur.video()) { closePlayer(); if (!davor.isEmpty()) { Series v = davor.pop(); android.util.Log.i("DiziTV", "Zurueck zum vorigen Video: " + v.name); launch(v, 0, store.startPos(v.eps.get(0))); return; } if (kat != null) { heim(); return; } if (scanner != null && scanner.page.equals(cur.eps.get(0).page)) showScanner(); else heim(); return; } if (screen == PLAY) { closePlayer(); season = 0; detail(cur); } else if (screen == DETAIL) heim(); else if (screen == SCAN) { cancelScan(); if (kat != null) heim(); else after(); } else if (screen == KATALOG) { if (!kat.close()) home(); } else if (screen == ADD && !store.all.isEmpty()) home(); else finish(); }
+  void back() { if (screen == SCANNER) { if (scanner.hideCustom()) return; if (scanner.open) { scanner.show(false); scanView.update(); focus(scanView.good != null ? scanView.good : scanView.show); return; } Series fs = scanner.forS; stopScanner(); scanner = null; if (fs != null && fs.web()) { season = 0; detail(fs); } else if (kat != null) heim(); else after(); return; } if (screen == PLAY && player != null && player.test) { Scanner sc = player.tsc; closePlayer(); if (sc.web != null) sc.hush(false); scanner = sc; showScanner(); return; } if (screen == PLAY && cur != null && cur.video()) { closePlayer(); if (!davor.isEmpty()) { Series v = davor.pop(); android.util.Log.i("DiziTV", "Zurueck zum vorigen Video: " + v.name); launch(v, 0, store.startPos(v.eps.get(0))); return; } if (kat != null) { heim(); return; } if (scanner != null && scanner.page.equals(cur.eps.get(0).page)) showScanner(); else heim(); return; } if (screen == PLAY) { closePlayer(); season = 0; detail(cur); } else if (screen == DETAIL) heim(); else if (screen == SCAN) { cancelScan(); if (kat != null) heim(); else after(); } else if (screen == KATALOG) { if (!kat.close()) home(); } else if (screen == ADD && !leer()) home(); else finish(); }
   @Override public void onBackPressed() { if (screen == PLAY && player != null && player.back()) return; back(); }
   @Override public boolean dispatchKeyEvent(KeyEvent e) { if (e.getAction() == KeyEvent.ACTION_DOWN) keyAt = SystemClock.elapsedRealtime(); if (screen == SCANNER && scanner != null && scanner.key(e)) return true; if (screen == KATALOG && kat != null && kat.sc != null && kat.sc.key(e)) return true; if (screen == PLAY && player != null && player.key(e)) return true; return super.dispatchKeyEvent(e); }
   @Override protected void onResume() { super.onResume(); visible = true; h.removeCallbacks(poller); h.postDelayed(poller, 500); }

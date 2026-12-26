@@ -47,7 +47,7 @@ class Scanner {
       @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { if (v == web) { pageError = "Die Seite braucht zu viel Speicher f\u00fcr dieses Ger\u00e4t"; stop(); changed(); } return true; }
     });
     if (Build.VERSION.SDK_INT >= 24) ServiceWorkerController.getInstance().setServiceWorkerClient(new ServiceWorkerClient() { @Override public WebResourceResponse shouldInterceptRequest(WebResourceRequest q) { return request(q); } });
-    if (leise) stumm(); else Web.quiet(act, true); show(false); tr.at("Seitenaufruf"); web.loadUrl(page); if (!messages) poll();
+    if (leise) stumm(); else Web.quiet(act, true); if (prim) { Net.UI.postDelayed(nochmal, 8100); Net.UI.postDelayed(this::wake, 16200); } show(false); tr.at("Seitenaufruf"); web.loadUrl(page); if (!messages) poll();
   }
   private View custom; private WebChromeClient.CustomViewCallback customCb;
   boolean hideCustom() { if (custom == null) return false; View v = custom; WebChromeClient.CustomViewCallback c = customCb; custom = null; customCb = null; host.removeView(v); try { c.onCustomViewHidden(); } catch (Throwable e) { } return true; }
@@ -86,7 +86,7 @@ class Scanner {
     if (web == null) return; String t = o.optString("t"), u = o.optString("u"), m = o.optString("m"), f = o.optString("f");
     if (t.equals("mem")) { Probe.Src s = add("data:" + m + ";base64," + android.util.Base64.encodeToString(o.optString("b").getBytes(java.nio.charset.StandardCharsets.UTF_8), android.util.Base64.NO_WRAP), m, "Von der Seite erzeugt", f, f, 0, 0, 0, o); return; }
     if (t.equals("el")) el(o); if (t.equals("page")) { title = m; img = o.optString("p"); changed(); } else if (t.equals("frame")) { if (u.startsWith("http") && frames.add(u)) changed(); } else if (t.equals("over")) { over++; android.util.Log.i("DiziTV", "Unsichtbare Werbeflaeche entfernt"); changed(); } else if (t.equals("enc")) { encrypted = true; wake(); changed(); } else if (t.equals("mse")) { mse = true; for (Probe.Src s : all.values()) if (s.kind == Probe.BLOB && s.frame.equals(f) && !s.mime.contains(m)) s.mime = s.mime.equals("MediaSource") || s.mime.length() == 0 ? m : s.mime + ", " + m; changed(); }
-    else if (t.equals("tap")) tap(o); else if (t.equals("dom")) { dom = SystemClock.elapsedRealtime(); tr.once("Seitenger\u00fcst fertig"); wake(); Net.UI.removeCallbacks(such); Net.UI.postDelayed(such, 1500); } else if (t.equals("st")) { if (page2 instanceof WebVid) ((WebVid) page2).state(o); }
+    else if (t.equals("tap")) tap(o); else if (t.equals("dom")) { dom = SystemClock.elapsedRealtime(); tr.once("Seitenger\u00fcst fertig"); wake(); Net.UI.removeCallbacks(such); Net.UI.postDelayed(such, 1500); if (prim) { stufen(); Net.UI.postDelayed(nochmal, 3600); Net.UI.postDelayed(this::wake, 4100); Net.UI.postDelayed(this::wake, 12100); } } else if (t.equals("st")) { if (page2 instanceof WebVid) ((WebVid) page2).state(o); }
     else if (t.equals("blob")) add(u, m, "Media Source / Blob", f, f, 0, 0, 0);
     else if (u.length() == 0) return;
     else if (t.equals("net")) { if (Probe.part(u, m)) { parts++; changed(); } else add(u, m, "Netzwerk", f, f, 0, 0, 0, o); }
@@ -191,7 +191,7 @@ class Scanner {
   static void post(JavaScriptReplyProxy p, String cmd, long v) { try { p.postMessage(new JSONObject().put("cmd", cmd).put("v", v).toString()); } catch (Throwable e) { } }
   /** Quelle hat nicht gespielt: naechste versuchen, ohne die Seite neu zu laden. */
   boolean next(String url) { for (Probe.Src s : all.values()) if (s.url.equals(url)) s.failed = true; if (web == null) return false; fired = false; for (El e : els.values()) e.playing = false; // Zeigt die Seite einen Player, ist er jetzt der sicherste Weg, sonst die naechste Quelle
-    if (!pageTried && (mse || encrypted || main() != null)) { pageFirst = true; pageFrom = SystemClock.elapsedRealtime(); pageWait = 7000; } hush(false); wake(); return true; }
+    if (!pageTried && (mse || encrypted || main() != null)) { pageFirst = true; pageFrom = SystemClock.elapsedRealtime(); pageWait = 7000; } hush(false); if (prim) for (JavaScriptReplyProxy p : new ArrayList<JavaScriptReplyProxy>(to.values())) post(p, "melde", 0); wake(); return true; }
   El main() { El b = null; for (El e : els.values()) if (!e.bg && (b == null || (e.playing ? 1 : 0) - (b.playing ? 1 : 0) > 0 || e.playing == b.playing && e.area > b.area)) b = e; return b; }
   /** Anfragekopf genau so, wie ihn der Browser fuer diese Adresse sendet. */
   Map<String,String> headers(Probe.Src s) {
@@ -228,7 +228,14 @@ class Scanner {
   private void changed() { if (pending) return; pending = true; Net.UI.postDelayed(() -> { pending = false; if (cb != null) cb.changed(); }, 250); }
 
   /** Beste Quelle nach Punkten. */
-  Probe.Src pick() { Probe.Src k = null; for (Probe.Src s : all.values()) if (s.ok && !s.ad && !s.failed && !(prim && Einordnung.weg(this, s)) && (k == null || score(s) > score(k))) k = s; return k; }
+  Probe.Src pick() { Probe.Src k = null; for (Probe.Src s : all.values()) if (s.ok && !s.ad && !s.failed && !(prim && Einordnung.weg(this, s)) && (k == null || score(s) > score(k) || prim && score(s) == score(k) && besser(s, k))) k = s; return k != null || !prim ? k : notnagel(); }
+  private static boolean besser(Probe.Src a, Probe.Src b) { int x = Einordnung.guete(a.url), y = Einordnung.guete(b.url); return x <= 1080 && (x > y || y > 1080); }
+  /** Nur Katalogvideos: Kommt kein klares Hauptvideo, lag die Einordnung falsch. Dann gilt die beste ausgeblendete Quelle, statt gar nichts abzuspielen. */
+  private Probe.Src notnagel() { long t = SystemClock.elapsedRealtime() - (dom > 0 ? dom : t0 + 4000); if (t < 4000) return null; Probe.Src k = null; for (Probe.Src s : all.values()) if (s.ok && !s.ad && !s.failed) { int z = Einordnung.zweifel(this, s); if (z == 0 || z == 1 && t < 12000) continue; if (k == null || score(s) > score(k) || score(s) == score(k) && besser(s, k)) k = s; } return k; }
+  /** Verschiedene Aufloesungen desselben Videos stehen oft als Dateien in den Seitendaten: die beste davon ist keine Vorschau. */
+  private void stufen() { if (!prim) return; Probe.Src k = null; int n = 0; for (Probe.Src s : all.values()) if (s.pv && Einordnung.guete(s.url) > 0) { n++; if (k == null || besser(s, k)) k = s; } if (n >= 2 && !k.ok && k.tries == 0) { k.pv = false; check(k); } }
+  private final Runnable nochmal = new Runnable() { public void run() { if (closed || fired || !prim) return; for (Probe.Src s : new ArrayList<Probe.Src>(all.values())) if (s.pv && s.tries == 0 && !s.ok && !s.checking) check(s); wake(); } };
+  boolean fertig() { return loaded; }
   /** Alle Medienquellen: abspielbare zuerst, dann nach Aufloesung und Dauer. Weggelassen wird nur, was nachweislich kein Medium ist. */
   List<Probe.Src> list() {
     List<Probe.Src> l = new ArrayList<Probe.Src>(); for (Probe.Src s : all.values()) if (s.media && (s.kind != Probe.UNKNOWN || s.checked && s.how.contains("Videoelement")) || !s.media && s.how.contains("Videoelement")) l.add(s);

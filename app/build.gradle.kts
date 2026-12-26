@@ -2,7 +2,7 @@ plugins { id("com.android.application") }
 android {
     namespace = "com.kerim.dizitv"
     compileSdk = 35
-    defaultConfig { applicationId = "com.kerim.dizitv"; minSdk = 23; targetSdk = 34; versionCode = 17; versionName = "2.5.1" }
+    defaultConfig { applicationId = "com.kerim.dizitv"; minSdk = 23; targetSdk = 34; versionCode = 18; versionName = "2.6" }
     // Signiert wird ausserhalb: der Schluessel gehoert nicht in dieses oeffentliche Projekt.
     buildTypes { release { isMinifyEnabled = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard.pro") } }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_1_8; targetCompatibility = JavaVersion.VERSION_1_8 }
