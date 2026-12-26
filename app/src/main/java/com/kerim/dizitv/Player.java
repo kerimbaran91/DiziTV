@@ -11,7 +11,7 @@ class Player extends FrameLayout {
   final Runnable hide = new Runnable() { public void run() { if (video != null && video.isPlaying() && wanted < 0) overlay(false); } };
   final Runnable commit = new Runnable() { public void run() { if (wanted >= 0 && video != null && prepared) seek(wanted); wanted = -1; poke(); } };
   final Runnable tick = new Runnable() { public void run() { refresh(); h.postDelayed(this, 500); } };
-  final Runnable saver = new Runnable() { public void run() { save(false); if (prepared && lastPos > startAt + 60000) retries = 0; h.postDelayed(this, 5000); } };
+  final Runnable saver = new Runnable() { public void run() { save(false); try { act.bilder.beimSchauen(Player.this); } catch (Throwable e) { } if (prepared && lastPos > startAt + 60000) retries = 0; h.postDelayed(this, 5000); } };
 
   Player(MainActivity a, Series se, int i, int start) {
     super(a); act = a; s = se; setBackgroundColor(0xFF000000); setKeepScreenOn(true);

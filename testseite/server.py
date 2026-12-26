@@ -19,6 +19,8 @@ if not os.path.exists('ok'):
     ff(*src('640x360','libx264',10),'-c:a','aac','-movflags','+faststart','zehn.mp4')
     os.makedirs('w',exist_ok=True)
     for n,q,m in(('ganz','a.mp4',[]),('klein','hls/lo.m3u8',[]),('bild','a.mp4',['-an']),('ton','a.mp4',['-vn']),('kleinbild','hls/lo.m3u8',['-an'])):ff('-i',q,*m,'-c','copy','-hls_time','4','-hls_playlist_type','vod','-hls_segment_filename',f'w/{n}%d.ts',f'w/{n}.m3u8')
+    for n in range(1,5):ff('-f','lavfi','-i','testsrc2=s=640x360:r=25:d=60','-vf','hue=h=%d'%(n*80)+(",drawbox=x=0:y=0:w=iw:h=ih:color=black:t=fill:enable='lt(t,9)'" if n==2 else ''),'-c:v','libx264','-pix_fmt','yuv420p','-g','50','-movflags','+faststart','bv%d.mp4'%n);ff('-f','lavfi','-i','mandelbrot=s=480x270','-vf','hue=h=%d'%(n*70),'-frames:v','1','og%d.jpg'%n)
+    ff('-f','lavfi','-i','mandelbrot=s=400x600','-frames:v','1','cov.jpg');ff('-f','lavfi','-i','color=c=red:s=300x300','-frames:v','1','logo.jpg')
     open('ok','w').write('1')
 P={'/':'''<title>Alle Formate</title><h3>MP4</h3><video src="/a.mp4" width=200 preload=metadata></video><h3>WebM im Shadow DOM</h3><div id=s></div><h3>iFrame fremde Seite</h3><iframe src="http://HOST:8001/rahmen" width=300 height=200></iframe>
 <h3>Erst nach Klick</h3><button class="play-button" id=k>Start</button><div id=z></div><a href="/verboten.mp4">Download</a>

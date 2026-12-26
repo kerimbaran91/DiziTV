@@ -17,7 +17,8 @@ class Scanner {
   Scanner(Activity a, Host h, String url, boolean blockAds, Cb c) { act = a; host = h; page = url; now = url; block = blockAds; cb = c; }
 
   /** Nur fuer die Vorschlagsleiste, waehrend das Hauptvideo laeuft: Seite ohne Ton und ohne Mediendateien lesen. Eingebettete Player duerfen laden (manche Seiten zeigen ihre Vorschlaege erst danach), spielen aber nichts ab. */
-  volatile boolean leise; Katalog vor; private static final String NIX = "window.__dzkv=1;try{HTMLMediaElement.prototype.play=function(){return new Promise(function(){});};}catch(e){}";
+  volatile boolean leise; /** Fuer ein Standbild: normal suchen, aber nur die Seite stummschalten, nicht das Geraet. */ boolean nurBild; private boolean stummeSeite() { return nurBild && WebViewFeature.isFeatureSupported(WebViewFeature.MUTE_AUDIO); }
+  Katalog vor; private static final String NIX = "window.__dzkv=1;try{HTMLMediaElement.prototype.play=function(){return new Promise(function(){});};}catch(e){}";
   void stumm() { leise = true; if (web != null && WebViewFeature.isFeatureSupported(WebViewFeature.MUTE_AUDIO)) WebViewCompat.setAudioMuted(web, true); Web.quiet(act, false); }
   private static boolean unnoetig(WebResourceRequest q, String u) { if (q.isForMainFrame()) return false; int k = Probe.kind(u, ""); if (k != Probe.UNKNOWN || Probe.part(u, "")) return true; Map<String,String> h = q.getRequestHeaders(); if (h != null) for (Map.Entry<String,String> e : h.entrySet()) if (e.getKey().equalsIgnoreCase("Range")) return true; return false; }
 
@@ -47,7 +48,7 @@ class Scanner {
       @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { if (v == web) { pageError = "Die Seite braucht zu viel Speicher f\u00fcr dieses Ger\u00e4t"; stop(); changed(); } return true; }
     });
     if (Build.VERSION.SDK_INT >= 24) ServiceWorkerController.getInstance().setServiceWorkerClient(new ServiceWorkerClient() { @Override public WebResourceResponse shouldInterceptRequest(WebResourceRequest q) { return request(q); } });
-    if (leise) stumm(); else Web.quiet(act, true); if (prim) { Net.UI.postDelayed(nochmal, 8100); Net.UI.postDelayed(this::wake, 16200); } show(false); tr.at("Seitenaufruf"); web.loadUrl(page); if (!messages) poll();
+    if (leise) stumm(); else if (stummeSeite()) WebViewCompat.setAudioMuted(web, true); else Web.quiet(act, true); if (prim) { Net.UI.postDelayed(nochmal, 8100); Net.UI.postDelayed(this::wake, 16200); } show(false); tr.at("Seitenaufruf"); web.loadUrl(page); if (!messages) poll();
   }
   private View custom; private WebChromeClient.CustomViewCallback customCb;
   boolean hideCustom() { if (custom == null) return false; View v = custom; WebChromeClient.CustomViewCallback c = customCb; custom = null; customCb = null; host.removeView(v); try { c.onCustomViewHidden(); } catch (Throwable e) { } return true; }
@@ -55,7 +56,7 @@ class Scanner {
   void show(boolean on) {
     if (web == null) return; open = on; host.show(on); if (web.getParent() != null) host.removeView(web); if (cursor != null) { host.removeView(cursor); cursor = null; }
     android.util.DisplayMetrics m = act.getResources().getDisplayMetrics(); int w = Math.max(m.widthPixels, m.heightPixels), h = Math.min(m.widthPixels, m.heightPixels);
-    host.addView(web, on ? new FrameLayout.LayoutParams(-1, -1) : leise ? new FrameLayout.LayoutParams(Ui.dp(960), Ui.dp(540)) : new FrameLayout.LayoutParams((w - Ui.dp(84)) / 2, h - Ui.dp(48))); web.setFocusable(on); web.setFocusableInTouchMode(on); if (!leise) Web.quiet(act, !on);
+    host.addView(web, on ? new FrameLayout.LayoutParams(-1, -1) : leise ? new FrameLayout.LayoutParams(Ui.dp(960), Ui.dp(540)) : new FrameLayout.LayoutParams((w - Ui.dp(84)) / 2, h - Ui.dp(48))); web.setFocusable(on); web.setFocusableInTouchMode(on); if (!leise && !stummeSeite()) Web.quiet(act, !on);
     if (on) { web.evaluateJavascript("window.__dzoff=1", null); cursor = new Cursor(act); host.addView(cursor, -1, -1); web.requestFocus(); }
   }
   /** Fuer sehr alte WebViews ohne Nachrichtenkanal: nur das Hauptdokument, dazu wie immer alle Netzwerkanfragen. */

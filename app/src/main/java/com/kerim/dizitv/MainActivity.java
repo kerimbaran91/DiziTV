@@ -8,11 +8,12 @@ public class MainActivity extends Activity {
   final Handler h = new Handler(Looper.getMainLooper());
 
   @Override protected void onCreate(Bundle b) {
-    super.onCreate(b); touch = getPackageManager().hasSystemFeature("android.hardware.touchscreen"); Ui.D = getResources().getDisplayMetrics().density; Net.dir = new File(getCacheDir(), "img"); Net.dir.mkdirs(); store = new Store(this); Trace.on = store.prefs().getBoolean("debug", false); if (blockAds()) Lists.start(this); Web.quiet(this, false); crashLog();
+    super.onCreate(b); touch = getPackageManager().hasSystemFeature("android.hardware.touchscreen"); Ui.D = getResources().getDisplayMetrics().density; Net.dir = new File(getCacheDir(), "img"); Net.dir.mkdirs(); store = new Store(this); bilder = new Bilder(this); Trace.on = store.prefs().getBoolean("debug", false); if (blockAds()) Lists.start(this); Web.quiet(this, false); crashLog();
     root = new FrameLayout(this); root.setBackgroundColor(Ui.BG); webHost = new Host(this); ui = new FrameLayout(this); ui.setBackgroundColor(Ui.BG); ui.setClickable(true); root.addView(ui, -1, -1); root.addView(webHost, -1, -1); setContentView(root); immersive();
     if (leer()) add(); else home(); handle(getIntent());
     Updater.check(new Updater.Cb() { public void result(Updater.Rel r, String e) { if (r != null && visible && screen == HOME) offer(r); else update = r; } });
   }
+  Bilder bilder;
   boolean touch;
   /** Sprungweite beim Doppeltippen in Sekunden. */
   int jump() { return store.prefs().getInt("jump", 10); }
@@ -70,18 +71,18 @@ public class MainActivity extends Activity {
   }
   LinearLayout row(LinearLayout b) { HorizontalScrollView s = new HorizontalScrollView(this); s.setHorizontalScrollBarEnabled(false); s.setFocusable(false); LinearLayout r = Ui.box(this, false); r.setPadding(0, 0, Ui.dp(42), 0); s.addView(r); b.addView(s, -1, -2); return r; }
   void click(View v, final Runnable r, final Runnable lng) { v.setFocusable(true); v.setClickable(true); Player.setDefaultHighlight(v); v.setOnClickListener(new View.OnClickListener() { public void onClick(View x) { r.run(); } }); if (lng != null) v.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View x) { lng.run(); return true; } }); }
-  Ui.Card tile(LinearLayout r, final Series s, String img, String sub, final boolean hist) { Ui.Card c = Ui.card(this, Ui.dp(212), Ui.dp(119), false); Net.image(c.img, img); c.title.setText(s.name); c.sub.setText(sub); c.bar.setVisibility(View.GONE); c.check.setVisibility(View.GONE);
+  Ui.Card tile(LinearLayout r, final Series s, String img, String sub, final boolean hist) { Ui.Card c = Ui.card(this, Ui.dp(212), Ui.dp(119), false); if (s.video()) Net.image(c.img, img); else bilder.zeige(c.img, s, hist ? s.eps.get(Math.max(0, store.resume(s))) : null, !hist); c.title.setText(s.name); c.sub.setText(sub); c.bar.setVisibility(View.GONE); c.check.setVisibility(View.GONE);
     click(c.root, new Runnable() { public void run() { focusId = s.id; fromHistory = hist; season = 0; if (s.video()) menu(s); else detail(s); } }, new Runnable() { public void run() { focusId = s.id; fromHistory = hist; menu(s); } }); r.addView(c.root, Ui.lp(-2, -2, 0, 0, 0, 8, 0)); return c; }
   void progress(Ui.Card c, Ep e, boolean onlyBar) { boolean f = store.done(e); int p = store.pos(e), d = store.dur(e); c.check.setVisibility(f && !onlyBar ? View.VISIBLE : View.GONE); c.bar.setVisibility(!f && p > 0 && d > 0 ? View.VISIBLE : View.GONE); if (d > 0) c.bar.setProgress((int) ((long) p * 1000 / d)); }
   static String host(String u) { return String.valueOf(android.net.Uri.parse(u).getHost()).replaceFirst("^www\\.", ""); }
   void menu(final Series s) { if (s.video()) { final Ep e = s.eps.get(0); final int at = store.startPos(e); Ui.panel(this, s.name, host(e.page), new String[]{at > 0 ? "Fortsetzen  \u00b7  " + Ui.time(at) : "Abspielen", "Von vorne", "Seite neu scannen", "Verlauf l\u00f6schen", "Video l\u00f6schen"}, i -> { if (i == 0) play(s, 0, at); else if (i == 1) play(s, 0, 0); else if (i == 2) scanner(e.page); else ask(s, i == 4); }); return; }
     Ui.panel(this, s.name, null, new String[]{"\u00d6ffnen", "Folgen aktualisieren", "Verlauf l\u00f6schen", "Serie l\u00f6schen"}, new Ui.Pick() { public void on(int i) { if (i == 0) { season = 0; detail(s); } else if (i == 1) refresh(s); else if (i == 2) ask(s, false); else ask(s, true); } }); }
-  void ask(final Series s, final boolean all) { Ui.panel(this, all ? "Wirklich l\u00f6schen?" : "Verlauf l\u00f6schen?", all ? "\u201e" + s.name + "\u201c wird mit Adresse, Folgen und allen gemerkten Stellen gel\u00f6scht." : "Alle gemerkten Stellen von \u201e" + s.name + "\u201c werden gel\u00f6scht. Der Eintrag bleibt.", new String[]{"Abbrechen", "L\u00f6schen"}, new Ui.Pick() { public void on(int i) { if (i == 0) return; if (all) store.delete(s); else store.clearHistory(s); fromHistory = false; if (all || screen == HOME || s.video()) home(); else detail(s); } }); }
+  void ask(final Series s, final boolean all) { Ui.panel(this, all ? "Wirklich l\u00f6schen?" : "Verlauf l\u00f6schen?", all ? "\u201e" + s.name + "\u201c wird mit Adresse, Folgen und allen gemerkten Stellen gel\u00f6scht." : "Alle gemerkten Stellen von \u201e" + s.name + "\u201c werden gel\u00f6scht. Der Eintrag bleibt.", new String[]{"Abbrechen", "L\u00f6schen"}, new Ui.Pick() { public void on(int i) { if (i == 0) return; if (all) { if (!s.video()) bilder.weg(s); store.delete(s); } else store.clearHistory(s); fromHistory = false; if (all || screen == HOME || s.video()) home(); else detail(s); } }); }
 
   // ---------------- Serienseite ----------------
   void detail(final Series s) {
     cur = s; final int at = store.resume(s); if (season == 0 || !s.seasons().contains(season)) { season = s.eps.get(Math.max(0, at)).season; }
-    FrameLayout f = new FrameLayout(this); ImageView back = new ImageView(this); back.setScaleType(ImageView.ScaleType.CENTER_CROP); Net.image(back, s.img); f.addView(back, new FrameLayout.LayoutParams(-1, -1));
+    FrameLayout f = new FrameLayout(this); ImageView back = new ImageView(this); back.setScaleType(ImageView.ScaleType.CENTER_CROP); bilder.zeige(back, s, null, false); f.addView(back, new FrameLayout.LayoutParams(-1, -1));
     View dark = new View(this); dark.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[]{0xB0131619, 0xF2131619, 0xFF131619})); f.addView(dark, -1, -1);
     LinearLayout b = Ui.box(this, true); b.setPadding(Ui.dp(42), Ui.dp(20), Ui.dp(24), 0); f.addView(b, -1, -1);
     b.addView(Ui.tv(this, s.name, 28, Ui.TXT, true, 1)); int n = s.seasons().size(); b.addView(Ui.tv(this, s.eps.size() + " Folgen  \u2022  " + n + (n == 1 ? " Staffel" : " Staffeln"), 14, Ui.MUT, false, 1));
@@ -97,7 +98,7 @@ public class MainActivity extends Activity {
     int avail = Math.max(root.getWidth(), getResources().getDisplayMetrics().widthPixels) - Ui.dp(42 + 24 + 144); final int cols = Math.max(2, avail / Ui.dp(196)), cw = (avail - (cols - 1) * Ui.dp(6)) / cols; g.setNumColumns(cols); g.setStretchMode(GridView.STRETCH_COLUMN_WIDTH);
     final List<Ep> list = new ArrayList<Ep>(); final BaseAdapter ad = new BaseAdapter() {
       public int getCount() { return list.size(); } public Object getItem(int i) { return list.get(i); } public long getItemId(int i) { return i; }
-      public View getView(int i, View v, ViewGroup p) { Ui.Card c = v == null ? Ui.card(MainActivity.this, -1, (cw - Ui.dp(12)) * 9 / 16, true) : (Ui.Card) v.getTag(); Ep x = list.get(i); Net.image(c.img, x.img); c.title.setText("Folge " + x.num); int ps = store.startPos(x), d = store.dur(x); c.sub.setText(ps > 0 ? "noch " + Ui.time(Math.max(0, d - ps)) : s.web() ? x.title : x.dur); progress(c, x, false); return c.root; } };
+      public View getView(int i, View v, ViewGroup p) { Ui.Card c = v == null ? Ui.card(MainActivity.this, -1, (cw - Ui.dp(12)) * 9 / 16, true) : (Ui.Card) v.getTag(); Ep x = list.get(i); bilder.zeige(c.img, s, x, false); c.title.setText("Folge " + x.num); int ps = store.startPos(x), d = store.dur(x); c.sub.setText(ps > 0 ? "noch " + Ui.time(Math.max(0, d - ps)) : s.web() ? x.title : x.dur); progress(c, x, false); return c.root; } };
     g.setAdapter(ad);
     final Runnable fill = new Runnable() { public void run() { list.clear(); for (Ep x : s.eps) if (x.season == season) list.add(x); ad.notifyDataSetChanged(); int k = at >= 0 ? list.indexOf(e) : 0; g.setSelection(Math.max(0, k)); for (int i = 0; i < tabs.getChildCount(); i++) tabs.getChildAt(i).setSelected((Integer) tabs.getChildAt(i).getTag() == season); } };
     for (final int k : s.seasons()) { final TextView t = Ui.button(this, "Staffel " + k, null); t.setTag((Integer) k); t.setBackground(Ui.bg(0, Ui.NAV, 6)); t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { if (season != k) { season = k; fill.run(); } g.requestFocus(); } }); t.setOnFocusChangeListener(new View.OnFocusChangeListener() { public void onFocusChange(View v, boolean on) { if (on && season != k) { season = k; fill.run(); } } }); tabs.addView(t, Ui.lp(-1, -2, 0, 0, 0, 0, 4)); }
@@ -124,10 +125,10 @@ public class MainActivity extends Activity {
   }
   void preSearch(final Ep e) { final Web w = new Web(this, webHost); pre = w; preEp = e; w.resolve(e, new Web.PlayCb() { public void step(String t) { } public void ready(String u, Map<String,String> hd) { if (pre == w) pre = null; store.putStream(e, u, hd.get("User-Agent")); setFresh(e); android.util.Log.i("DiziTV", "vorbereitet: Folge " + e.num); } public void error(String m, String d) { if (pre == w) pre = null; } }); }
   Web takePre(Ep e) { Web w = pre; if (w == null || preEp != e) { cancelPre(); return null; } pre = null; return w; }
-  void cancelPre() { preRun++; if (pre != null) { Web w = pre; pre = null; w.close(); } }
+  void cancelPre() { bilder.halt(); preRun++; if (pre != null) { Web w = pre; pre = null; w.close(); } }
   /** Serie von einer Webseite: beim ersten Mal kommt die Testseite, danach startet jede Folge mit der gewaehlten Quelle. */
   void play(Series s, int i, int ms) { if (s.web() && s.pick.length() == 0) { Ep e = s.eps.get(i); episodePage(s, e, "Welche Quelle soll diese Serie benutzen? Mit OK zur Probe abspielen."); testFrom = ms; return; } launch(s, i, ms); }
-  void launch(Series s, int i, int ms) { cur = s; if (preEp != s.eps.get(i)) cancelPre(); preRun++; closePlayer(); if (touch) setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR); player = new Player(this, s, i, ms); show(player, PLAY); focus(player); }
+  void launch(Series s, int i, int ms) { bilder.halt(); cur = s; if (preEp != s.eps.get(i)) cancelPre(); preRun++; closePlayer(); if (touch) setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR); player = new Player(this, s, i, ms); show(player, PLAY); focus(player); }
   void closePlayer() { if (player != null) { player.close(); player = null; if (touch) setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE); } }
 
   // ---------------- Serie hinzufuegen ----------------
@@ -154,7 +155,7 @@ public class MainActivity extends Activity {
   /** Denselben Scan noch einmal, auch fuer eine einzelne Folge. */
   void again(Scanner sc, boolean block) { scanner(sc.page, block, sc.eps != null && sc.eps.auto, sc.forS, sc.forE); }
   /** Folgen einer Webseitenserie neu einlesen; Kanal D behaelt seinen eigenen Weg. */
-  void refresh(Series s) { if (!s.web()) { scan(s.id); return; } scanner(s.page); if (scanner != null && scanner.eps != null) scanner.eps.force = true; }
+  void refresh(Series s) { bilder.neu(s); if (!s.web()) { scan(s.id); return; } scanner(s.page); if (scanner != null && scanner.eps != null) scanner.eps.force = true; }
   /** Quellen und Seite einer einzelnen Folge zeigen. */
   void episodePage(Series s, Ep e, String note) { testFrom = store.startPos(e); int f = testFrom; scanner(e.page, blockAds(), false, s, e); testFrom = f; scanner.note = note; if (scanView != null) scanView.update(); }
   void scanner(String url, boolean block, boolean auto, Series fs, Ep fe) { davor.clear(); cancelPre(); cancelScan(); closePlayer(); stopScanner(); cur = null; final Scanner[] me = new Scanner[1]; me[0] = scanner = new Scanner(this, webHost, url, block, () -> { if (scanner == me[0] && screen == SCANNER && scanView != null) scanView.update(); }); scanner.ask = this::askOpen; scanner.forS = fs; scanner.forE = fe; scanner.eps = new Folgen(scanner, auto, fe, () -> { if (scanner == me[0] && screen == SCANNER && scanView != null) scanView.update(); }, x -> { if (scanner == me[0] && screen == SCANNER) episodes(x); }); final Scanner sc = me[0]; sc.tr = Trace.start(url); sc.testing = true; showScanner(); scanner.start(); }
@@ -163,7 +164,7 @@ public class MainActivity extends Activity {
   void openPage() { if (scanner == null || scanner.web == null) return; android.util.Log.i("DiziTV", "Seite wird angezeigt"); scanner.show(true); toast("Pfeile bewegen den Zeiger, OK klickt, Zur\u00fcck zeigt die Quellen"); }
   /** Folgenliste fertig: speichern und wie eine Serie anzeigen. Schon bekannte Folgen bleiben erhalten. */
   void episodes(Series s) {
-    Series o = store.get(s.id); int neu = s.eps.size(); if (o != null) { Map<String,Ep> k = new HashMap<String,Ep>(); for (Ep e : s.eps) k.put(e.season + "x" + e.num, e); for (Ep e : o.eps) { Ep n = k.get(e.season + "x" + e.num); if (n == null) s.eps.add(e); else if (n.url.equals(e.url)) { n.src = e.src; n.ref = e.ref; n.ua = e.ua; n.kind = e.kind; n.srcAt = e.srcAt; n.head = e.head; } } Folgen.sort(s); neu = s.eps.size() - o.eps.size(); }
+    Series o = store.get(s.id); int neu = s.eps.size(); if (o != null) { Bilder.behalten(s, o); Map<String,Ep> k = new HashMap<String,Ep>(); for (Ep e : s.eps) k.put(e.season + "x" + e.num, e); for (Ep e : o.eps) { Ep n = k.get(e.season + "x" + e.num); if (n == null) s.eps.add(e); else if (n.url.equals(e.url)) { n.src = e.src; n.ref = e.ref; n.ua = e.ua; n.kind = e.kind; n.srcAt = e.srcAt; n.head = e.head; } } Folgen.sort(s); neu = s.eps.size() - o.eps.size(); }
     stopScanner(); scanner = null; store.put(s); toast(o == null ? neu + " Folgen hinzugef\u00fcgt" : neu > 0 ? neu + " neue Folgen" : "Alles aktuell"); focusId = s.id; fromHistory = false; season = 0; detail(s);
   }
   /** Quelle zur Probe abspielen. Die Seite bleibt dabei geladen, damit weiter getestet werden kann. */
@@ -190,7 +191,7 @@ public class MainActivity extends Activity {
     stopScanner(); scanner = null; cancelPre(); cancelScan(); LinearLayout b = Ui.box(this, true); b.setGravity(Gravity.CENTER); ProgressBar p = new ProgressBar(this); p.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(Ui.TXT)); b.addView(p, Ui.dp(48), Ui.dp(48)); final TextView t = Ui.tv(this, "Folgen werden gesucht \u2026", 22, Ui.TXT, true, 1), u = Ui.tv(this, "kanald.com.tr/" + id, 14, Ui.MUT, false, 1); t.setPadding(0, Ui.dp(18), 0, Ui.dp(4)); t.setGravity(Gravity.CENTER); u.setGravity(Gravity.CENTER); b.addView(t); b.addView(u); show(b, SCAN);
     final Web w = new Web(this, webHost); scan = w; w.scan(id, new Web.ScanCb() {
       public void progress(int n) { t.setText(n + " Folgen gefunden \u2026"); }
-      public void done(Series s) { if (scan != w) return; scan = null; Series o = store.get(s.id); int neu = o == null ? 0 : s.eps.size() - o.eps.size(); store.put(s); toast(o == null ? s.eps.size() + " Folgen hinzugef\u00fcgt" : neu > 0 ? neu + " neue Folgen" : "Alles aktuell"); focusId = s.id; fromHistory = false; season = 0; detail(s); }
+      public void done(Series s) { if (scan != w) return; scan = null; Series o = store.get(s.id); int neu = o == null ? 0 : s.eps.size() - o.eps.size(); if (o != null) Bilder.behalten(s, o); store.put(s); toast(o == null ? s.eps.size() + " Folgen hinzugef\u00fcgt" : neu > 0 ? neu + " neue Folgen" : "Alles aktuell"); focusId = s.id; fromHistory = false; season = 0; detail(s); }
       public void error(String m) { if (scan != w) return; scan = null; w.close(); Ui.panel(MainActivity.this, "Nicht geklappt", m, new String[]{"Nochmal versuchen", "Seite nach Videos scannen", "Zur\u00fcck"}, new Ui.Pick() { public void on(int i) { if (i == 0) scan(id); else if (i == 1) scanner(Store.slug(lastUrl) != null && id.equals(Store.slug(lastUrl)) ? lastUrl : Web.BASE + id); else after(); } }).setOnCancelListener(new DialogInterface.OnCancelListener() { public void onCancel(DialogInterface d) { after(); } }); } });
   }
   void after() { if (leer()) add(); else home(); }
@@ -215,7 +216,7 @@ public class MainActivity extends Activity {
   @Override public void onBackPressed() { if (screen == PLAY && player != null && player.back()) return; back(); }
   @Override public boolean dispatchKeyEvent(KeyEvent e) { if (e.getAction() == KeyEvent.ACTION_DOWN) keyAt = SystemClock.elapsedRealtime(); if (screen == SCANNER && scanner != null && scanner.key(e)) return true; if (screen == KATALOG && kat != null && kat.sc != null && kat.sc.key(e)) return true; if (screen == PLAY && player != null && player.key(e)) return true; return super.dispatchKeyEvent(e); }
   @Override protected void onResume() { super.onResume(); visible = true; h.removeCallbacks(poller); h.postDelayed(poller, 500); }
-  @Override protected void onPause() { super.onPause(); visible = false; h.removeCallbacks(poller); if (player != null) player.save(false); }
+  @Override protected void onPause() { super.onPause(); visible = false; h.removeCallbacks(poller); bilder.halt(); if (player != null) player.save(false); }
   @Override protected void onStop() { super.onStop(); cancelPre(); davor.clear(); if (screen == PLAY) back(); if (screen == SCANNER) { stopScanner(); scanView.update(); } if (kat != null) kat.stop(); }
-  @Override protected void onDestroy() { if (kat != null) kat.stop(); stopScanner(); cancelPre(); cancelScan(); closePlayer(); h.removeCallbacksAndMessages(null); super.onDestroy(); }
+  @Override protected void onDestroy() { bilder.stop(); if (kat != null) kat.stop(); stopScanner(); cancelPre(); cancelScan(); closePlayer(); h.removeCallbacksAndMessages(null); super.onDestroy(); }
 }

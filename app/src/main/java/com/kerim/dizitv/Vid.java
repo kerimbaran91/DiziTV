@@ -39,8 +39,8 @@ import java.util.*;
     p.setPlayWhenReady(true); p.prepare();
   }
   /** Cookies je Adresse, wie im Browser. */
-  private static DataSource.Factory cookies(DataSource.Factory f) { return new ResolvingDataSource.Factory(f, d -> { String k = d.uri.toString(); String v = k.startsWith("http") ? android.webkit.CookieManager.getInstance().getCookie(k) : null; return v == null ? d : d.withAdditionalHeaders(Collections.singletonMap("Cookie", v)); }); }
-  private static MediaItem item(String u, int kind) { MediaItem.Builder b = new MediaItem.Builder().setUri(Uri.parse(u)); if (kind == Probe.HLS) b.setMimeType(MimeTypes.APPLICATION_M3U8); else if (kind == Probe.DASH) b.setMimeType(MimeTypes.APPLICATION_MPD); return b.build(); }
+  static DataSource.Factory cookies(DataSource.Factory f) { return new ResolvingDataSource.Factory(f, d -> { String k = d.uri.toString(); String v = k.startsWith("http") ? android.webkit.CookieManager.getInstance().getCookie(k) : null; return v == null ? d : d.withAdditionalHeaders(Collections.singletonMap("Cookie", v)); }); }
+  static MediaItem item(String u, int kind) { MediaItem.Builder b = new MediaItem.Builder().setUri(Uri.parse(u)); if (kind == Probe.HLS) b.setMimeType(MimeTypes.APPLICATION_M3U8); else if (kind == Probe.DASH) b.setMimeType(MimeTypes.APPLICATION_MPD); return b.build(); }
   /** Spuren einer Quelle lesen, ohne sie abzuspielen: {Bild/Ton, Breite, Hoehe}. Laeuft nicht auf dem Hauptthread. */
   static int[] look(Context c, String u, int kind, Map<String,String> headers) throws Exception {
     Map<String,String> h = new HashMap<String,String>(headers); String ua = h.remove("User-Agent"); DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setConnectTimeoutMs(6000).setReadTimeoutMs(6000).setDefaultRequestProperties(h); if (ua != null) http.setUserAgent(ua);

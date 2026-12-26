@@ -12,7 +12,7 @@ class Net {
     Bitmap m = MEM.get(url); if (m != null) { v.setImageBitmap(m); return; }
     POOL.execute(new Runnable() { public void run() { final Bitmap b = load(url); if (b != null) UI.post(new Runnable() { public void run() { MEM.put(url, b); if (url.equals(v.getTag())) v.setImageBitmap(b); } }); } });
   }
-  private static Bitmap load(String url) {
+  static Bitmap load(String url) {
     try { StringBuilder h = new StringBuilder(); for (byte x : MessageDigest.getInstance("MD5").digest(url.getBytes("UTF-8"))) h.append(String.format("%02x", x));
       File f = new File(dir, h.toString());
       if (!f.exists()) { File t = File.createTempFile("img", null, dir); HttpURLConnection c = open(url); try { if (c.getResponseCode() >= 400) { t.delete(); return null; } FileOutputStream o = new FileOutputStream(t); try { copy(c.getInputStream(), o); } finally { o.close(); } } finally { c.disconnect(); } t.renameTo(f); }

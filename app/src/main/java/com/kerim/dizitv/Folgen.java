@@ -79,7 +79,7 @@ class Folgen {
   void finish() {
     if (!running) return; running = false; auto = false; Net.UI.removeCallbacks(next); Net.UI.removeCallbacks(settle); Log.i("DiziTV", "Folgen fertig: " + eps.size());
     if (eps.isEmpty()) { note = "In dieser Liste wurden keine Folgen gefunden. \u201eSeite anzeigen\u201c w\u00e4hlen, die Folgen\u00fcbersicht \u00f6ffnen und zur\u00fcckgehen."; pages.clear(); seasons.clear(); if (sc.web != null && !key(sc.now).equals(key(sc.page))) load(sc.page); changed.run(); return; }
-    Series s = new Series(); s.page = sc.page; s.id = "w" + Integer.toHexString(sc.page.hashCode()); s.name = name; s.eps.addAll(eps.values()); sort(s); s.img = sc.img; for (Ep e : s.eps) { if (s.img.length() == 0) s.img = e.img; } for (Ep e : s.eps) if (e.img.length() == 0) e.img = s.img; done.on(s);
+    Series s = new Series(); s.page = sc.page; s.id = "w" + Integer.toHexString(sc.page.hashCode()); s.name = name; s.eps.addAll(eps.values()); sort(s); s.img = sc.img; for (Ep e : s.eps) { if (s.img.length() == 0) s.img = e.img; } for (Ep e : s.eps) if (e.img.length() == 0) { e.img = s.img; e.leer = true; } done.on(s);
   }
   static void sort(Series s) { Collections.sort(s.eps, (a, b) -> a.season != b.season ? a.season - b.season : a.num - b.num); }
 
