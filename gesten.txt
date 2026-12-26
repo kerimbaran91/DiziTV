@@ -1,0 +1,24 @@
+12-26 04:37:02.265  6881  6881 I DiziTV  : Doppeltipp +10 Sekunden -> 103757 ms von 160070
+12-26 04:37:02.478  6881  6881 I DiziTV  : Doppeltipp +20 Sekunden -> 113757 ms von 160070
+12-26 04:37:02.707  6881  6881 I DiziTV  : Doppeltipp +30 Sekunden -> 123757 ms von 160070
+12-26 04:37:07.411  6881  6881 I DiziTV  : Doppeltipp −10 Sekunden -> 115604 ms von 160070
+12-26 04:37:11.533  6881  6881 I DiziTV  : Doppeltipp −10 Sekunden -> 108300 ms von 160070
+12-26 04:37:11.795  6881  6881 I DiziTV  : Doppeltipp −20 Sekunden -> 98300 ms von 160070
+12-26 04:37:12.051  6881  6881 I DiziTV  : Doppeltipp −30 Sekunden -> 88300 ms von 160070
+12-26 04:37:12.276  6881  6881 I DiziTV  : Doppeltipp −40 Sekunden -> 78300 ms von 160070
+12-26 04:37:12.508  6881  6881 I DiziTV  : Doppeltipp −50 Sekunden -> 68300 ms von 160070
+12-26 04:37:12.734  6881  6881 I DiziTV  : Doppeltipp −60 Sekunden -> 58300 ms von 160070
+12-26 04:37:12.933  6881  6881 I DiziTV  : Doppeltipp −70 Sekunden -> 48300 ms von 160070
+12-26 04:37:13.153  6881  6881 I DiziTV  : Doppeltipp −80 Sekunden -> 38300 ms von 160070
+12-26 04:37:13.384  6881  6881 I DiziTV  : Doppeltipp −90 Sekunden -> 28300 ms von 160070
+12-26 04:37:13.579  6881  6881 I DiziTV  : Doppeltipp −100 Sekunden -> 18300 ms von 160070
+12-26 04:37:13.832  6881  6881 I DiziTV  : Doppeltipp −110 Sekunden -> 8300 ms von 160070
+12-26 04:37:14.016  6881  6881 I DiziTV  : Doppeltipp −119 Sekunden -> 0 ms von 160070
+12-26 04:37:14.243  6881  6881 I DiziTV  : Doppeltipp −119 Sekunden -> 0 ms von 160070
+12-26 04:37:21.443  6881  6881 I DiziTV  : Doppeltipp +157 Sekunden -> 159070 ms von 160070
+12-26 04:37:21.666  6881  6881 I DiziTV  : Doppeltipp +157 Sekunden -> 159070 ms von 160070
+Bildschirm 1080x2400
+12-26 04:38:07.053  6881  6881 I DiziTV  : Doppeltipp +2 Sekunden -> 39000 ms von 40000
+12-26 04:38:37.858  6881  6881 I DiziTV  : Doppeltipp +10 Sekunden -> 31935 ms von 40007
+Tipp gesendet 04:39:30
+12-26 04:39:29.653  7972  7972 I DiziTV  : Doppeltipp +23 Sekunden -> 159070 ms von 160070

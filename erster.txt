@@ -1,0 +1,3 @@
+Erster Doppeltipp kalt (2400x1080): Tipp bei 122367 Tipp bei 122711 Doppeltipp +10 Sekunden -> 37396 ms von 160070 
+Erster Doppeltipp warm (2400x1080): Tipp bei 150957 Tipp bei 151155 Doppeltipp +10 Sekunden -> 58314 ms von 160070 
+Erster Doppeltipp warm2 (2400x1080): Tipp bei 177053 Tipp bei 177257 Doppeltipp +10 Sekunden -> 79401 ms von 160070 

@@ -1,0 +1,20 @@
+Knopf nicht gefunden: 
+OK Einzelnes Video getestet und gewaehlt
+OK Rechts doppelt = +10
+OK Vier Tipps = +30
+OK Links doppelt = -10
+OK Nicht vor den Anfang
+OK Einfacher Tipp spult nicht
+OK Doppeltipp im Hochformat
+OK Drehen und Spulen ohne Neuladen
+OK Webseiten-Player gewaehlt
+OK Doppeltipp im Webseiten-Player
+NICHT GESEHEN: Doppeltipp +30
+FEHLT: Intervall 30 gilt auch nach Neustart
+12-26 04:39:18.943  7972  7972 I DiziTV  : Messung 2160 ms  (+693)  Player bereit
+12-26 04:39:18.947  7972  7972 I DiziTV  : bereit nach 2164 ms, Laenge 160070
+12-26 04:39:21.251  7972  7972 I DiziTV  : Quelle gewaehlt: MP4|1280x720|3
+12-26 04:39:29.653  7972  7972 I DiziTV  : Doppeltipp +23 Sekunden -> 159070 ms von 160070
+OK Hochwischen zeigt Vorschlaege
+OK Runterwischen schliesst
+OK Vorschlag antippen spielt
