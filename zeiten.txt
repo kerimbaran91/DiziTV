@@ -1,0 +1,2 @@
+12-26 04:36:49.995  4212  4212 I DiziTV  : Bild Bilder2 S1 F2: fertig, Standbild bei 16 %
+Beim Anschauen: Laenge 40007

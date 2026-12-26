@@ -1,0 +1,115 @@
+== b2
+--------- beginning of main
+12-26 04:36:39.511  4212  4212 I DiziTV  : Messung 362 ms  (+362)  Seitenaufruf
+12-26 04:36:39.848  4212  4212 I DiziTV  : Messung 703 ms  (+341)  Seite antwortet
+12-26 04:36:40.106  4212  4212 I DiziTV  : Messung 962 ms  (+259)  Seitengerüst fertig
+12-26 04:36:40.145  4212  4212 I DiziTV  : Folgen einlesen: http://10.0.2.2:8000/bilder2
+12-26 04:36:40.250  4212  4212 I DiziTV  : Messung 1106 ms  (+144)  Seite vollständig geladen
+12-26 04:36:41.161  4212  4212 I DiziTV  : Uebersicht: 4 neue Folgen, gesamt 4, offen 0 Seiten, 0 Staffeln
+12-26 04:36:41.161  4212  4212 I DiziTV  : Folgen fertig: 4
+12-26 04:36:43.589  4212  4212 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/bv1.mp4
+12-26 04:36:46.485  4212  4212 I DiziTV  : Bild Cover Bilder2: fertig, Standbild bei 10 %
+12-26 04:36:48.011  4212  4212 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/bv2.mp4
+12-26 04:36:49.995  4212  4212 I DiziTV  : Bild Bilder2 S1 F2: fertig, Standbild bei 16 %
+12-26 04:36:50.105  4212  4232 I DiziTV  : Werbeblocker: 79389 Regeln, 53681 Werbeserver
+12-26 04:36:51.446  4212  4212 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/bv3.mp4
+12-26 04:36:52.887  4212  4212 I DiziTV  : Bild Bilder2 S1 F3: fertig, Standbild bei 10 %
+12-26 04:36:54.312  4212  4212 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/bv4.mp4
+12-26 04:36:55.708  4212  4212 I DiziTV  : Bild Bilder2 S1 F4: fertig, Standbild bei 10 %
+12-26 04:36:56.697  4212  4212 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/bv1.mp4
+12-26 04:36:58.128  4212  4212 I DiziTV  : Bild Bilder2 S1 F1: fertig, Standbild bei 10 %
+== b1
+--------- beginning of main
+12-26 04:37:05.694  4212  4212 I DiziTV  : Messung 14 ms  (+14)  Seitenaufruf
+12-26 04:37:05.896  4212  4212 I DiziTV  : Messung 215 ms  (+201)  Seite antwortet
+12-26 04:37:05.920  4212  4212 I DiziTV  : Messung 240 ms  (+25)  Seitengerüst fertig
+12-26 04:37:05.936  4212  4212 I DiziTV  : Messung 256 ms  (+16)  Seite vollständig geladen
+12-26 04:37:06.681  4212  4212 I DiziTV  : Folgen einlesen: http://10.0.2.2:8000/bilder1
+12-26 04:37:07.283  4212  4212 I DiziTV  : Uebersicht: 4 neue Folgen, gesamt 4, offen 0 Seiten, 0 Staffeln
+12-26 04:37:07.283  4212  4212 I DiziTV  : Folgen fertig: 4
+12-26 04:37:08.044  4212  4212 I DiziTV  : Bild Cover Bilder1: fertig, Serienseite
+12-26 04:37:09.139  4212  4212 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/bv2.mp4
+12-26 04:37:11.672  4212  4212 I DiziTV  : Bild Bilder1 S1 F2: fertig, Standbild bei 16 %
+12-26 04:37:12.870  4212  4212 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/bv3.mp4
+12-26 04:37:14.409  4212  4212 I DiziTV  : Bild Bilder1 S1 F3: fertig, Standbild bei 10 %
+12-26 04:37:15.573  4212  4212 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/bv1.mp4
+12-26 04:37:16.973  4212  4212 I DiziTV  : Bild Bilder1 S1 F1: fertig, Standbild bei 10 %
+== b3
+--------- beginning of main
+12-26 04:37:21.225  4212  4212 I DiziTV  : Messung 19 ms  (+19)  Seitenaufruf
+12-26 04:37:21.356  4212  4212 I DiziTV  : Messung 149 ms  (+130)  Seite antwortet
+12-26 04:37:21.375  4212  4212 I DiziTV  : Messung 168 ms  (+19)  Seitengerüst fertig
+12-26 04:37:21.553  4212  4212 I DiziTV  : Messung 346 ms  (+178)  Seite vollständig geladen
+12-26 04:37:22.207  4212  4212 I DiziTV  : Folgen einlesen: http://10.0.2.2:8000/bilder3
+12-26 04:37:22.808  4212  4212 I DiziTV  : Uebersicht: 4 neue Folgen, gesamt 4, offen 0 Seiten, 0 Staffeln
+12-26 04:37:22.808  4212  4212 I DiziTV  : Folgen fertig: 4
+12-26 04:37:23.578  4212  4212 I DiziTV  : Bild Cover Bilder3: fertig, Folgenbild
+12-26 04:37:24.229  4212  4212 I DiziTV  : Bild Bilder3 S1 F1: fertig, Folgenseite
+12-26 04:37:24.881  4212  4212 I DiziTV  : Bild Bilder3 S1 F2: fertig, Folgenseite
+12-26 04:37:25.531  4212  4212 I DiziTV  : Bild Bilder3 S1 F3: fertig, Folgenseite
+12-26 04:37:26.182  4212  4212 I DiziTV  : Bild Bilder3 S1 F4: fertig, Folgenseite
+== b4
+--------- beginning of main
+12-26 04:37:29.926  4212  4212 I DiziTV  : Messung 35 ms  (+35)  Seitenaufruf
+12-26 04:37:30.112  4212  4212 I DiziTV  : Messung 220 ms  (+185)  Seite antwortet
+12-26 04:37:30.130  4212  4212 I DiziTV  : Messung 238 ms  (+18)  Seitengerüst fertig
+12-26 04:37:30.149  4212  4212 I DiziTV  : Messung 258 ms  (+20)  Seite vollständig geladen
+12-26 04:37:30.892  4212  4212 I DiziTV  : Folgen einlesen: http://10.0.2.2:8000/bilder4
+12-26 04:37:31.494  4212  4212 I DiziTV  : Uebersicht: 4 neue Folgen, gesamt 4, offen 0 Seiten, 0 Staffeln
+12-26 04:37:31.494  4212  4212 I DiziTV  : Folgen fertig: 4
+12-26 04:37:32.498  4212  4212 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob] blob:http://10.0.2.2:8001/0ed5fbaa-4154-4f83-a4a6-beb638c33bbc
+12-26 04:37:35.894  4212  4212 I DiziTV  : Bild Cover Bilder4: nicht moeglich, keine direkte Quelle
+12-26 04:37:36.737  4212  4212 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob] blob:http://10.0.2.2:8001/1dec9189-d15e-47e3-a81d-fadc1e2dcdbb
+12-26 04:37:40.509  4212  4212 I DiziTV  : Bild Bilder4 S1 F1: nicht moeglich, keine direkte Quelle
+12-26 04:37:41.329  4212  4212 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob] blob:http://10.0.2.2:8001/445afa9b-76f0-4c7e-94ef-92e9c3c90e3f
+== b4b
+--------- beginning of main
+12-26 04:37:43.327  4212  4212 I DiziTV  : Messung 13 ms  (+13)  Seitenaufruf
+12-26 04:37:43.494  4212  4212 I DiziTV  : Messung 180 ms  (+167)  Seite antwortet
+12-26 04:37:43.530  4212  4212 I DiziTV  : Messung 216 ms  (+36)  Seitengerüst fertig
+12-26 04:37:43.551  4212  4212 I DiziTV  : Messung 238 ms  (+22)  Erster Player: Videoelement
+12-26 04:37:43.693  4212  4212 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/1921ecdc-f93f-47c0-9e36-662b64dcab26
+12-26 04:37:43.735  4212  4212 I DiziTV  : Messung 421 ms  (+183)  Seite vollständig geladen
+12-26 04:37:44.288  4212  4212 I DiziTV  : Messung 974 ms  (+553)  Berührung auf den Player
+12-26 04:37:44.469  4212  4212 I DiziTV  : Messung 1155 ms  (+181)  Video läuft in der Seite
+12-26 04:37:44.611  4212  4212 I DiziTV  : Messung 1297 ms  (+142)  Berührung auf den Player
+12-26 04:37:45.148  4212  4212 I DiziTV  : Messung 1834 ms  (+537)  Berührung auf den Player
+== schauen
+--------- beginning of main
+12-26 04:38:28.439  5281  5281 I DiziTV  : Messung 15 ms  (+15)  Seitenaufruf
+12-26 04:38:28.623  5281  5281 I DiziTV  : Messung 198 ms  (+183)  Seite antwortet
+12-26 04:38:28.654  5281  5281 I DiziTV  : Messung 229 ms  (+31)  Seitengerüst fertig
+12-26 04:38:28.671  5281  5281 I DiziTV  : Messung 246 ms  (+17)  Seite vollständig geladen
+12-26 04:38:29.425  5281  5281 I DiziTV  : Folgen einlesen: http://10.0.2.2:8000/bau/nurseite
+12-26 04:38:30.026  5281  5281 I DiziTV  : Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-26 04:38:30.026  5281  5281 I DiziTV  : Folgen fertig: 2
+12-26 04:38:30.976  5281  5281 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob] blob:http://10.0.2.2:8001/0cf61c82-5c96-490a-9ab5-adb21b1b437f
+12-26 04:38:32.793  5281  5281 I DiziTV  : Messung 12 ms  (+12)  Seitenaufruf
+12-26 04:38:33.099  5281  5281 I DiziTV  : Messung 317 ms  (+305)  Seite antwortet
+12-26 04:38:33.102  5281  5281 I DiziTV  : Messung 320 ms  (+3)  Seitengerüst fertig
+12-26 04:38:33.144  5281  5281 I DiziTV  : Messung 363 ms  (+43)  Erster Player: Videoelement
+12-26 04:38:33.335  5281  5281 I DiziTV  : Messung 554 ms  (+191)  Seite vollständig geladen
+12-26 04:38:33.336  5281  5281 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/b32b09e1-4c2d-4f8d-a277-8f5462230407
+12-26 04:38:33.866  5281  5281 I DiziTV  : Messung 1084 ms  (+530)  Berührung auf den Player
+12-26 04:38:34.102  5281  5281 I DiziTV  : Messung 1320 ms  (+236)  Video läuft in der Seite
+12-26 04:38:34.391  5281  5281 I DiziTV  : Messung 1609 ms  (+289)  Berührung auf den Player
+12-26 04:38:34.692  5281  5281 I DiziTV  : Messung 1911 ms  (+302)  Berührung auf den Player
+12-26 04:38:45.829  5281  5281 I DiziTV  : Test: Webseiten-Player||3 seite:
+12-26 04:38:45.880  5281  5281 I DiziTV  : Messung 51 ms  (+51)  Player bereit
+12-26 04:38:45.880  5281  5281 I DiziTV  : bereit nach 51 ms, Laenge 40007
+12-26 04:38:45.880  5281  5281 I DiziTV  : erstes Bild nach 51 ms
+12-26 04:38:45.881  5281  5281 I DiziTV  : Messung 51 ms  (+0)  Erstes Bild
+12-26 04:38:49.157  5281  5281 I DiziTV  : Quelle gewaehlt: Webseiten-Player||3
+== update
+--------- beginning of main
+12-26 04:39:35.545  5960  5960 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/bv1.mp4
+12-26 04:39:38.079  5960  5960 I DiziTV  : Bild Cover Bilder2: fertig, Standbild bei 10 %
+12-26 04:39:41.563  5960  5960 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/bv2.mp4
+12-26 04:39:43.653  5960  5960 I DiziTV  : Bild Bilder2 S1 F2: fertig, Standbild bei 16 %
+12-26 04:39:45.150  5960  5960 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/bv1.mp4
+12-26 04:39:46.543  5960  5960 I DiziTV  : Bild Bilder2 S1 F1: fertig, Standbild bei 10 %
+12-26 04:39:47.515  5960  5960 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/bv4.mp4
+12-26 04:39:49.350  5960  5960 I DiziTV  : Bild Bilder2 S1 F4: fertig, Standbild bei 10 %
+12-26 04:39:50.471  5960  5960 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/bv3.mp4
+12-26 04:39:51.970  5960  5960 I DiziTV  : Bild Bilder2 S1 F3: fertig, Standbild bei 10 %
+12-26 04:39:52.660  5960  6022 I DiziTV  : Werbeblocker: 79389 Regeln, 53681 Werbeserver
