@@ -1,0 +1,248 @@
+== alt261 1
+--------- beginning of main
+12-26 03:36:54.685  4201  4201 I DiziTV  : Messung 29 ms  (+29)  Seitenaufruf
+12-26 03:36:54.831  4201  4201 I DiziTV  : Messung 174 ms  (+145)  Seite antwortet
+12-26 03:36:54.843  4201  4201 I DiziTV  : Messung 187 ms  (+13)  Erste Medienquelle: HLS, Quelltext
+12-26 03:36:54.845  4201  4201 I DiziTV  : Messung 189 ms  (+2)  Quelle geprüft in 2 ms: HLS ok
+12-26 03:36:54.845  4201  4201 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:36:54.849  4201  4201 I DiziTV  : Messung 193 ms  (+4)  Quelle geprüft in 4 ms: HLS ok
+12-26 03:36:54.849  4201  4201 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 03:36:54.863  4201  4201 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 03:36:54.863  4201  4201 I DiziTV  : Messung 207 ms  (+14)  Seitengerüst fertig
+12-26 03:36:54.869  4201  4201 I DiziTV  : Messung 212 ms  (+5)  Seite vollständig geladen
+12-26 03:36:54.886  4201  4201 I DiziTV  : Messung 230 ms  (+18)  Quelle geprüft in 41 ms: HLS ok
+12-26 03:36:54.886  4201  4201 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:36:54.895  4201  4201 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:36:54.895  4201  4201 I DiziTV  : Messung 238 ms  (+8)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 14 Punkte
+12-26 03:36:54.895  4201  4201 I DiziTV  : Folgenquelle: S1 F3 http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:36:54.896  4201  4201 I DiziTV  : Messung 239 ms  (+1)  Übergabe an ExoPlayer
+12-26 03:36:54.979  4201  4201 I DiziTV  : Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:36:55.162  4201  4201 I DiziTV  : erstes Bild nach 506 ms
+12-26 03:36:55.162  4201  4201 I DiziTV  : Messung 506 ms  (+267)  Erstes Bild
+12-26 03:36:55.338  4201  4201 W DiziTV  : Player-Fehler Es kommt nur Bild, kein Ton.
+12-26 03:36:55.338  4201  4201 I DiziTV  : Messung 681 ms  (+175)  Fehler: Es kommt nur Bild, kein Ton.
+12-26 03:36:55.592  4201  4201 I DiziTV  : Messung 17 ms  (+17)  Seitenaufruf
+12-26 03:36:55.737  4201  4201 I DiziTV  : Messung 163 ms  (+146)  Seite antwortet
+12-26 03:36:55.749  4201  4201 I DiziTV  : Messung 175 ms  (+12)  Erste Medienquelle: HLS, Quelltext
+12-26 03:36:55.758  4201  4201 I DiziTV  : Messung 184 ms  (+9)  Quelle geprüft in 3 ms: HLS ok
+12-26 03:36:55.758  4201  4201 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:36:55.769  4201  4201 I DiziTV  : Messung 195 ms  (+11)  Seitengerüst fertig
+12-26 03:36:55.770  4201  4201 I DiziTV  : Messung 195 ms  (+0)  Seite vollständig geladen
+12-26 03:36:55.772  4201  4201 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:36:55.772  4201  4201 I DiziTV  : Messung 198 ms  (+3)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 03:36:55.780  4201  4201 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:36:55.780  4201  4201 I DiziTV  : Messung 206 ms  (+8)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 14 Punkte
+12-26 03:36:55.781  4201  4201 I DiziTV  : Folgenquelle: S1 F3 http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:36:55.781  4201  4201 I DiziTV  : Messung 207 ms  (+1)  Übergabe an ExoPlayer
+12-26 03:36:55.812  4201  4201 I DiziTV  : Messung 237 ms  (+30)  Quelle geprüft in 54 ms: HLS ok
+12-26 03:36:55.812  4201  4201 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 03:36:55.813  4201  4201 I DiziTV  : Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:36:56.077  4201  4201 I DiziTV  : erstes Bild nach 503 ms
+12-26 03:36:56.077  4201  4201 I DiziTV  : Messung 503 ms  (+266)  Erstes Bild
+12-26 03:36:56.307  4201  4201 W DiziTV  : Player-Fehler Es kommt nur Bild, kein Ton.
+12-26 03:36:56.307  4201  4201 I DiziTV  : Messung 733 ms  (+230)  Fehler: Es kommt nur Bild, kein Ton.
+12-26 03:36:56.307  4201  4201 I DiziTV  : Messung 733 ms  (+0)  Zurück zur Testseite: Es kommt nur Bild, kein Ton.
+12-26 03:36:56.307  4201  4201 I DiziTV  : Testseite wieder: Es kommt nur Bild, kein Ton.
+12-26 03:36:56.509  4201  4201 I DiziTV  : Messung 51 ms  (+51)  Seitenaufruf
+12-26 03:36:56.682  4201  4201 I DiziTV  : Messung 223 ms  (+172)  Seite antwortet
+12-26 03:36:56.697  4201  4201 I DiziTV  : Messung 238 ms  (+15)  Erste Medienquelle: HLS, Quelltext
+12-26 03:36:56.700  4201  4201 I DiziTV  : Messung 241 ms  (+3)  Quelle geprüft in 1 ms: HLS ok
+12-26 03:36:56.700  4201  4201 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:36:56.702  4201  4201 I DiziTV  : Messung 244 ms  (+3)  Quelle geprüft in 3 ms: HLS ok
+12-26 03:36:56.703  4201  4201 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 03:36:56.715  4201  4201 I DiziTV  : Messung 257 ms  (+13)  Seitengerüst fertig
+12-26 03:36:56.719  4201  4201 I DiziTV  : Messung 261 ms  (+4)  Seite vollständig geladen
+12-26 03:36:56.721  4201  4201 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:36:56.721  4201  4201 I DiziTV  : Messung 263 ms  (+2)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 03:36:56.764  4201  4201 I DiziTV  : Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:36:56.779  4201  4201 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 03:36:56.815  4201  4201 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=3
+== test 1
+--------- beginning of main
+12-26 03:38:07.702  5423  5423 I DiziTV  : Messung 18 ms  (+18)  Seitenaufruf
+12-26 03:38:07.883  5423  5423 I DiziTV  : Messung 200 ms  (+182)  Seite antwortet
+12-26 03:38:07.894  5423  5423 I DiziTV  : Messung 211 ms  (+11)  Erste Medienquelle: HLS, Quelltext
+12-26 03:38:07.901  5423  5423 I DiziTV  : Messung 217 ms  (+6)  Quelle geprüft in 3 ms: HLS ok
+12-26 03:38:07.901  5423  5423 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/ganz.m3u8?f=2
+12-26 03:38:07.905  5423  5423 I DiziTV  : Messung 221 ms  (+4)  Quelle geprüft in 5 ms: HLS ok
+12-26 03:38:07.905  5423  5423 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-26 03:38:07.905  5423  5423 I DiziTV  : Messung 222 ms  (+1)  Quelle geprüft in 8 ms: HLS ok
+12-26 03:38:07.905  5423  5423 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/klein.m3u8?f=2
+12-26 03:38:07.932  5423  5423 I DiziTV  : Messung 248 ms  (+26)  Seitengerüst fertig
+12-26 03:38:07.938  5423  5423 I DiziTV  : Messung 254 ms  (+6)  Seite vollständig geladen
+12-26 03:38:07.945  5423  5423 I DiziTV  : Messung 261 ms  (+7)  Quelle geprüft in 45 ms: HLS ok
+12-26 03:38:07.945  5423  5423 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/ton.m3u8?f=2
+12-26 03:38:07.966  5423  5423 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-26 03:38:07.966  5423  5423 I DiziTV  : Messung 283 ms  (+22)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 14 Punkte
+12-26 03:38:07.966  5423  5423 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-26 03:38:07.966  5423  5423 I DiziTV  : Messung 283 ms  (+0)  Übergabe an ExoPlayer
+12-26 03:38:08.187  5423  5423 I DiziTV  : Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8000/w/ganz.m3u8?f=2
+12-26 03:38:08.188  5423  5423 I DiziTV  : Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=2
+12-26 03:38:08.188  5423  5423 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=2
+12-26 03:38:08.409  5423  5423 I DiziTV  : erstes Bild nach 725 ms
+12-26 03:38:08.409  5423  5423 I DiziTV  : Messung 726 ms  (+443)  Erstes Bild
+12-26 03:38:08.438  5423  5423 W DiziTV  : Player-Fehler Es kommt nur Bild, kein Ton.
+12-26 03:38:08.438  5423  5423 I DiziTV  : Messung 755 ms  (+29)  Fehler: Es kommt nur Bild, kein Ton.
+12-26 03:38:08.823  5423  5423 I DiziTV  : Messung 14 ms  (+14)  Seitenaufruf
+12-26 03:38:09.007  5423  5423 I DiziTV  : Messung 197 ms  (+183)  Seite antwortet
+12-26 03:38:09.024  5423  5423 I DiziTV  : Messung 215 ms  (+18)  Erste Medienquelle: HLS, Quelltext
+12-26 03:38:09.032  5423  5423 I DiziTV  : Messung 222 ms  (+7)  Quelle geprüft in 5 ms: HLS ok
+12-26 03:38:09.032  5423  5423 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/klein.m3u8?f=2
+12-26 03:38:09.034  5423  5423 I DiziTV  : Messung 224 ms  (+2)  Quelle geprüft in 6 ms: HLS ok
+12-26 03:38:09.034  5423  5423 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-26 03:38:09.037  5423  5423 I DiziTV  : Messung 227 ms  (+3)  Quelle geprüft in 10 ms: HLS ok
+12-26 03:38:09.037  5423  5423 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=2
+12-26 03:38:09.037  5423  5423 I DiziTV  : Messung 228 ms  (+1)  Quelle geprüft in 13 ms: HLS ok
+12-26 03:38:09.037  5423  5423 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ganz.m3u8?f=2
+12-26 03:38:09.043  5423  5423 I DiziTV  : Messung 234 ms  (+6)  Seitengerüst fertig
+12-26 03:38:09.076  5423  5423 I DiziTV  : Messung 267 ms  (+33)  Seite vollständig geladen
+12-26 03:38:09.118  5423  5423 I DiziTV  : Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=2
+12-26 03:38:09.123  5423  5423 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-26 03:38:09.123  5423  5423 I DiziTV  : Messung 314 ms  (+47)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 14 Punkte
+12-26 03:38:09.123  5423  5423 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-26 03:38:09.123  5423  5423 I DiziTV  : Messung 314 ms  (+0)  Übergabe an ExoPlayer
+12-26 03:38:09.251  5423  5423 I DiziTV  : Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8000/w/ganz.m3u8?f=2
+12-26 03:38:09.251  5423  5423 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=2
+12-26 03:38:09.352  5423  5423 I DiziTV  : erstes Bild nach 543 ms
+12-26 03:38:09.352  5423  5423 I DiziTV  : Messung 543 ms  (+229)  Erstes Bild
+12-26 03:38:09.419  5423  5423 W DiziTV  : Player-Fehler Es kommt nur Bild, kein Ton.
+12-26 03:38:09.419  5423  5423 I DiziTV  : Messung 610 ms  (+67)  Fehler: Es kommt nur Bild, kein Ton.
+12-26 03:38:09.419  5423  5423 I DiziTV  : Messung 610 ms  (+0)  Zurück zur Testseite: Es kommt nur Bild, kein Ton.
+12-26 03:38:09.419  5423  5423 I DiziTV  : Testseite wieder: Es kommt nur Bild, kein Ton.
+12-26 03:38:09.690  5423  5423 I DiziTV  : Messung 14 ms  (+14)  Seitenaufruf
+12-26 03:38:09.875  5423  5423 I DiziTV  : Messung 199 ms  (+185)  Seite antwortet
+12-26 03:38:09.896  5423  5423 I DiziTV  : Messung 220 ms  (+21)  Erste Medienquelle: HLS, Quelltext
+12-26 03:38:09.908  5423  5423 I DiziTV  : Messung 233 ms  (+13)  Quelle geprüft in 12 ms: HLS ok
+12-26 03:38:09.908  5423  5423 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ganz.m3u8?f=2
+12-26 03:38:09.908  5423  5423 I DiziTV  : Messung 233 ms  (+0)  Quelle geprüft in 6 ms: HLS ok
+12-26 03:38:09.908  5423  5423 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=2
+12-26 03:38:09.908  5423  5423 I DiziTV  : Messung 233 ms  (+0)  Quelle geprüft in 5 ms: HLS ok
+12-26 03:38:09.908  5423  5423 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-26 03:38:09.918  5423  5423 I DiziTV  : Messung 242 ms  (+9)  Seitengerüst fertig
+12-26 03:38:09.942  5423  5423 I DiziTV  : Messung 267 ms  (+25)  Quelle geprüft in 42 ms: HLS ok
+12-26 03:38:09.943  5423  5423 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/klein.m3u8?f=2
+12-26 03:38:09.943  5423  5423 I DiziTV  : Messung 268 ms  (+1)  Seite vollständig geladen
+12-26 03:38:09.973  5423  5423 I DiziTV  : Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8000/w/ganz.m3u8?f=2
+12-26 03:38:09.979  5423  5423 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=2
+12-26 03:38:09.988  5423  5423 I DiziTV  : Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=2
+12-26 03:38:10.024  5423  5423 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=2
+== alt261 1
+--------- beginning of main
+12-26 03:40:43.786  5935  5935 I DiziTV  : Messung 7 ms  (+7)  Seitenaufruf
+12-26 03:40:43.943  5935  5935 I DiziTV  : Messung 165 ms  (+158)  Seite antwortet
+12-26 03:40:43.958  5935  5935 I DiziTV  : Messung 179 ms  (+14)  Erste Medienquelle: HLS, Quelltext
+12-26 03:40:43.961  5935  5935 I DiziTV  : Messung 182 ms  (+3)  Quelle geprüft in 2 ms: HLS ok
+12-26 03:40:43.961  5935  5935 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:40:43.962  5935  5935 I DiziTV  : Messung 184 ms  (+2)  Quelle geprüft in 2 ms: HLS ok
+12-26 03:40:43.962  5935  5935 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 03:40:43.972  5935  5935 I DiziTV  : Messung 194 ms  (+10)  Seitengerüst fertig
+12-26 03:40:43.979  5935  5935 I DiziTV  : Messung 200 ms  (+6)  Seite vollständig geladen
+12-26 03:40:43.994  5935  5935 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:40:43.994  5935  5935 I DiziTV  : Messung 216 ms  (+16)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 03:40:44.034  5935  5935 I DiziTV  : Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:40:44.039  5935  5935 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 03:40:44.083  5935  5935 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:40:44.083  5935  5935 I DiziTV  : Messung 304 ms  (+88)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 14 Punkte
+12-26 03:40:44.083  5935  5935 I DiziTV  : Folgenquelle: S1 F3 http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:40:44.083  5935  5935 I DiziTV  : Messung 305 ms  (+1)  Übergabe an ExoPlayer
+12-26 03:40:44.288  5935  5935 I DiziTV  : erstes Bild nach 509 ms
+12-26 03:40:44.288  5935  5935 I DiziTV  : Messung 509 ms  (+204)  Erstes Bild
+12-26 03:40:44.392  5935  5935 W DiziTV  : Player-Fehler Es kommt nur Bild, kein Ton.
+12-26 03:40:44.392  5935  5935 I DiziTV  : Messung 614 ms  (+105)  Fehler: Es kommt nur Bild, kein Ton.
+12-26 03:40:44.620  5935  5935 I DiziTV  : Messung 25 ms  (+25)  Seitenaufruf
+12-26 03:40:44.796  5935  5935 I DiziTV  : Messung 200 ms  (+175)  Seite antwortet
+12-26 03:40:44.813  5935  5935 I DiziTV  : Messung 218 ms  (+18)  Erste Medienquelle: HLS, Quelltext
+12-26 03:40:44.815  5935  5935 I DiziTV  : Messung 220 ms  (+2)  Quelle geprüft in 2 ms: HLS ok
+12-26 03:40:44.815  5935  5935 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:40:44.817  5935  5935 I DiziTV  : Messung 222 ms  (+2)  Quelle geprüft in 2 ms: HLS ok
+12-26 03:40:44.817  5935  5935 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 03:40:44.843  5935  5935 I DiziTV  : Messung 247 ms  (+25)  Seitengerüst fertig
+12-26 03:40:44.847  5935  5935 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 03:40:44.848  5935  5935 I DiziTV  : Messung 252 ms  (+5)  Seite vollständig geladen
+12-26 03:40:44.851  5935  5935 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:40:44.851  5935  5935 I DiziTV  : Messung 256 ms  (+4)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 03:40:44.868  5935  5935 I DiziTV  : Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:40:44.869  5935  5935 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:40:44.869  5935  5935 I DiziTV  : Messung 273 ms  (+17)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 14 Punkte
+12-26 03:40:44.869  5935  5935 I DiziTV  : Folgenquelle: S1 F3 http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:40:44.870  5935  5935 I DiziTV  : Messung 274 ms  (+1)  Übergabe an ExoPlayer
+12-26 03:40:45.138  5935  5935 I DiziTV  : erstes Bild nach 543 ms
+12-26 03:40:45.138  5935  5935 I DiziTV  : Messung 543 ms  (+269)  Erstes Bild
+12-26 03:40:45.333  5935  5935 W DiziTV  : Player-Fehler Es kommt nur Bild, kein Ton.
+12-26 03:40:45.333  5935  5935 I DiziTV  : Messung 738 ms  (+195)  Fehler: Es kommt nur Bild, kein Ton.
+12-26 03:40:45.333  5935  5935 I DiziTV  : Messung 738 ms  (+0)  Zurück zur Testseite: Es kommt nur Bild, kein Ton.
+12-26 03:40:45.333  5935  5935 I DiziTV  : Testseite wieder: Es kommt nur Bild, kein Ton.
+12-26 03:40:45.571  5935  5935 I DiziTV  : Messung 13 ms  (+13)  Seitenaufruf
+12-26 03:40:45.769  5935  5935 I DiziTV  : Messung 211 ms  (+198)  Seite antwortet
+12-26 03:40:45.779  5935  5935 I DiziTV  : Messung 221 ms  (+10)  Erste Medienquelle: HLS, Quelltext
+12-26 03:40:45.783  5935  5935 I DiziTV  : Messung 225 ms  (+4)  Quelle geprüft in 3 ms: HLS ok
+12-26 03:40:45.784  5935  5935 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:40:45.784  5935  5935 I DiziTV  : Messung 225 ms  (+0)  Quelle geprüft in 4 ms: HLS ok
+12-26 03:40:45.784  5935  5935 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:40:45.784  5935  5935 I DiziTV  : Messung 226 ms  (+1)  Quelle geprüft in 2 ms: HLS ok
+12-26 03:40:45.784  5935  5935 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 03:40:45.798  5935  5935 I DiziTV  : Messung 239 ms  (+13)  Seitengerüst fertig
+12-26 03:40:45.801  5935  5935 I DiziTV  : Messung 242 ms  (+3)  Seite vollständig geladen
+12-26 03:40:45.835  5935  5935 I DiziTV  : Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:40:45.836  5935  5935 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:40:45.857  5935  5935 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=3
+== test 1
+--------- beginning of main
+12-26 03:43:19.591  6941  6941 I DiziTV  : Messung 12 ms  (+12)  Seitenaufruf
+12-26 03:43:19.746  6941  6941 I DiziTV  : Messung 167 ms  (+155)  Seite antwortet
+12-26 03:43:19.760  6941  6941 I DiziTV  : Messung 181 ms  (+14)  Erste Medienquelle: HLS, Quelltext
+12-26 03:43:19.764  6941  6941 I DiziTV  : Messung 184 ms  (+3)  Quelle geprüft in 2 ms: HLS ok
+12-26 03:43:19.764  6941  6941 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:43:19.764  6941  6941 I DiziTV  : Messung 185 ms  (+1)  Quelle geprüft in 4 ms: HLS ok
+12-26 03:43:19.764  6941  6941 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:43:19.765  6941  6941 I DiziTV  : Messung 185 ms  (+0)  Quelle geprüft in 2 ms: HLS ok
+12-26 03:43:19.765  6941  6941 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 03:43:19.781  6941  6941 I DiziTV  : Messung 202 ms  (+17)  Seitengerüst fertig
+12-26 03:43:19.787  6941  6941 I DiziTV  : Messung 208 ms  (+6)  Seite vollständig geladen
+12-26 03:43:19.833  6941  6941 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:43:19.834  6941  6941 I DiziTV  : Messung 254 ms  (+46)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 14 Punkte
+12-26 03:43:19.834  6941  6941 I DiziTV  : Folgenquelle: S1 F3 http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:43:19.834  6941  6941 I DiziTV  : Messung 255 ms  (+1)  Übergabe an ExoPlayer
+12-26 03:43:19.856  6941  6941 I DiziTV  : Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:43:20.009  6941  6941 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 03:43:20.194  6941  6941 I DiziTV  : erstes Bild nach 615 ms
+12-26 03:43:20.194  6941  6941 I DiziTV  : Messung 615 ms  (+360)  Erstes Bild
+12-26 03:43:20.206  6941  6941 W DiziTV  : Player-Fehler Es kommt nur Bild, kein Ton.
+12-26 03:43:20.206  6941  6941 I DiziTV  : Messung 627 ms  (+12)  Fehler: Es kommt nur Bild, kein Ton.
+12-26 03:43:20.498  6941  6941 I DiziTV  : Messung 8 ms  (+8)  Seitenaufruf
+12-26 03:43:20.642  6941  6941 I DiziTV  : Messung 152 ms  (+144)  Seite antwortet
+12-26 03:43:20.658  6941  6941 I DiziTV  : Messung 167 ms  (+15)  Erste Medienquelle: HLS, Quelltext
+12-26 03:43:20.667  6941  6941 I DiziTV  : Messung 177 ms  (+10)  Quelle geprüft in 9 ms: HLS ok
+12-26 03:43:20.667  6941  6941 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:43:20.668  6941  6941 I DiziTV  : Messung 177 ms  (+0)  Quelle geprüft in 8 ms: HLS ok
+12-26 03:43:20.668  6941  6941 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 03:43:20.671  6941  6941 I DiziTV  : Messung 180 ms  (+3)  Quelle geprüft in 12 ms: HLS ok
+12-26 03:43:20.671  6941  6941 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:43:20.682  6941  6941 I DiziTV  : Messung 192 ms  (+12)  Seitengerüst fertig
+12-26 03:43:20.689  6941  6941 I DiziTV  : Messung 199 ms  (+7)  Seite vollständig geladen
+12-26 03:43:20.735  6941  6941 I DiziTV  : Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:43:20.748  6941  6941 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 03:43:20.789  6941  6941 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:43:20.789  6941  6941 I DiziTV  : Messung 299 ms  (+100)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 14 Punkte
+12-26 03:43:20.790  6941  6941 I DiziTV  : Folgenquelle: S1 F3 http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:43:20.790  6941  6941 I DiziTV  : Messung 300 ms  (+1)  Übergabe an ExoPlayer
+12-26 03:43:20.994  6941  6941 I DiziTV  : erstes Bild nach 504 ms
+12-26 03:43:20.995  6941  6941 I DiziTV  : Messung 504 ms  (+204)  Erstes Bild
+12-26 03:43:21.072  6941  6941 W DiziTV  : Player-Fehler Es kommt nur Bild, kein Ton.
+12-26 03:43:21.072  6941  6941 I DiziTV  : Messung 581 ms  (+77)  Fehler: Es kommt nur Bild, kein Ton.
+12-26 03:43:21.072  6941  6941 I DiziTV  : Messung 582 ms  (+1)  Zurück zur Testseite: Es kommt nur Bild, kein Ton.
+12-26 03:43:21.072  6941  6941 I DiziTV  : Testseite wieder: Es kommt nur Bild, kein Ton.
+12-26 03:43:21.332  6941  6941 I DiziTV  : Messung 23 ms  (+23)  Seitenaufruf
+12-26 03:43:21.520  6941  6941 I DiziTV  : Messung 210 ms  (+187)  Seite antwortet
+12-26 03:43:21.530  6941  6941 I DiziTV  : Messung 221 ms  (+11)  Erste Medienquelle: HLS, Quelltext
+12-26 03:43:21.533  6941  6941 I DiziTV  : Messung 223 ms  (+2)  Quelle geprüft in 2 ms: HLS ok
+12-26 03:43:21.533  6941  6941 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 03:43:21.536  6941  6941 I DiziTV  : Messung 227 ms  (+4)  Quelle geprüft in 5 ms: HLS ok
+12-26 03:43:21.536  6941  6941 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:43:21.541  6941  6941 I DiziTV  : Messung 231 ms  (+4)  Seitengerüst fertig
+12-26 03:43:21.544  6941  6941 I DiziTV  : Messung 235 ms  (+4)  Seite vollständig geladen
+12-26 03:43:21.562  6941  6941 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 03:43:21.562  6941  6941 I DiziTV  : Messung 252 ms  (+17)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 03:43:21.566  6941  6941 I DiziTV  : Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 03:43:21.577  6941  6941 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 03:43:21.609  6941  6941 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=3

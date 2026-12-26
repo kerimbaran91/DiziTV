@@ -1,0 +1,8 @@
+alt261: gewaehlt: HLS|1280x720|3
+alt261: sofort richtig 1, selbst korrigiert 6, Testseite 1
+test: gewaehlt: HLS|1280x720|3
+test: sofort richtig 0, selbst korrigiert 0, Testseite 1
+alt261: gewaehlt: HLS|1280x720|3
+alt261: sofort richtig 0, selbst korrigiert 7, Testseite 1
+test: gewaehlt: HLS|1280x720|3
+test: sofort richtig 1, selbst korrigiert 6, Testseite 1
