@@ -70,7 +70,7 @@ class Katalog {
   /** Einmal ganz durchrollen; so lange gilt die Seite als ladend, auch wenn zwischendurch Neues kommt. */
   private void rollen() { gerollt = true; loading = true; stage = 1; rolltBis = android.os.SystemClock.elapsedRealtime() + 10900; Net.UI.removeCallbacks(late); Net.UI.removeCallbacks(settled); post(new String[]{"kat", "durch"}); Net.UI.postDelayed(ende, 11000); }
   /** Nach dem Durchrollen kam nichts mehr. */
-  private final Runnable ende = new Runnable() { public void run() { if (!loading) return; loading = false; Net.UI.removeCallbacks(late); Net.UI.removeCallbacks(settled); before = list.size(); Log.i("DiziTV", "Vorschlaege gelesen: " + list.size()); text(); Net.UI.postDelayed(ruhe, 500); } };
+  private final Runnable ende = new Runnable() { public void run() { if (!loading) return; loading = false; Net.UI.removeCallbacks(late); Net.UI.removeCallbacks(settled); before = list.size(); Log.i("DiziTV", "Vorschlaege gelesen: " + list.size()); text(); if (da() && grid.getSelectedItemPosition() >= list.size() - rand()) { mehr(); if (loading) return; } Net.UI.postDelayed(ruhe, 500); } };
   private void schluss() { end = true; text(); if (klein != null) Net.UI.postDelayed(ruhe, 100); }
   void mehr() { if (wunsch != null || loading || end || !da()) return; Net.UI.removeCallbacks(ruhe); Net.UI.removeCallbacks(ende); before = list.size(); if (sc == null || sc.web == null) { stage = 1; reportedBefore = 0; load(cur); return; } stage = Math.max(1, stage); weiter(); }
   private void weiter() {
