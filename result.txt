@@ -1,0 +1,28 @@
+OK Wahlserie eingelesen
+OK Probe spielt
+OK Oben steht 720p mit Bild und Ton
+OK Diese nehmen merkt HLS 1280x720
+OK Folge 2 startet von selbst
+OK Folge 2 nimmt HLS 1280x720
+OK Folge 3 ohne 720p: Testseite
+OK Neue Wahl 640x360
+OK Folge 4 lehnt ab: Testseite
+OK Folge 5 nur Bild: Testseite
+OK Bild und Ton zusammengesetzt
+OK Zusammengesetzte Quelle bei Folge 2
+OK sofort: gewaehlt: MP4|1280x720|3, Folge 2 von selbst nach 875 ms
+OK zweiklick: gewaehlt: MP4|1280x720|3, Folge 2 von selbst nach 2251 ms
+OK echteklick: gewaehlt: MP4|1280x720|3, Folge 2 von selbst nach 1146 ms
+OK unbekannt: gewaehlt: MP4|1280x720|3, Folge 2 von selbst nach 1333 ms
+OK langsam: gewaehlt: MP4|1280x720|3, Folge 2 von selbst nach 1146 ms
+OK worker: gewaehlt: HLS|1280x720|3, Folge 2 von selbst nach 1507 ms
+OK mime: gewaehlt: HLS|1280x720|3, Folge 2 von selbst nach 853 ms
+OK schatten: gewaehlt: MP4|1280x720|3, Folge 2 von selbst nach 1338 ms
+OK vorspann: gewaehlt: MP4|1280x720|3, Folge 2 von selbst nach 4996 ms
+OK hintergrund: gewaehlt: MP4|1280x720|3, Folge 2 von selbst nach 2551 ms
+OK origin: gewaehlt: HLS|1280x720|3, Folge 2 von selbst nach 630 ms
+OK referer: gewaehlt: HLS|1280x720|3, Folge 2 von selbst nach 646 ms
+OK nurseite: gewaehlt: Webseiten-Player||3, Folge 2 von selbst nach 1525 ms
+OK einmal: gewaehlt: Webseiten-Player||3, Folge 2 von selbst nach 1497 ms
+OK stumm: gewaehlt: Webseiten-Player||3, Folge 2 von selbst nach 1425 ms
+OK werbungdann: gewaehlt: MP4|640x360|3, Folge 2 von selbst nach 16648 ms

@@ -1,0 +1,780 @@
+== wahl1
+--------- beginning of main
+12-26 04:36:51.903  2890  2890 I DiziTV  : Test: HLS|1280x720|3 http://10.0.2.2:8000/w/ganz.m3u8?f=1
+12-26 04:36:51.904  2890  2890 I DiziTV  : Messung 1 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:36:52.205  2890  2890 I DiziTV  : erstes Bild nach 302 ms
+12-26 04:36:52.206  2890  2890 I DiziTV  : Messung 302 ms  (+301)  Erstes Bild
+12-26 04:36:52.284  2890  2890 I DiziTV  : Messung 381 ms  (+79)  Player bereit
+12-26 04:36:52.284  2890  2890 I DiziTV  : bereit nach 381 ms, Laenge 40000
+12-26 04:36:55.474  2890  2890 I DiziTV  : Quelle gewaehlt: HLS|1280x720|3
+== wahl2
+--------- beginning of main
+12-26 04:37:00.743  2890  2890 I DiziTV  : Messung 20 ms  (+20)  Seitenaufruf
+12-26 04:37:00.928  2890  2890 I DiziTV  : Messung 205 ms  (+185)  Seite antwortet
+12-26 04:37:00.944  2890  2890 I DiziTV  : Messung 220 ms  (+15)  Erste Medienquelle: HLS, Quelltext
+12-26 04:37:00.946  2890  2890 I DiziTV  : Messung 222 ms  (+2)  Quelle geprüft in 1 ms: HLS ok
+12-26 04:37:00.946  2890  2890 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ganz.m3u8?f=2
+12-26 04:37:00.950  2890  2890 I DiziTV  : Messung 226 ms  (+4)  Quelle geprüft in 2 ms: HLS ok
+12-26 04:37:00.950  2890  2890 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=2
+12-26 04:37:00.975  2890  2890 I DiziTV  : Messung 251 ms  (+25)  Seitengerüst fertig
+12-26 04:37:00.978  2890  2890 I DiziTV  : Messung 254 ms  (+3)  Seite vollständig geladen
+12-26 04:37:00.984  2890  2890 I DiziTV  : Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8000/w/ganz.m3u8?f=2
+12-26 04:37:00.984  2890  2890 I DiziTV  : Messung 261 ms  (+7)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 14 Punkte
+12-26 04:37:00.984  2890  2890 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8000/w/ganz.m3u8?f=2
+12-26 04:37:00.985  2890  2890 I DiziTV  : Messung 261 ms  (+0)  Übergabe an ExoPlayer
+12-26 04:37:00.994  2890  2890 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/klein.m3u8?f=2
+12-26 04:37:00.995  2890  2890 I DiziTV  : Messung 271 ms  (+10)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 04:37:00.998  2890  2890 I DiziTV  : Messung 274 ms  (+3)  Quelle geprüft in 48 ms: HLS ok
+12-26 04:37:00.998  2890  2890 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-26 04:37:01.037  2890  2890 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=2
+12-26 04:37:01.255  2890  2890 I DiziTV  : erstes Bild nach 531 ms
+12-26 04:37:01.255  2890  2890 I DiziTV  : Messung 531 ms  (+257)  Erstes Bild
+12-26 04:37:01.426  2890  2890 I DiziTV  : Messung 703 ms  (+172)  Player bereit
+12-26 04:37:01.427  2890  2890 I DiziTV  : bereit nach 703 ms, Laenge 40000
+== wahl3
+--------- beginning of main
+12-26 04:37:04.770  2890  2890 I DiziTV  : Messung 21 ms  (+21)  Seitenaufruf
+12-26 04:37:04.940  2890  2890 I DiziTV  : Messung 191 ms  (+170)  Seite antwortet
+12-26 04:37:04.955  2890  2890 I DiziTV  : Messung 207 ms  (+16)  Erste Medienquelle: HLS, Quelltext
+12-26 04:37:04.961  2890  2890 I DiziTV  : Messung 213 ms  (+6)  Quelle geprüft in 6 ms: HLS ok
+12-26 04:37:04.962  2890  2890 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 04:37:04.964  2890  2890 I DiziTV  : Messung 216 ms  (+3)  Quelle geprüft in 7 ms: HLS ok
+12-26 04:37:04.964  2890  2890 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 04:37:04.965  2890  2890 I DiziTV  : Messung 216 ms  (+0)  Quelle geprüft in 6 ms: HLS ok
+12-26 04:37:04.965  2890  2890 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 04:37:04.981  2890  2890 I DiziTV  : Messung 233 ms  (+17)  Seitengerüst fertig
+12-26 04:37:04.994  2890  2890 I DiziTV  : Messung 245 ms  (+12)  Seite vollständig geladen
+12-26 04:37:05.052  2890  2890 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 04:37:05.053  2890  2890 I DiziTV  : Messung 304 ms  (+59)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 14 Punkte
+12-26 04:37:05.053  2890  2890 I DiziTV  : Folgenquelle: S1 F3 http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 04:37:05.054  2890  2890 I DiziTV  : Messung 306 ms  (+2)  Übergabe an ExoPlayer
+12-26 04:37:05.205  2890  2890 I DiziTV  : Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 04:37:05.206  2890  2890 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 04:37:05.346  2890  2890 I DiziTV  : erstes Bild nach 597 ms
+12-26 04:37:05.346  2890  2890 I DiziTV  : Messung 598 ms  (+292)  Erstes Bild
+12-26 04:37:05.581  2890  2890 W DiziTV  : Player-Fehler Es kommt nur Bild, kein Ton.
+12-26 04:37:05.581  2890  2890 I DiziTV  : Messung 833 ms  (+235)  Fehler: Es kommt nur Bild, kein Ton.
+12-26 04:37:05.730  2890  2890 I DiziTV  : Messung 17 ms  (+17)  Seitenaufruf
+12-26 04:37:05.890  2890  2890 I DiziTV  : Messung 177 ms  (+160)  Seite antwortet
+12-26 04:37:05.908  2890  2890 I DiziTV  : Messung 195 ms  (+18)  Erste Medienquelle: HLS, Quelltext
+12-26 04:37:05.913  2890  2890 I DiziTV  : Messung 200 ms  (+5)  Quelle geprüft in 5 ms: HLS ok
+12-26 04:37:05.913  2890  2890 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 04:37:05.915  2890  2890 I DiziTV  : Messung 201 ms  (+1)  Quelle geprüft in 3 ms: HLS ok
+12-26 04:37:05.915  2890  2890 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 04:37:05.915  2890  2890 I DiziTV  : Messung 201 ms  (+0)  Quelle geprüft in 3 ms: HLS ok
+12-26 04:37:05.915  2890  2890 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 04:37:05.933  2890  2890 I DiziTV  : Messung 220 ms  (+19)  Seitengerüst fertig
+12-26 04:37:05.939  2890  2890 I DiziTV  : Messung 226 ms  (+6)  Seite vollständig geladen
+12-26 04:37:05.962  2890  2890 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 04:37:05.965  2890  2890 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 04:37:05.966  2890  2890 I DiziTV  : Messung 252 ms  (+26)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 14 Punkte
+12-26 04:37:05.966  2890  2890 I DiziTV  : Folgenquelle: S1 F3 http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 04:37:05.967  2890  2890 I DiziTV  : Messung 253 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:37:06.119  2890  2890 I DiziTV  : Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 04:37:06.287  2890  2890 I DiziTV  : erstes Bild nach 574 ms
+12-26 04:37:06.287  2890  2890 I DiziTV  : Messung 574 ms  (+321)  Erstes Bild
+12-26 04:37:06.445  2890  2890 W DiziTV  : Player-Fehler Es kommt nur Bild, kein Ton.
+12-26 04:37:06.445  2890  2890 I DiziTV  : Messung 732 ms  (+158)  Fehler: Es kommt nur Bild, kein Ton.
+12-26 04:37:06.445  2890  2890 I DiziTV  : Messung 732 ms  (+0)  Zurück zur Testseite: Es kommt nur Bild, kein Ton.
+12-26 04:37:06.445  2890  2890 I DiziTV  : Testseite wieder: Es kommt nur Bild, kein Ton.
+12-26 04:37:06.701  2890  2890 I DiziTV  : Messung 21 ms  (+21)  Seitenaufruf
+12-26 04:37:06.908  2890  2890 I DiziTV  : Messung 228 ms  (+207)  Seite antwortet
+12-26 04:37:06.926  2890  2890 I DiziTV  : Messung 246 ms  (+18)  Erste Medienquelle: HLS, Quelltext
+12-26 04:37:06.932  2890  2890 I DiziTV  : Messung 253 ms  (+7)  Quelle geprüft in 6 ms: HLS ok
+12-26 04:37:06.933  2890  2890 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 04:37:06.933  2890  2890 I DiziTV  : Messung 254 ms  (+1)  Quelle geprüft in 5 ms: HLS ok
+12-26 04:37:06.933  2890  2890 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 04:37:06.933  2890  2890 I DiziTV  : Messung 254 ms  (+0)  Quelle geprüft in 6 ms: HLS ok
+12-26 04:37:06.933  2890  2890 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 04:37:06.947  2890  2890 I DiziTV  : Messung 267 ms  (+13)  Seitengerüst fertig
+12-26 04:37:06.953  2890  2890 I DiziTV  : Messung 274 ms  (+7)  Seite vollständig geladen
+12-26 04:37:06.991  2890  2890 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-26 04:37:06.998  2890  2890 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-26 04:37:07.007  2890  2890 I DiziTV  : Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 04:37:13.203  2890  2890 I DiziTV  : Test: HLS|640x360|3 http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-26 04:37:13.204  2890  2890 I DiziTV  : Messung 1 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:37:13.502  2890  2890 I DiziTV  : erstes Bild nach 298 ms
+12-26 04:37:13.502  2890  2890 I DiziTV  : Messung 299 ms  (+298)  Erstes Bild
+12-26 04:37:13.559  2890  2890 I DiziTV  : Messung 355 ms  (+56)  Player bereit
+12-26 04:37:13.559  2890  2890 I DiziTV  : bereit nach 356 ms, Laenge 40000
+12-26 04:37:17.170  2890  2890 I DiziTV  : Quelle gewaehlt: HLS|640x360|3
+== wahl4
+--------- beginning of main
+12-26 04:37:18.553  2890  2890 I DiziTV  : Messung 20 ms  (+20)  Seitenaufruf
+12-26 04:37:18.722  2890  2890 I DiziTV  : Messung 189 ms  (+169)  Seite antwortet
+12-26 04:37:18.736  2890  2890 I DiziTV  : Messung 203 ms  (+14)  Erste Medienquelle: HLS, Quelltext
+12-26 04:37:18.738  2890  2890 I DiziTV  : Messung 205 ms  (+2)  Quelle geprüft in 1 ms: HLS ok
+12-26 04:37:18.739  2890  2890 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/kleinzu.m3u8?f=4
+12-26 04:37:18.755  2890  2890 I DiziTV  : Messung 221 ms  (+16)  Seitengerüst fertig
+12-26 04:37:18.761  2890  2890 I DiziTV  : Messung 228 ms  (+7)  Seite vollständig geladen
+12-26 04:37:18.771  2890  2890 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/ton.m3u8?f=4
+12-26 04:37:18.771  2890  2890 I DiziTV  : Messung 238 ms  (+10)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 04:37:18.776  2890  2890 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=4
+12-26 04:37:20.292  2890  2890 I DiziTV  : Messung 1757 ms  (+1519)  Seite wird durchsucht
+12-26 04:37:30.535  2890  2890 I DiziTV  : Messung 12002 ms  (+10245)  Gewählte Quelle nicht gefunden
+12-26 04:37:30.535  2890  2890 I DiziTV  : Messung 12002 ms  (+0)  Zurück zur Testseite: Diese Quelle gibt es hier nicht.
+12-26 04:37:30.535  2890  2890 I DiziTV  : Testseite wieder: Diese Quelle gibt es hier nicht.
+12-26 04:37:30.535  2890  2890 I DiziTV  : Messung 12002 ms  (+0)  Abgebrochen
+== wahl5
+--------- beginning of main
+12-26 04:37:39.531  2890  2890 I DiziTV  : Bild Cover Wahlserie wahl: fertig, Standbild bei 10 %
+12-26 04:37:42.930  2890  2890 I DiziTV  : Messung 10 ms  (+10)  Seitenaufruf
+12-26 04:37:43.087  2890  2890 I DiziTV  : Messung 167 ms  (+157)  Seite antwortet
+12-26 04:37:43.102  2890  2890 I DiziTV  : Messung 182 ms  (+15)  Erste Medienquelle: HLS, Quelltext
+12-26 04:37:43.105  2890  2890 I DiziTV  : Messung 184 ms  (+2)  Quelle geprüft in 2 ms: HLS ok
+12-26 04:37:43.105  2890  2890 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/kleinstumm.m3u8?f=5
+12-26 04:37:43.117  2890  2890 I DiziTV  : Messung 196 ms  (+12)  Seitengerüst fertig
+12-26 04:37:43.125  2890  2890 I DiziTV  : Inhalt: HLS 640x360 nur Bild http://10.0.2.2:8000/w/kleinstumm.m3u8?f=5
+12-26 04:37:43.125  2890  2890 I DiziTV  : Messung 205 ms  (+9)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 10 Punkte
+12-26 04:37:43.125  2890  2890 I DiziTV  : Folgenquelle: S1 F5 http://10.0.2.2:8000/w/kleinstumm.m3u8?f=5
+12-26 04:37:43.127  2890  2890 I DiziTV  : Messung 207 ms  (+2)  Übergabe an ExoPlayer
+12-26 04:37:43.156  2890  2890 I DiziTV  : Messung 235 ms  (+28)  Seite vollständig geladen
+12-26 04:37:43.181  2890  2890 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/ton.m3u8?f=5
+12-26 04:37:43.181  2890  2890 I DiziTV  : Messung 260 ms  (+25)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 04:37:43.436  2890  2890 I DiziTV  : erstes Bild nach 516 ms
+12-26 04:37:43.436  2890  2890 I DiziTV  : Messung 516 ms  (+256)  Erstes Bild
+12-26 04:37:43.650  2890  2890 W DiziTV  : Player-Fehler Es kommt nur Bild, kein Ton.
+12-26 04:37:43.651  2890  2890 I DiziTV  : Messung 731 ms  (+215)  Fehler: Es kommt nur Bild, kein Ton.
+12-26 04:37:43.806  2890  2890 I DiziTV  : Messung 17 ms  (+17)  Seitenaufruf
+12-26 04:37:43.956  2890  2890 I DiziTV  : Messung 166 ms  (+149)  Seite antwortet
+12-26 04:37:43.969  2890  2890 I DiziTV  : Messung 180 ms  (+14)  Erste Medienquelle: HLS, Quelltext
+12-26 04:37:43.973  2890  2890 I DiziTV  : Messung 184 ms  (+4)  Quelle geprüft in 3 ms: HLS ok
+12-26 04:37:43.973  2890  2890 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/kleinstumm.m3u8?f=5
+12-26 04:37:43.996  2890  2890 I DiziTV  : Inhalt: HLS 640x360 nur Bild http://10.0.2.2:8000/w/kleinstumm.m3u8?f=5
+12-26 04:37:43.997  2890  2890 I DiziTV  : Messung 207 ms  (+23)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 10 Punkte
+12-26 04:37:43.997  2890  2890 I DiziTV  : Folgenquelle: S1 F5 http://10.0.2.2:8000/w/kleinstumm.m3u8?f=5
+12-26 04:37:43.998  2890  2890 I DiziTV  : Messung 208 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:37:44.009  2890  2890 I DiziTV  : Messung 220 ms  (+12)  Seitengerüst fertig
+12-26 04:37:44.023  2890  2890 I DiziTV  : Messung 234 ms  (+14)  Seite vollständig geladen
+12-26 04:37:44.039  2890  2890 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/ton.m3u8?f=5
+12-26 04:37:44.039  2890  2890 I DiziTV  : Messung 250 ms  (+16)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 04:37:44.294  2890  2890 I DiziTV  : erstes Bild nach 505 ms
+12-26 04:37:44.295  2890  2890 I DiziTV  : Messung 505 ms  (+255)  Erstes Bild
+12-26 04:37:44.456  2890  2890 W DiziTV  : Player-Fehler Es kommt nur Bild, kein Ton.
+12-26 04:37:44.471  2890  2890 I DiziTV  : Messung 681 ms  (+176)  Fehler: Es kommt nur Bild, kein Ton.
+12-26 04:37:44.471  2890  2890 I DiziTV  : Messung 681 ms  (+0)  Zurück zur Testseite: Es kommt nur Bild, kein Ton.
+12-26 04:37:44.471  2890  2890 I DiziTV  : Testseite wieder: Es kommt nur Bild, kein Ton.
+12-26 04:37:44.639  2890  2890 I DiziTV  : Messung 20 ms  (+20)  Seitenaufruf
+12-26 04:37:44.791  2890  2890 I DiziTV  : Messung 172 ms  (+152)  Seite antwortet
+12-26 04:37:44.832  2890  2890 I DiziTV  : Messung 212 ms  (+40)  Erste Medienquelle: HLS, Quelltext
+12-26 04:37:44.845  2890  2890 I DiziTV  : Messung 225 ms  (+13)  Quelle geprüft in 5 ms: HLS ok
+12-26 04:37:44.845  2890  2890 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=5
+12-26 04:37:44.846  2890  2890 I DiziTV  : Messung 226 ms  (+1)  Seitengerüst fertig
+12-26 04:37:44.846  2890  2890 I DiziTV  : Messung 227 ms  (+1)  Seite vollständig geladen
+12-26 04:37:44.858  2890  2890 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/kleinstumm.m3u8?f=5
+12-26 04:37:44.858  2890  2890 I DiziTV  : Messung 239 ms  (+12)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 04:37:44.868  2890  2890 I DiziTV  : Inhalt: HLS 640x360 nur Bild http://10.0.2.2:8000/w/kleinstumm.m3u8?f=5
+12-26 04:37:44.948  2890  2890 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=5
+== paar
+--------- beginning of main
+12-26 04:38:15.692  2890  2890 I DiziTV  : Messung 17 ms  (+17)  Seitenaufruf
+12-26 04:38:15.830  2890  2890 I DiziTV  : Messung 155 ms  (+138)  Seite antwortet
+12-26 04:38:15.841  2890  2890 I DiziTV  : Messung 166 ms  (+11)  Erste Medienquelle: HLS, Quelltext
+12-26 04:38:15.847  2890  2890 I DiziTV  : Messung 172 ms  (+6)  Quelle geprüft in 3 ms: HLS ok
+12-26 04:38:15.848  2890  2890 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=2
+12-26 04:38:15.857  2890  2890 I DiziTV  : Messung 181 ms  (+9)  Seitengerüst fertig
+12-26 04:38:15.861  2890  2890 I DiziTV  : Messung 186 ms  (+5)  Seite vollständig geladen
+12-26 04:38:15.865  2890  2890 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-26 04:38:15.865  2890  2890 I DiziTV  : Messung 189 ms  (+3)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 04:38:15.872  2890  2890 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=2
+12-26 04:38:15.925  2890  2890 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-26 04:38:15.926  2890  2890 I DiziTV  : Messung 250 ms  (+61)  Hauptvideo gewählt: HLS + Ton, Bild und Ton aus zwei Quellen, 4 Punkte
+12-26 04:38:15.926  2890  2890 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-26 04:38:15.927  2890  2890 I DiziTV  : Messung 252 ms  (+2)  Übergabe an ExoPlayer
+12-26 04:38:16.238  2890  2890 I DiziTV  : erstes Bild nach 563 ms
+12-26 04:38:16.259  2890  2890 I DiziTV  : Messung 583 ms  (+331)  Erstes Bild
+12-26 04:38:16.519  2890  2890 I DiziTV  : Messung 843 ms  (+260)  Player bereit
+12-26 04:38:16.519  2890  2890 I DiziTV  : bereit nach 844 ms, Laenge 40000
+== sofort
+--------- beginning of main
+12-26 04:38:24.420  2890  2890 I DiziTV  : Bild Cover sofort: fertig, Standbild bei 10 %
+12-26 04:38:24.472  2890  2890 I DiziTV  : Messung 26 ms  (+26)  Seitenaufruf
+12-26 04:38:24.671  2890  2890 I DiziTV  : Messung 225 ms  (+199)  Seite antwortet
+12-26 04:38:24.695  2890  2890 I DiziTV  : Messung 248 ms  (+23)  Seitengerüst fertig
+12-26 04:38:24.719  2890  2890 I DiziTV  : Messung 273 ms  (+25)  Erster Player: Videoelement
+12-26 04:38:24.720  2890  2890 I DiziTV  : Messung 273 ms  (+0)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:38:25.128  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-26 04:38:25.146  2890  2890 I DiziTV  : Messung 700 ms  (+427)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:38:25.147  2890  2890 I DiziTV  : Messung 701 ms  (+1)  Seite vollständig geladen
+12-26 04:38:25.238  2890  2890 I DiziTV  : Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8001/lang.mp4
+12-26 04:38:25.344  2890  2890 I DiziTV  : Messung 897 ms  (+196)  Video läuft in der Seite
+12-26 04:38:32.742  2890  2890 I DiziTV  : Test: MP4|1280x720|3 http://10.0.2.2:8001/lang.mp4
+12-26 04:38:32.748  2890  2890 I DiziTV  : Messung 5 ms  (+5)  Übergabe an ExoPlayer
+12-26 04:38:33.110  2890  2890 I DiziTV  : erstes Bild nach 367 ms
+12-26 04:38:33.151  2890  2890 I DiziTV  : Messung 408 ms  (+403)  Erstes Bild
+12-26 04:38:33.471  2890  2890 I DiziTV  : Messung 729 ms  (+321)  Player bereit
+12-26 04:38:33.471  2890  2890 I DiziTV  : bereit nach 729 ms, Laenge 160070
+12-26 04:38:37.440  2890  2890 I DiziTV  : Quelle gewaehlt: MP4|1280x720|3
+== sofort-2
+--------- beginning of main
+12-26 04:38:38.868  2890  2890 I DiziTV  : Messung 13 ms  (+13)  Seitenaufruf
+12-26 04:38:39.031  2890  2890 I DiziTV  : Messung 176 ms  (+163)  Seite antwortet
+12-26 04:38:39.060  2890  2890 I DiziTV  : Messung 204 ms  (+28)  Seitengerüst fertig
+12-26 04:38:39.084  2890  2890 I DiziTV  : Messung 229 ms  (+25)  Erster Player: Videoelement
+12-26 04:38:39.085  2890  2890 I DiziTV  : Messung 230 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:38:39.428  2890  2890 I DiziTV  : Messung 573 ms  (+343)  Seite vollständig geladen
+12-26 04:38:39.457  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-26 04:38:39.457  2890  2890 I DiziTV  : Messung 602 ms  (+29)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:38:39.457  2890  2890 I DiziTV  : Messung 602 ms  (+0)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, 56 Punkte
+12-26 04:38:39.457  2890  2890 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8001/lang.mp4
+12-26 04:38:39.459  2890  2890 I DiziTV  : Messung 603 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:38:39.730  2890  2890 I DiziTV  : erstes Bild nach 875 ms
+12-26 04:38:39.776  2890  2890 I DiziTV  : Messung 920 ms  (+317)  Erstes Bild
+12-26 04:38:39.939  2890  2890 I DiziTV  : Messung 1083 ms  (+163)  Player bereit
+12-26 04:38:39.939  2890  2890 I DiziTV  : bereit nach 1084 ms, Laenge 160070
+== zweiklick
+--------- beginning of main
+12-26 04:38:49.115  2890  2890 I DiziTV  : Messung 12 ms  (+12)  Seitenaufruf
+12-26 04:38:49.200  2890  2890 I DiziTV  : Messung 97 ms  (+85)  Seitengerüst fertig
+12-26 04:38:49.215  2890  2890 I DiziTV  : Messung 112 ms  (+15)  Seite antwortet
+12-26 04:38:49.404  2890  2890 I DiziTV  : Messung 301 ms  (+189)  Berührung auf den Player
+12-26 04:38:49.450  2890  2890 I DiziTV  : Messung 347 ms  (+46)  Seite vollständig geladen
+12-26 04:38:49.534  2890  2890 I DiziTV  : Seitenwechsel im Hintergrund verhindert: https://example.com/
+12-26 04:38:50.246  2890  2890 I DiziTV  : Messung 1143 ms  (+796)  Berührung auf den Player
+12-26 04:38:50.295  2890  2890 I DiziTV  : Messung 1192 ms  (+49)  Erster Player: Videoelement
+12-26 04:38:50.296  2890  2890 I DiziTV  : Messung 1192 ms  (+0)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:38:50.390  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-26 04:38:50.391  2890  2890 I DiziTV  : Messung 1288 ms  (+96)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:38:50.608  2890  2890 I DiziTV  : Messung 1505 ms  (+217)  Video läuft in der Seite
+12-26 04:38:50.661  2890  2890 I DiziTV  : Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8001/lang.mp4
+12-26 04:38:58.404  2890  2890 I DiziTV  : Test: MP4|1280x720|3 http://10.0.2.2:8001/lang.mp4
+12-26 04:38:58.405  2890  2890 I DiziTV  : Messung 0 ms  (+0)  Übergabe an ExoPlayer
+12-26 04:38:58.826  2890  2890 I DiziTV  : erstes Bild nach 422 ms
+12-26 04:38:58.886  2890  2890 I DiziTV  : Messung 482 ms  (+482)  Erstes Bild
+12-26 04:38:59.066  2890  2890 I DiziTV  : Messung 662 ms  (+180)  Player bereit
+12-26 04:38:59.072  2890  2890 I DiziTV  : bereit nach 667 ms, Laenge 160070
+12-26 04:39:02.989  2890  2890 I DiziTV  : Quelle gewaehlt: MP4|1280x720|3
+== zweiklick-2
+--------- beginning of main
+12-26 04:39:04.532  2890  2890 I DiziTV  : Messung 14 ms  (+14)  Seitenaufruf
+12-26 04:39:04.733  2890  2890 I DiziTV  : Messung 215 ms  (+201)  Seite antwortet
+12-26 04:39:04.760  2890  2890 I DiziTV  : Messung 242 ms  (+27)  Seitengerüst fertig
+12-26 04:39:04.892  2890  2890 I DiziTV  : Messung 375 ms  (+133)  Berührung auf den Player
+12-26 04:39:04.894  2890  2890 I DiziTV  : Messung 377 ms  (+2)  Seite vollständig geladen
+12-26 04:39:05.200  2890  2890 I DiziTV  : Seitenwechsel im Hintergrund verhindert: https://example.com/
+12-26 04:39:05.754  2890  2890 I DiziTV  : Messung 1237 ms  (+860)  Berührung auf den Player
+12-26 04:39:06.061  2890  2890 I DiziTV  : Messung 1543 ms  (+306)  Erster Player: Videoelement
+12-26 04:39:06.061  2890  2890 I DiziTV  : Messung 1543 ms  (+0)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:39:06.347  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-26 04:39:06.348  2890  2890 I DiziTV  : Messung 1831 ms  (+288)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:39:06.389  2890  2890 I DiziTV  : Messung 1872 ms  (+41)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, 56 Punkte
+12-26 04:39:06.390  2890  2890 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8001/lang.mp4
+12-26 04:39:06.391  2890  2890 I DiziTV  : Messung 1873 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:39:06.769  2890  2890 I DiziTV  : erstes Bild nach 2251 ms
+12-26 04:39:06.791  2890  2890 I DiziTV  : Messung 2273 ms  (+400)  Erstes Bild
+12-26 04:39:07.168  2890  2890 I DiziTV  : Messung 2650 ms  (+377)  Player bereit
+12-26 04:39:07.176  2890  2890 I DiziTV  : bereit nach 2659 ms, Laenge 160070
+== echteklick
+--------- beginning of main
+12-26 04:39:16.096  2890  2890 I DiziTV  : Messung 12 ms  (+12)  Seitenaufruf
+12-26 04:39:16.225  2890  2890 I DiziTV  : Messung 142 ms  (+130)  Seite antwortet
+12-26 04:39:16.252  2890  2890 I DiziTV  : Messung 169 ms  (+27)  Seitengerüst fertig
+12-26 04:39:16.265  2890  2890 I DiziTV  : Messung 181 ms  (+12)  Seite vollständig geladen
+12-26 04:39:16.324  2890  2890 I DiziTV  : Messung 240 ms  (+59)  Berührung auf den Player
+12-26 04:39:16.632  2890  2890 I DiziTV  : Messung 548 ms  (+308)  Erster Player: Videoelement
+12-26 04:39:16.633  2890  2890 I DiziTV  : Messung 549 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:39:16.761  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-26 04:39:16.761  2890  2890 I DiziTV  : Messung 677 ms  (+128)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:39:16.839  2890  2890 I DiziTV  : Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8001/lang.mp4
+12-26 04:39:16.966  2890  2890 I DiziTV  : Messung 883 ms  (+206)  Video läuft in der Seite
+12-26 04:39:24.571  2890  2890 I DiziTV  : Test: MP4|1280x720|3 http://10.0.2.2:8001/lang.mp4
+12-26 04:39:24.572  2890  2890 I DiziTV  : Messung 1 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:39:24.979  2890  2890 I DiziTV  : erstes Bild nach 409 ms
+12-26 04:39:25.038  2890  2890 I DiziTV  : Messung 468 ms  (+467)  Erstes Bild
+12-26 04:39:25.252  2890  2890 I DiziTV  : Messung 682 ms  (+214)  Player bereit
+12-26 04:39:25.252  2890  2890 I DiziTV  : bereit nach 682 ms, Laenge 160070
+12-26 04:39:29.444  2890  2890 I DiziTV  : Quelle gewaehlt: MP4|1280x720|3
+== echteklick-2
+--------- beginning of main
+12-26 04:39:30.835  2890  2890 I DiziTV  : Messung 22 ms  (+22)  Seitenaufruf
+12-26 04:39:31.011  2890  2890 I DiziTV  : Messung 198 ms  (+176)  Seite antwortet
+12-26 04:39:31.030  2890  2890 I DiziTV  : Messung 217 ms  (+19)  Seitengerüst fertig
+12-26 04:39:31.064  2890  2890 I DiziTV  : Messung 251 ms  (+34)  Seite vollständig geladen
+12-26 04:39:31.176  2890  2890 I DiziTV  : Messung 362 ms  (+111)  Berührung auf den Player
+12-26 04:39:31.484  2890  2890 I DiziTV  : Messung 670 ms  (+308)  Erster Player: Videoelement
+12-26 04:39:31.485  2890  2890 I DiziTV  : Messung 671 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:39:31.629  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-26 04:39:31.629  2890  2890 I DiziTV  : Messung 816 ms  (+145)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:39:31.630  2890  2890 I DiziTV  : Messung 816 ms  (+0)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, 56 Punkte
+12-26 04:39:31.630  2890  2890 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8001/lang.mp4
+12-26 04:39:31.631  2890  2890 I DiziTV  : Messung 818 ms  (+2)  Übergabe an ExoPlayer
+12-26 04:39:31.960  2890  2890 I DiziTV  : erstes Bild nach 1146 ms
+12-26 04:39:31.962  2890  2890 I DiziTV  : Messung 1148 ms  (+330)  Erstes Bild
+12-26 04:39:32.187  2890  2890 I DiziTV  : Messung 1374 ms  (+226)  Player bereit
+12-26 04:39:32.279  2890  2890 I DiziTV  : bereit nach 1466 ms, Laenge 160070
+== unbekannt
+--------- beginning of main
+12-26 04:39:40.879  2890  2890 I DiziTV  : Messung 14 ms  (+14)  Seitenaufruf
+12-26 04:39:40.965  2890  2890 I DiziTV  : Messung 100 ms  (+86)  Seite antwortet
+12-26 04:39:41.058  2890  2890 I DiziTV  : Messung 194 ms  (+94)  Seitengerüst fertig
+12-26 04:39:41.077  2890  2890 I DiziTV  : Messung 212 ms  (+18)  Seite vollständig geladen
+12-26 04:39:41.201  2890  2890 I DiziTV  : Messung 337 ms  (+125)  Berührung auf den Player
+12-26 04:39:41.273  2890  2890 I DiziTV  : Messung 408 ms  (+71)  Erster Player: Videoelement
+12-26 04:39:41.274  2890  2890 I DiziTV  : Messung 410 ms  (+2)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:39:41.398  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-26 04:39:41.399  2890  2890 I DiziTV  : Messung 535 ms  (+125)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:39:41.656  2890  2890 I DiziTV  : Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8001/lang.mp4
+12-26 04:39:42.240  2890  2890 I DiziTV  : Messung 1376 ms  (+841)  Video läuft in der Seite
+12-26 04:39:49.270  2890  2890 I DiziTV  : Test: MP4|1280x720|3 http://10.0.2.2:8001/lang.mp4
+12-26 04:39:49.271  2890  2890 I DiziTV  : Messung 1 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:39:49.591  2890  2890 I DiziTV  : erstes Bild nach 321 ms
+12-26 04:39:49.627  2890  2890 I DiziTV  : Messung 356 ms  (+355)  Erstes Bild
+12-26 04:39:49.642  2890  2890 I DiziTV  : Messung 372 ms  (+16)  Player bereit
+12-26 04:39:49.700  2890  2890 I DiziTV  : bereit nach 372 ms, Laenge 160070
+12-26 04:39:53.926  2890  2890 I DiziTV  : Quelle gewaehlt: MP4|1280x720|3
+== unbekannt-2
+--------- beginning of main
+12-26 04:39:55.458  2890  2890 I DiziTV  : Messung 13 ms  (+13)  Seitenaufruf
+12-26 04:39:55.635  2890  2890 I DiziTV  : Messung 191 ms  (+178)  Seite antwortet
+12-26 04:39:55.657  2890  2890 I DiziTV  : Messung 213 ms  (+22)  Seitengerüst fertig
+12-26 04:39:55.675  2890  2890 I DiziTV  : Messung 230 ms  (+17)  Seite vollständig geladen
+12-26 04:39:55.732  2890  2890 I DiziTV  : Messung 288 ms  (+58)  Berührung auf den Player
+12-26 04:39:56.040  2890  2890 I DiziTV  : Messung 595 ms  (+307)  Erster Player: Videoelement
+12-26 04:39:56.041  2890  2890 I DiziTV  : Messung 596 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:39:56.385  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-26 04:39:56.385  2890  2890 I DiziTV  : Messung 941 ms  (+345)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:39:56.421  2890  2890 I DiziTV  : Messung 976 ms  (+35)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, 56 Punkte
+12-26 04:39:56.422  2890  2890 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8001/lang.mp4
+12-26 04:39:56.424  2890  2890 I DiziTV  : Messung 980 ms  (+4)  Übergabe an ExoPlayer
+12-26 04:39:56.778  2890  2890 I DiziTV  : erstes Bild nach 1333 ms
+12-26 04:39:56.778  2890  2890 I DiziTV  : Messung 1333 ms  (+353)  Erstes Bild
+12-26 04:39:56.913  2890  2890 I DiziTV  : Messung 1469 ms  (+136)  Player bereit
+12-26 04:39:56.914  2890  2890 I DiziTV  : bereit nach 1469 ms, Laenge 160070
+== langsam
+--------- beginning of main
+12-26 04:40:05.921  2890  2890 I DiziTV  : Messung 11 ms  (+11)  Seitenaufruf
+12-26 04:40:06.084  2890  2890 I DiziTV  : Messung 174 ms  (+163)  Seite antwortet
+12-26 04:40:06.118  2890  2890 I DiziTV  : Messung 208 ms  (+34)  Seitengerüst fertig
+12-26 04:40:06.145  2890  2890 I DiziTV  : Messung 235 ms  (+27)  Erster Player: Videoelement
+12-26 04:40:06.146  2890  2890 I DiziTV  : Messung 235 ms  (+0)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:40:06.520  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-26 04:40:06.521  2890  2890 I DiziTV  : Messung 610 ms  (+375)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:40:06.614  2890  2890 I DiziTV  : Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8001/lang.mp4
+12-26 04:40:06.875  2890  2890 I DiziTV  : Messung 964 ms  (+354)  Video läuft in der Seite
+12-26 04:40:14.238  2890  2890 I DiziTV  : Messung 8328 ms  (+7364)  Seite vollständig geladen
+12-26 04:40:14.387  2890  2890 I DiziTV  : Test: MP4|1280x720|3 http://10.0.2.2:8001/lang.mp4
+12-26 04:40:14.399  2890  2890 I DiziTV  : Messung 12 ms  (+12)  Übergabe an ExoPlayer
+12-26 04:40:14.773  2890  2890 I DiziTV  : erstes Bild nach 387 ms
+12-26 04:40:14.773  2890  2890 I DiziTV  : Messung 387 ms  (+375)  Erstes Bild
+12-26 04:40:14.839  2890  2890 I DiziTV  : Messung 452 ms  (+65)  Player bereit
+12-26 04:40:14.839  2890  2890 I DiziTV  : bereit nach 452 ms, Laenge 160070
+12-26 04:40:19.045  2890  2890 I DiziTV  : Quelle gewaehlt: MP4|1280x720|3
+== langsam-2
+--------- beginning of main
+12-26 04:40:20.600  2890  2890 I DiziTV  : Messung 20 ms  (+20)  Seitenaufruf
+12-26 04:40:20.767  2890  2890 I DiziTV  : Messung 187 ms  (+167)  Seite antwortet
+12-26 04:40:20.810  2890  2890 I DiziTV  : Messung 229 ms  (+42)  Seitengerüst fertig
+12-26 04:40:20.840  2890  2890 I DiziTV  : Messung 259 ms  (+30)  Erster Player: Videoelement
+12-26 04:40:20.840  2890  2890 I DiziTV  : Messung 260 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:40:21.251  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-26 04:40:21.252  2890  2890 I DiziTV  : Messung 671 ms  (+411)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:40:21.308  2890  2890 I DiziTV  : Messung 728 ms  (+57)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, 56 Punkte
+12-26 04:40:21.310  2890  2890 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8001/lang.mp4
+12-26 04:40:21.311  2890  2890 I DiziTV  : Messung 731 ms  (+3)  Übergabe an ExoPlayer
+12-26 04:40:21.726  2890  2890 I DiziTV  : erstes Bild nach 1146 ms
+12-26 04:40:21.726  2890  2890 I DiziTV  : Messung 1146 ms  (+415)  Erstes Bild
+12-26 04:40:21.932  2890  2890 I DiziTV  : Messung 1351 ms  (+205)  Player bereit
+12-26 04:40:21.932  2890  2890 I DiziTV  : bereit nach 1352 ms, Laenge 160070
+== worker
+--------- beginning of main
+12-26 04:40:30.503  2890  2890 I DiziTV  : Messung 13 ms  (+13)  Seitenaufruf
+12-26 04:40:30.659  2890  2890 I DiziTV  : Messung 166 ms  (+153)  Seite antwortet
+12-26 04:40:30.691  2890  2890 I DiziTV  : Messung 200 ms  (+34)  Seitengerüst fertig
+12-26 04:40:30.707  2890  2890 I DiziTV  : Messung 217 ms  (+17)  Erster Player: Videoelement
+12-26 04:40:30.708  2890  2890 I DiziTV  : Messung 217 ms  (+0)  Erste Medienquelle: Video, Quelltext
+12-26 04:40:30.874  2890  2890 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/4c3bef72-8349-4fa2-9d57-85db82696eff
+12-26 04:40:30.875  2890  2890 I DiziTV  : Messung 384 ms  (+167)  Quelle geprüft in 161 ms: WebM ok
+12-26 04:40:30.875  2890  2890 I DiziTV  : Quelle: WebM [Quelltext]  http://10.0.2.2:8001/mse.webm
+12-26 04:40:30.938  2890  2890 I DiziTV  : Messung 448 ms  (+64)  Seite vollständig geladen
+12-26 04:40:31.138  2890  2890 I DiziTV  : Inhalt: WebM 640x360 nur Bild http://10.0.2.2:8001/mse.webm
+12-26 04:40:31.287  2890  2890 I DiziTV  : Messung 797 ms  (+349)  Quelle am Inhalt erkannt
+12-26 04:40:31.288  2890  2890 I DiziTV  : Quelle: HLS [Inhaltsprüfung]  http://10.0.2.2:8001/api/lang?id=6
+12-26 04:40:31.288  2890  2890 I DiziTV  : Messung 798 ms  (+1)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 04:40:31.341  2890  2890 I DiziTV  : Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8001/api/lang?id=6
+12-26 04:40:31.721  2890  2890 I DiziTV  : Messung 1231 ms  (+433)  Video läuft in der Seite
+12-26 04:40:38.904  2890  2890 I DiziTV  : Test: HLS|1280x720|3 http://10.0.2.2:8001/api/lang?id=6
+12-26 04:40:38.904  2890  2890 I DiziTV  : Messung 0 ms  (+0)  Übergabe an ExoPlayer
+12-26 04:40:39.207  2890  2890 I DiziTV  : erstes Bild nach 302 ms
+12-26 04:40:39.207  2890  2890 I DiziTV  : Messung 302 ms  (+302)  Erstes Bild
+12-26 04:40:39.263  2890  2890 I DiziTV  : Messung 358 ms  (+56)  Player bereit
+12-26 04:40:39.263  2890  2890 I DiziTV  : bereit nach 358 ms, Laenge 160069
+12-26 04:40:43.807  2890  2890 I DiziTV  : Quelle gewaehlt: HLS|1280x720|3
+== worker-2
+--------- beginning of main
+12-26 04:40:45.221  2890  2890 I DiziTV  : Messung 32 ms  (+32)  Seitenaufruf
+12-26 04:40:45.386  2890  2890 I DiziTV  : Messung 197 ms  (+165)  Seite antwortet
+12-26 04:40:45.408  2890  2890 I DiziTV  : Messung 218 ms  (+21)  Seitengerüst fertig
+12-26 04:40:45.427  2890  2890 I DiziTV  : Messung 238 ms  (+20)  Erster Player: Videoelement
+12-26 04:40:45.429  2890  2890 I DiziTV  : Messung 239 ms  (+1)  Erste Medienquelle: Video, Quelltext
+12-26 04:40:45.432  2890  2890 I DiziTV  : Messung 243 ms  (+4)  Quelle geprüft in 3 ms: WebM ok
+12-26 04:40:45.432  2890  2890 I DiziTV  : Quelle: WebM [Quelltext]  http://10.0.2.2:8001/mse.webm
+12-26 04:40:45.435  2890  2890 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob] blob:http://10.0.2.2:8001/4c366ce8-b2c5-4e3a-af84-8976ae175d63
+12-26 04:40:45.776  2890  2890 I DiziTV  : Messung 587 ms  (+344)  Seite vollständig geladen
+12-26 04:40:45.929  2890  2890 I DiziTV  : Messung 739 ms  (+152)  Quelle am Inhalt erkannt
+12-26 04:40:45.929  2890  2890 I DiziTV  : Quelle: HLS [Inhaltsprüfung]  http://10.0.2.2:8001/api/lang?id=6
+12-26 04:40:45.929  2890  2890 I DiziTV  : Messung 740 ms  (+1)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 04:40:45.990  2890  2890 I DiziTV  : Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8001/api/lang?id=6
+12-26 04:40:45.991  2890  2890 I DiziTV  : Messung 801 ms  (+61)  Hauptvideo gewählt: HLS, Inhaltsprüfung, 59 Punkte
+12-26 04:40:45.991  2890  2890 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8001/api/lang?id=6
+12-26 04:40:45.993  2890  2890 I DiziTV  : Messung 803 ms  (+2)  Übergabe an ExoPlayer
+12-26 04:40:46.696  2890  2890 I DiziTV  : erstes Bild nach 1507 ms
+12-26 04:40:46.750  2890  2890 I DiziTV  : Messung 1560 ms  (+757)  Erstes Bild
+12-26 04:40:46.831  2890  2890 I DiziTV  : Messung 1641 ms  (+81)  Player bereit
+12-26 04:40:46.831  2890  2890 I DiziTV  : bereit nach 1641 ms, Laenge 160069
+== mime
+--------- beginning of main
+12-26 04:40:55.935  2890  2890 I DiziTV  : Messung 14 ms  (+14)  Seitenaufruf
+12-26 04:40:56.085  2890  2890 I DiziTV  : Messung 164 ms  (+150)  Seite antwortet
+12-26 04:40:56.120  2890  2890 I DiziTV  : Messung 199 ms  (+35)  Seitengerüst fertig
+12-26 04:40:56.136  2890  2890 I DiziTV  : Messung 215 ms  (+16)  Seite vollständig geladen
+12-26 04:40:56.192  2890  2890 I DiziTV  : Messung 271 ms  (+56)  Berührung auf den Player
+12-26 04:40:56.502  2890  2890 I DiziTV  : Messung 581 ms  (+310)  Erste Medienquelle: HLS, Netzwerk
+12-26 04:40:56.503  2890  2890 I DiziTV  : Quelle: HLS [Netzwerk]  http://10.0.2.2:8001/api/lang?id=5
+12-26 04:40:56.503  2890  2890 I DiziTV  : Messung 582 ms  (+1)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 04:40:56.553  2890  2890 I DiziTV  : Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8001/api/lang?id=5
+12-26 04:40:57.093  2890  2890 I DiziTV  : Messung 1171 ms  (+589)  Berührung auf den Player
+12-26 04:40:58.393  2890  2890 I DiziTV  : Messung 2472 ms  (+1301)  Berührung auf den Player
+12-26 04:41:00.594  2890  2890 I DiziTV  : Messung 4673 ms  (+2201)  Berührung auf den Player
+12-26 04:41:04.016  2890  2890 I DiziTV  : Test: HLS|1280x720|3 http://10.0.2.2:8001/api/lang?id=5
+12-26 04:41:04.017  2890  2890 I DiziTV  : Messung 0 ms  (+0)  Übergabe an ExoPlayer
+12-26 04:41:04.345  2890  2890 I DiziTV  : erstes Bild nach 329 ms
+12-26 04:41:04.346  2890  2890 I DiziTV  : Messung 329 ms  (+329)  Erstes Bild
+12-26 04:41:04.444  2890  2890 I DiziTV  : Messung 427 ms  (+98)  Player bereit
+12-26 04:41:04.444  2890  2890 I DiziTV  : bereit nach 427 ms, Laenge 160069
+12-26 04:41:08.878  2890  2890 I DiziTV  : Quelle gewaehlt: HLS|1280x720|3
+== mime-2
+--------- beginning of main
+12-26 04:41:10.325  2890  2890 I DiziTV  : Messung 17 ms  (+17)  Seitenaufruf
+12-26 04:41:10.488  2890  2890 I DiziTV  : Messung 180 ms  (+163)  Seite antwortet
+12-26 04:41:10.520  2890  2890 I DiziTV  : Messung 212 ms  (+32)  Seitengerüst fertig
+12-26 04:41:10.540  2890  2890 I DiziTV  : Messung 233 ms  (+21)  Seite vollständig geladen
+12-26 04:41:10.597  2890  2890 I DiziTV  : Messung 290 ms  (+57)  Berührung auf den Player
+12-26 04:41:10.908  2890  2890 I DiziTV  : Messung 601 ms  (+311)  Erste Medienquelle: HLS, Netzwerk
+12-26 04:41:10.908  2890  2890 I DiziTV  : Quelle: HLS [Netzwerk]  http://10.0.2.2:8001/api/lang?id=5
+12-26 04:41:10.908  2890  2890 I DiziTV  : Messung 601 ms  (+0)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 04:41:10.916  2890  2890 I DiziTV  : Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8001/api/lang?id=5
+12-26 04:41:10.916  2890  2890 I DiziTV  : Messung 609 ms  (+8)  Hauptvideo gewählt: HLS, Netzwerk, 31 Punkte
+12-26 04:41:10.916  2890  2890 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8001/api/lang?id=5
+12-26 04:41:10.918  2890  2890 I DiziTV  : Messung 611 ms  (+2)  Übergabe an ExoPlayer
+12-26 04:41:11.160  2890  2890 I DiziTV  : erstes Bild nach 853 ms
+12-26 04:41:11.160  2890  2890 I DiziTV  : Messung 853 ms  (+242)  Erstes Bild
+12-26 04:41:11.377  2890  2890 I DiziTV  : Messung 1070 ms  (+217)  Player bereit
+12-26 04:41:11.378  2890  2890 I DiziTV  : bereit nach 1071 ms, Laenge 160069
+== schatten
+--------- beginning of main
+12-26 04:41:19.957  2890  2890 I DiziTV  : Messung 16 ms  (+16)  Seitenaufruf
+12-26 04:41:20.133  2890  2890 I DiziTV  : Messung 193 ms  (+177)  Seite antwortet
+12-26 04:41:20.144  2890  2890 I DiziTV  : Messung 204 ms  (+11)  Seitengerüst fertig
+12-26 04:41:20.160  2890  2890 I DiziTV  : Messung 220 ms  (+16)  Seite vollständig geladen
+12-26 04:41:20.661  2890  2890 I DiziTV  : Messung 721 ms  (+501)  Erster Player: Videoelement
+12-26 04:41:20.662  2890  2890 I DiziTV  : Messung 722 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:41:20.783  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-26 04:41:20.783  2890  2890 I DiziTV  : Messung 842 ms  (+120)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:41:20.914  2890  2890 I DiziTV  : Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8001/lang.mp4
+12-26 04:41:21.332  2890  2890 I DiziTV  : Messung 1391 ms  (+549)  Video läuft in der Seite
+12-26 04:41:28.587  2890  2890 I DiziTV  : Test: MP4|1280x720|3 http://10.0.2.2:8001/lang.mp4
+12-26 04:41:28.588  2890  2890 I DiziTV  : Messung 0 ms  (+0)  Übergabe an ExoPlayer
+12-26 04:41:28.880  2890  2890 I DiziTV  : erstes Bild nach 293 ms
+12-26 04:41:28.931  2890  2890 I DiziTV  : Messung 344 ms  (+344)  Erstes Bild
+12-26 04:41:29.059  2890  2890 I DiziTV  : Messung 472 ms  (+128)  Player bereit
+12-26 04:41:29.060  2890  2890 I DiziTV  : bereit nach 472 ms, Laenge 160070
+12-26 04:41:33.166  2890  2890 I DiziTV  : Quelle gewaehlt: MP4|1280x720|3
+== schatten-2
+--------- beginning of main
+12-26 04:41:34.660  2890  2890 I DiziTV  : Messung 42 ms  (+42)  Seitenaufruf
+12-26 04:41:34.835  2890  2890 I DiziTV  : Messung 217 ms  (+175)  Seite antwortet
+12-26 04:41:34.856  2890  2890 I DiziTV  : Messung 238 ms  (+21)  Seitengerüst fertig
+12-26 04:41:34.882  2890  2890 I DiziTV  : Messung 264 ms  (+26)  Seite vollständig geladen
+12-26 04:41:35.383  2890  2890 I DiziTV  : Messung 765 ms  (+501)  Erster Player: Videoelement
+12-26 04:41:35.383  2890  2890 I DiziTV  : Messung 766 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:41:35.647  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-26 04:41:35.648  2890  2890 I DiziTV  : Messung 1030 ms  (+264)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:41:35.648  2890  2890 I DiziTV  : Messung 1031 ms  (+1)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, 56 Punkte
+12-26 04:41:35.648  2890  2890 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8001/lang.mp4
+12-26 04:41:35.649  2890  2890 I DiziTV  : Messung 1032 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:41:35.956  2890  2890 I DiziTV  : erstes Bild nach 1338 ms
+12-26 04:41:36.016  2890  2890 I DiziTV  : Messung 1343 ms  (+311)  Erstes Bild
+12-26 04:41:36.255  2890  2890 I DiziTV  : Messung 1637 ms  (+294)  Player bereit
+12-26 04:41:36.259  2890  2890 I DiziTV  : bereit nach 1642 ms, Laenge 160070
+== vorspann
+--------- beginning of main
+12-26 04:41:45.447  2890  2890 I DiziTV  : Messung 24 ms  (+24)  Seitenaufruf
+12-26 04:41:45.611  2890  2890 I DiziTV  : Messung 188 ms  (+164)  Seite antwortet
+12-26 04:41:45.624  2890  2890 I DiziTV  : Messung 202 ms  (+14)  Seitengerüst fertig
+12-26 04:41:45.639  2890  2890 I DiziTV  : Messung 216 ms  (+14)  Erster Player: Videoelement
+12-26 04:41:45.639  2890  2890 I DiziTV  : Messung 217 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:41:45.839  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 320x240 http://10.0.2.2:8001/kurz.mp4
+12-26 04:41:45.840  2890  2890 I DiziTV  : Messung 417 ms  (+200)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:41:45.976  2890  2890 I DiziTV  : Messung 554 ms  (+137)  Seite vollständig geladen
+12-26 04:41:46.022  2890  2890 I DiziTV  : Inhalt: MP4 320x240 Bild und Ton http://10.0.2.2:8001/kurz.mp4
+12-26 04:41:46.213  2890  2890 I DiziTV  : Messung 791 ms  (+237)  Video läuft in der Seite
+12-26 04:41:47.291  2890  2890 I DiziTV  : Messung 1869 ms  (+1078)  Seite wird durchsucht
+12-26 04:41:50.080  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-26 04:41:50.214  2890  2890 I DiziTV  : Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8001/lang.mp4
+12-26 04:41:53.987  2890  2890 I DiziTV  : Test: MP4|1280x720|3 http://10.0.2.2:8001/lang.mp4
+12-26 04:41:53.988  2890  2890 I DiziTV  : Messung 1 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:41:54.369  2890  2890 I DiziTV  : erstes Bild nach 382 ms
+12-26 04:41:54.403  2890  2890 I DiziTV  : Messung 416 ms  (+415)  Erstes Bild
+12-26 04:41:54.454  2890  2890 I DiziTV  : Messung 463 ms  (+47)  Player bereit
+12-26 04:41:54.454  2890  2890 I DiziTV  : bereit nach 467 ms, Laenge 160070
+12-26 04:41:58.856  2890  2890 I DiziTV  : Quelle gewaehlt: MP4|1280x720|3
+== vorspann-2
+--------- beginning of main
+12-26 04:42:00.404  2890  2890 I DiziTV  : Messung 26 ms  (+26)  Seitenaufruf
+12-26 04:42:00.583  2890  2890 I DiziTV  : Messung 205 ms  (+179)  Seite antwortet
+12-26 04:42:00.611  2890  2890 I DiziTV  : Messung 234 ms  (+29)  Seitengerüst fertig
+12-26 04:42:00.636  2890  2890 I DiziTV  : Messung 259 ms  (+25)  Erster Player: Videoelement
+12-26 04:42:00.637  2890  2890 I DiziTV  : Messung 259 ms  (+0)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:42:00.977  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 320x240 http://10.0.2.2:8001/kurz.mp4
+12-26 04:42:00.977  2890  2890 I DiziTV  : Messung 600 ms  (+341)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:42:00.978  2890  2890 I DiziTV  : Messung 600 ms  (+0)  Seite vollständig geladen
+12-26 04:42:01.174  2890  2890 I DiziTV  : Messung 797 ms  (+197)  Video läuft in der Seite
+12-26 04:42:02.150  2890  2890 I DiziTV  : Messung 1772 ms  (+975)  Seite wird durchsucht
+12-26 04:42:04.996  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-26 04:42:05.000  2890  2890 I DiziTV  : Messung 4622 ms  (+2850)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, 56 Punkte
+12-26 04:42:05.000  2890  2890 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8001/lang.mp4
+12-26 04:42:05.002  2890  2890 I DiziTV  : Messung 4624 ms  (+2)  Übergabe an ExoPlayer
+12-26 04:42:05.374  2890  2890 I DiziTV  : erstes Bild nach 4996 ms
+12-26 04:42:05.431  2890  2890 I DiziTV  : Messung 5053 ms  (+429)  Erstes Bild
+12-26 04:42:05.654  2890  2890 I DiziTV  : Messung 5277 ms  (+224)  Player bereit
+12-26 04:42:05.672  2890  2890 I DiziTV  : bereit nach 5295 ms, Laenge 160070
+== hintergrund
+--------- beginning of main
+12-26 04:42:14.578  2890  2890 I DiziTV  : Messung 22 ms  (+22)  Seitenaufruf
+12-26 04:42:14.680  2890  2890 I DiziTV  : Messung 123 ms  (+101)  Seite antwortet
+12-26 04:42:14.769  2890  2890 I DiziTV  : Messung 213 ms  (+90)  Seitengerüst fertig
+12-26 04:42:14.793  2890  2890 I DiziTV  : Messung 236 ms  (+23)  Erster Player: Videoelement
+12-26 04:42:14.793  2890  2890 I DiziTV  : Messung 237 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:42:14.972  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 320x240 http://10.0.2.2:8001/kurz.mp4
+12-26 04:42:14.973  2890  2890 I DiziTV  : Messung 416 ms  (+179)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:42:15.016  2890  2890 I DiziTV  : Messung 460 ms  (+44)  Seite vollständig geladen
+12-26 04:42:15.126  2890  2890 I DiziTV  : Inhalt: MP4 320x240 Bild und Ton http://10.0.2.2:8001/kurz.mp4
+12-26 04:42:15.385  2890  2890 I DiziTV  : Messung 829 ms  (+369)  Video läuft in der Seite
+12-26 04:42:16.350  2890  2890 I DiziTV  : Messung 1794 ms  (+965)  Seite wird durchsucht
+12-26 04:42:16.465  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-26 04:42:16.795  2890  2890 I DiziTV  : Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8001/lang.mp4
+12-26 04:42:23.331  2890  2890 I DiziTV  : Test: MP4|1280x720|3 http://10.0.2.2:8001/lang.mp4
+12-26 04:42:23.332  2890  2890 I DiziTV  : Messung 1 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:42:23.692  2890  2890 I DiziTV  : erstes Bild nach 361 ms
+12-26 04:42:23.747  2890  2890 I DiziTV  : Messung 416 ms  (+415)  Erstes Bild
+12-26 04:42:23.753  2890  2890 I DiziTV  : Messung 423 ms  (+7)  Player bereit
+12-26 04:42:23.754  2890  2890 I DiziTV  : bereit nach 424 ms, Laenge 160070
+12-26 04:42:27.933  2890  2890 I DiziTV  : Quelle gewaehlt: MP4|1280x720|3
+== hintergrund-2
+--------- beginning of main
+12-26 04:42:29.615  2890  2890 I DiziTV  : Messung 76 ms  (+76)  Seitenaufruf
+12-26 04:42:29.806  2890  2890 I DiziTV  : Messung 267 ms  (+191)  Seite antwortet
+12-26 04:42:29.822  2890  2890 I DiziTV  : Messung 283 ms  (+16)  Seitengerüst fertig
+12-26 04:42:29.849  2890  2890 I DiziTV  : Messung 309 ms  (+26)  Erster Player: Videoelement
+12-26 04:42:29.850  2890  2890 I DiziTV  : Messung 311 ms  (+2)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:42:29.882  2890  2890 I DiziTV  : Messung 342 ms  (+31)  Seite vollständig geladen
+12-26 04:42:29.904  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 320x240 http://10.0.2.2:8001/kurz.mp4
+12-26 04:42:29.905  2890  2890 I DiziTV  : Messung 365 ms  (+23)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:42:30.269  2890  2890 I DiziTV  : Messung 729 ms  (+364)  Video läuft in der Seite
+12-26 04:42:31.456  2890  2890 I DiziTV  : Messung 1917 ms  (+1188)  Seite wird durchsucht
+12-26 04:42:31.610  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-26 04:42:31.660  2890  2890 I DiziTV  : Messung 2121 ms  (+204)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, 56 Punkte
+12-26 04:42:31.661  2890  2890 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8001/lang.mp4
+12-26 04:42:31.675  2890  2890 I DiziTV  : Messung 2136 ms  (+15)  Übergabe an ExoPlayer
+12-26 04:42:32.090  2890  2890 I DiziTV  : erstes Bild nach 2551 ms
+12-26 04:42:32.090  2890  2890 I DiziTV  : Messung 2551 ms  (+415)  Erstes Bild
+12-26 04:42:32.314  2890  2890 I DiziTV  : Messung 2775 ms  (+224)  Player bereit
+12-26 04:42:32.315  2890  2890 I DiziTV  : bereit nach 2776 ms, Laenge 160070
+== origin
+--------- beginning of main
+12-26 04:42:41.539  2890  2890 I DiziTV  : Messung 9 ms  (+9)  Seitenaufruf
+12-26 04:42:41.649  2890  2890 I DiziTV  : Messung 119 ms  (+110)  Seitengerüst fertig
+12-26 04:42:41.653  2890  2890 I DiziTV  : Messung 123 ms  (+4)  Seite antwortet
+12-26 04:42:41.693  2890  2890 I DiziTV  : Messung 164 ms  (+41)  Seite vollständig geladen
+12-26 04:42:41.834  2890  2890 I DiziTV  : Messung 304 ms  (+140)  Erste Medienquelle: HLS, Netzwerk
+12-26 04:42:41.834  2890  2890 I DiziTV  : Quelle: HLS [Netzwerk]  http://10.0.2.2:8000/nurmitorigin/strom
+12-26 04:42:41.835  2890  2890 I DiziTV  : Messung 306 ms  (+2)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 04:42:41.894  2890  2890 I DiziTV  : Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8000/nurmitorigin/strom
+12-26 04:42:49.621  2890  2890 I DiziTV  : Test: HLS|1280x720|3 http://10.0.2.2:8000/nurmitorigin/strom
+12-26 04:42:49.623  2890  2890 I DiziTV  : Messung 1 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:42:49.781  2890  2890 I DiziTV  : Messung 160 ms  (+159)  Player bereit
+12-26 04:42:49.781  2890  2890 I DiziTV  : bereit nach 160 ms, Laenge 160069
+12-26 04:42:50.045  2890  2890 I DiziTV  : erstes Bild nach 424 ms
+12-26 04:42:50.046  2890  2890 I DiziTV  : Messung 424 ms  (+264)  Erstes Bild
+12-26 04:42:54.918  2890  2890 I DiziTV  : Quelle gewaehlt: HLS|1280x720|3
+== origin-2
+--------- beginning of main
+12-26 04:42:56.415  2890  2890 I DiziTV  : Messung 26 ms  (+26)  Seitenaufruf
+12-26 04:42:56.582  2890  2890 I DiziTV  : Messung 194 ms  (+168)  Seite antwortet
+12-26 04:42:56.612  2890  2890 I DiziTV  : Messung 224 ms  (+30)  Seitengerüst fertig
+12-26 04:42:56.629  2890  2890 I DiziTV  : Messung 240 ms  (+16)  Seite vollständig geladen
+12-26 04:42:56.636  2890  2890 I DiziTV  : Messung 248 ms  (+8)  Erste Medienquelle: HLS, Netzwerk
+12-26 04:42:56.636  2890  2890 I DiziTV  : Quelle: HLS [Netzwerk]  http://10.0.2.2:8000/nurmitorigin/strom
+12-26 04:42:56.637  2890  2890 I DiziTV  : Messung 248 ms  (+0)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 04:42:56.648  2890  2890 I DiziTV  : Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8000/nurmitorigin/strom
+12-26 04:42:56.648  2890  2890 I DiziTV  : Messung 260 ms  (+12)  Hauptvideo gewählt: HLS, Netzwerk, 31 Punkte
+12-26 04:42:56.648  2890  2890 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8000/nurmitorigin/strom
+12-26 04:42:56.650  2890  2890 I DiziTV  : Messung 261 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:42:57.018  2890  2890 I DiziTV  : erstes Bild nach 630 ms
+12-26 04:42:57.018  2890  2890 I DiziTV  : Messung 630 ms  (+369)  Erstes Bild
+12-26 04:42:57.161  2890  2890 I DiziTV  : Messung 773 ms  (+143)  Player bereit
+12-26 04:42:57.161  2890  2890 I DiziTV  : bereit nach 773 ms, Laenge 160069
+== referer
+--------- beginning of main
+12-26 04:43:06.012  2890  2890 I DiziTV  : Messung 15 ms  (+15)  Seitenaufruf
+12-26 04:43:06.160  2890  2890 I DiziTV  : Messung 163 ms  (+148)  Seite antwortet
+12-26 04:43:06.182  2890  2890 I DiziTV  : Messung 186 ms  (+23)  Seitengerüst fertig
+12-26 04:43:06.207  2890  2890 I DiziTV  : Messung 210 ms  (+24)  Erste Medienquelle: HLS, Quelltext
+12-26 04:43:06.210  2890  2890 I DiziTV  : Messung 213 ms  (+3)  Quelle geprüft in 2 ms: HLS ok
+12-26 04:43:06.210  2890  2890 I DiziTV  : Quelle: HLS [Quelltext]  http://10.0.2.2:8001/refliste/x.m3u8
+12-26 04:43:06.438  2890  2890 I DiziTV  : Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8001/refliste/x.m3u8
+12-26 04:43:06.438  2890  2890 I DiziTV  : Messung 442 ms  (+229)  Seite vollständig geladen
+12-26 04:43:14.097  2890  2890 I DiziTV  : Test: HLS|1280x720|3 http://10.0.2.2:8001/refliste/x.m3u8
+12-26 04:43:14.098  2890  2890 I DiziTV  : Messung 1 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:43:14.402  2890  2890 I DiziTV  : erstes Bild nach 306 ms
+12-26 04:43:14.406  2890  2890 I DiziTV  : Messung 308 ms  (+307)  Erstes Bild
+12-26 04:43:14.482  2890  2890 I DiziTV  : Messung 386 ms  (+78)  Player bereit
+12-26 04:43:14.482  2890  2890 I DiziTV  : bereit nach 386 ms, Laenge 160069
+12-26 04:43:18.926  2890  2890 I DiziTV  : Quelle gewaehlt: HLS|1280x720|3
+== referer-2
+--------- beginning of main
+12-26 04:43:20.475  2890  2890 I DiziTV  : Messung 15 ms  (+15)  Seitenaufruf
+12-26 04:43:20.626  2890  2890 I DiziTV  : Messung 166 ms  (+151)  Seite antwortet
+12-26 04:43:20.668  2890  2890 I DiziTV  : Messung 208 ms  (+42)  Seitengerüst fertig
+12-26 04:43:20.687  2890  2890 I DiziTV  : Messung 226 ms  (+18)  Erste Medienquelle: HLS, Quelltext
+12-26 04:43:20.692  2890  2890 I DiziTV  : Messung 232 ms  (+6)  Quelle geprüft in 5 ms: HLS ok
+12-26 04:43:20.692  2890  2890 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8001/refliste/x.m3u8
+12-26 04:43:20.697  2890  2890 I DiziTV  : Messung 237 ms  (+5)  Seite vollständig geladen
+12-26 04:43:20.835  2890  2890 I DiziTV  : Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8001/refliste/x.m3u8
+12-26 04:43:20.835  2890  2890 I DiziTV  : Messung 375 ms  (+138)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 26 Punkte
+12-26 04:43:20.835  2890  2890 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8001/refliste/x.m3u8
+12-26 04:43:20.839  2890  2890 I DiziTV  : Messung 379 ms  (+4)  Übergabe an ExoPlayer
+12-26 04:43:21.107  2890  2890 I DiziTV  : erstes Bild nach 646 ms
+12-26 04:43:21.107  2890  2890 I DiziTV  : Messung 647 ms  (+268)  Erstes Bild
+12-26 04:43:21.255  2890  2890 I DiziTV  : Messung 795 ms  (+148)  Player bereit
+12-26 04:43:21.256  2890  2890 I DiziTV  : bereit nach 795 ms, Laenge 160069
+== nurseite
+--------- beginning of main
+12-26 04:43:30.585  2890  2890 I DiziTV  : Messung 24 ms  (+24)  Seitenaufruf
+12-26 04:43:30.670  2890  2890 I DiziTV  : Messung 109 ms  (+85)  Seite antwortet
+12-26 04:43:30.785  2890  2890 I DiziTV  : Messung 224 ms  (+115)  Seitengerüst fertig
+12-26 04:43:30.811  2890  2890 I DiziTV  : Messung 249 ms  (+25)  Erster Player: Videoelement
+12-26 04:43:30.998  2890  2890 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/3d73303d-b577-499b-aa63-849e31d0e682
+12-26 04:43:30.999  2890  2890 I DiziTV  : Messung 438 ms  (+189)  Seite vollständig geladen
+12-26 04:43:31.050  2890  2890 I DiziTV  : Messung 488 ms  (+50)  Berührung auf den Player
+12-26 04:43:31.839  2890  2890 I DiziTV  : Messung 1278 ms  (+790)  Berührung auf den Player
+12-26 04:43:31.841  2890  2890 I DiziTV  : Messung 1280 ms  (+2)  Video läuft in der Seite
+12-26 04:43:32.090  2890  2890 I DiziTV  : Messung 1528 ms  (+248)  Berührung auf den Player
+12-26 04:44:12.205  2890  2890 I DiziTV  : Messung 41643 ms  (+40115)  Berührung auf den Player
+12-26 04:44:22.167  2890  2890 I DiziTV  : Test: Webseiten-Player||3 seite:
+12-26 04:44:22.190  2890  2890 I DiziTV  : Messung 22 ms  (+22)  Player bereit
+12-26 04:44:22.190  2890  2890 I DiziTV  : bereit nach 22 ms, Laenge 40007
+12-26 04:44:22.190  2890  2890 I DiziTV  : erstes Bild nach 23 ms
+12-26 04:44:22.190  2890  2890 I DiziTV  : Messung 23 ms  (+1)  Erstes Bild
+12-26 04:44:27.235  2890  2890 I DiziTV  : Quelle gewaehlt: Webseiten-Player||3
+== nurseite-2
+--------- beginning of main
+12-26 04:44:28.958  2890  2890 I DiziTV  : Messung 72 ms  (+72)  Seitenaufruf
+12-26 04:44:29.051  2890  2890 I DiziTV  : Messung 164 ms  (+92)  Seite antwortet
+12-26 04:44:29.145  2890  2890 I DiziTV  : Messung 259 ms  (+95)  Seitengerüst fertig
+12-26 04:44:29.321  2890  2890 I DiziTV  : Messung 434 ms  (+175)  Erster Player: Videoelement
+12-26 04:44:29.375  2890  2890 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/bf0242b4-e92a-4340-a133-d30f8ae0d34d
+12-26 04:44:29.376  2890  2890 I DiziTV  : Messung 489 ms  (+55)  Seite vollständig geladen
+12-26 04:44:29.439  2890  2890 I DiziTV  : Messung 552 ms  (+63)  Berührung auf den Player
+12-26 04:44:30.071  2890  2890 I DiziTV  : Messung 1185 ms  (+633)  Berührung auf den Player
+12-26 04:44:30.239  2890  2890 I DiziTV  : Messung 1353 ms  (+168)  Video läuft in der Seite
+12-26 04:44:30.240  2890  2890 I DiziTV  : Messung 1353 ms  (+0)  Player der Webseite übernimmt
+12-26 04:44:30.240  2890  2890 I DiziTV  : Webseiten-Player: S1 F2
+12-26 04:44:30.411  2890  2890 I DiziTV  : Messung 1524 ms  (+171)  Player bereit
+12-26 04:44:30.411  2890  2890 I DiziTV  : bereit nach 1525 ms, Laenge 40007
+12-26 04:44:30.412  2890  2890 I DiziTV  : erstes Bild nach 1525 ms
+12-26 04:44:30.412  2890  2890 I DiziTV  : Messung 1525 ms  (+1)  Erstes Bild
+== einmal
+--------- beginning of main
+12-26 04:44:50.505  2890  2890 I DiziTV  : Test: Webseiten-Player||3 seite:
+12-26 04:44:50.547  2890  2890 I DiziTV  : Messung 43 ms  (+43)  Player bereit
+12-26 04:44:50.547  2890  2890 I DiziTV  : bereit nach 43 ms, Laenge 40007
+12-26 04:44:50.548  2890  2890 I DiziTV  : erstes Bild nach 43 ms
+12-26 04:44:50.548  2890  2890 I DiziTV  : Messung 43 ms  (+0)  Erstes Bild
+12-26 04:44:57.119  2890  2890 I DiziTV  : Quelle gewaehlt: Webseiten-Player||3
+== einmal-2
+--------- beginning of main
+12-26 04:44:58.724  2890  2890 I DiziTV  : Messung 90 ms  (+90)  Seitenaufruf
+12-26 04:44:58.860  2890  2890 I DiziTV  : Messung 226 ms  (+136)  Seitengerüst fertig
+12-26 04:44:58.868  2890  2890 I DiziTV  : Messung 234 ms  (+8)  Seite antwortet
+12-26 04:44:58.934  2890  2890 I DiziTV  : Messung 299 ms  (+65)  Erste Medienquelle: HLS, Quelltext
+12-26 04:44:58.938  2890  2890 I DiziTV  : Messung 303 ms  (+4)  Seite vollständig geladen
+12-26 04:44:58.939  2890  2890 I DiziTV  : Messung 305 ms  (+2)  Quelle geprüft in 2 ms: Nicht mehr vorhanden (HTTP 404)
+12-26 04:44:58.940  2890  2890 I DiziTV  : Quelle nicht nutzbar: Nicht mehr vorhanden (HTTP 404) [Quelltext] http://10.0.2.2:8001/x.m3u8
+12-26 04:44:59.075  2890  2890 I DiziTV  : Messung 441 ms  (+136)  Erster Player: Videoelement
+12-26 04:44:59.076  2890  2890 I DiziTV  : Quelle: HLS [Netzwerk]  http://10.0.2.2:8001/einmal/0.7007081300507283/x.m3u8
+12-26 04:44:59.076  2890  2890 I DiziTV  : Messung 442 ms  (+1)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-26 04:44:59.090  2890  2890 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/94a9da0e-ca65-4ae4-bb11-a7a1293fdb69
+12-26 04:44:59.675  2890  2890 I DiziTV  : Messung 1040 ms  (+598)  Video läuft in der Seite
+12-26 04:44:59.725  2890  2890 I DiziTV  : Messung 1090 ms  (+50)  Player der Webseite übernimmt
+12-26 04:44:59.725  2890  2890 I DiziTV  : Webseiten-Player: S1 F2
+12-26 04:45:00.130  2890  2890 I DiziTV  : Messung 1496 ms  (+406)  Player bereit
+12-26 04:45:00.131  2890  2890 I DiziTV  : bereit nach 1496 ms, Laenge 40007
+12-26 04:45:00.132  2890  2890 I DiziTV  : erstes Bild nach 1497 ms
+12-26 04:45:00.132  2890  2890 I DiziTV  : Messung 1497 ms  (+1)  Erstes Bild
+== stumm
+--------- beginning of main
+12-26 04:45:26.108  2890  2890 I DiziTV  : Test: Webseiten-Player||3 seite:
+12-26 04:45:26.128  2890  2890 I DiziTV  : Messung 21 ms  (+21)  Player bereit
+12-26 04:45:26.128  2890  2890 I DiziTV  : bereit nach 21 ms, Laenge 40007
+12-26 04:45:26.405  2890  2890 I DiziTV  : erstes Bild nach 297 ms
+12-26 04:45:26.405  2890  2890 I DiziTV  : Messung 298 ms  (+277)  Erstes Bild
+12-26 04:45:32.093  2890  2890 I DiziTV  : Quelle gewaehlt: Webseiten-Player||3
+== stumm-2
+--------- beginning of main
+12-26 04:45:33.664  2890  2890 I DiziTV  : Messung 32 ms  (+32)  Seitenaufruf
+12-26 04:45:33.834  2890  2890 I DiziTV  : Messung 201 ms  (+169)  Seite antwortet
+12-26 04:45:33.863  2890  2890 I DiziTV  : Messung 231 ms  (+30)  Seitengerüst fertig
+12-26 04:45:33.893  2890  2890 I DiziTV  : Messung 261 ms  (+30)  Erste Medienquelle: HLS, Quelltext
+12-26 04:45:34.040  2890  2890 I DiziTV  : Messung 408 ms  (+147)  Quelle geprüft in 143 ms: HLS ok
+12-26 04:45:34.040  2890  2890 I DiziTV  : Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8001/stummliste/x.m3u8
+12-26 04:45:34.084  2890  2890 I DiziTV  : Messung 452 ms  (+44)  Erster Player: Videoelement
+12-26 04:45:34.090  2890  2890 I DiziTV  : Messung 458 ms  (+6)  Seite vollständig geladen
+12-26 04:45:34.121  2890  2890 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/68ba951a-582c-4789-87cf-17e0835f0c93
+12-26 04:45:34.872  2890  2890 I DiziTV  : Messung 1240 ms  (+782)  Video läuft in der Seite
+12-26 04:45:34.874  2890  2890 I DiziTV  : Messung 1241 ms  (+1)  Player der Webseite übernimmt
+12-26 04:45:34.874  2890  2890 I DiziTV  : Webseiten-Player: S1 F2
+12-26 04:45:35.057  2890  2890 I DiziTV  : Messung 1425 ms  (+184)  Player bereit
+12-26 04:45:35.057  2890  2890 I DiziTV  : bereit nach 1425 ms, Laenge 40007
+12-26 04:45:35.058  2890  2890 I DiziTV  : erstes Bild nach 1425 ms
+12-26 04:45:35.058  2890  2890 I DiziTV  : Messung 1425 ms  (+0)  Erstes Bild
+== werbungdann
+--------- beginning of main
+12-26 04:45:44.846  2890  2890 I DiziTV  : Messung 13 ms  (+13)  Seitenaufruf
+12-26 04:45:45.059  2890  2890 I DiziTV  : Messung 225 ms  (+212)  Seite antwortet
+12-26 04:45:45.068  2890  2890 I DiziTV  : Messung 235 ms  (+10)  Seitengerüst fertig
+12-26 04:45:45.081  2890  2890 I DiziTV  : Messung 247 ms  (+12)  Erster Player: Videoelement
+12-26 04:45:45.081  2890  2890 I DiziTV  : Messung 248 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:45:45.292  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 640x360 http://10.0.2.2:8001/zehn.mp4
+12-26 04:45:45.293  2890  2890 I DiziTV  : Messung 460 ms  (+212)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:45:45.477  2890  2890 I DiziTV  : Messung 644 ms  (+184)  Seite vollständig geladen
+12-26 04:45:45.522  2890  2890 I DiziTV  : Inhalt: MP4 640x360 Bild und Ton http://10.0.2.2:8001/zehn.mp4
+12-26 04:45:45.669  2890  2890 I DiziTV  : Messung 836 ms  (+192)  Video läuft in der Seite
+12-26 04:45:46.660  2890  2890 I DiziTV  : Messung 1827 ms  (+991)  Seite wird durchsucht
+12-26 04:45:56.250  2890  2890 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/0a8ee810-1d47-4541-b875-b0987e0b6a14
+12-26 04:46:02.230  2890  2890 I DiziTV  : Test: MP4|640x360|3 http://10.0.2.2:8001/zehn.mp4
+12-26 04:46:02.230  2890  2890 I DiziTV  : Messung 1 ms  (+1)  Übergabe an ExoPlayer
+12-26 04:46:02.556  2890  2890 I DiziTV  : erstes Bild nach 326 ms
+12-26 04:46:02.556  2890  2890 I DiziTV  : Messung 327 ms  (+326)  Erstes Bild
+12-26 04:46:02.616  2890  2890 I DiziTV  : Messung 387 ms  (+60)  Player bereit
+12-26 04:46:02.617  2890  2890 I DiziTV  : bereit nach 387 ms, Laenge 10000
+12-26 04:46:06.877  2890  2890 I DiziTV  : Quelle gewaehlt: MP4|640x360|3
+== werbungdann-2
+--------- beginning of main
+12-26 04:46:08.331  2890  2890 I DiziTV  : Messung 18 ms  (+18)  Seitenaufruf
+12-26 04:46:08.483  2890  2890 I DiziTV  : Messung 170 ms  (+152)  Seite antwortet
+12-26 04:46:08.512  2890  2890 I DiziTV  : Messung 198 ms  (+28)  Seitengerüst fertig
+12-26 04:46:08.548  2890  2890 I DiziTV  : Messung 234 ms  (+36)  Erster Player: Videoelement
+12-26 04:46:08.549  2890  2890 I DiziTV  : Messung 235 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-26 04:46:08.774  2890  2890 I DiziTV  : Messung 460 ms  (+225)  Seite vollständig geladen
+12-26 04:46:08.926  2890  2890 I DiziTV  : Quelle: MP4 [Videoelement im iFrame, Netzwerk] 640x360 http://10.0.2.2:8001/zehn.mp4
+12-26 04:46:08.927  2890  2890 I DiziTV  : Messung 613 ms  (+153)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-26 04:46:09.127  2890  2890 I DiziTV  : Messung 813 ms  (+200)  Video läuft in der Seite
+12-26 04:46:19.691  2890  2890 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/96d15976-058f-424b-a8ea-45d39231bf42
+12-26 04:46:24.661  2890  2890 I DiziTV  : Messung 16347 ms  (+15534)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, -25 Punkte
+12-26 04:46:24.661  2890  2890 I DiziTV  : Folgenquelle: S1 F2 http://10.0.2.2:8001/zehn.mp4
+12-26 04:46:24.665  2890  2890 I DiziTV  : Messung 16351 ms  (+4)  Übergabe an ExoPlayer
+12-26 04:46:24.961  2890  2890 I DiziTV  : erstes Bild nach 16648 ms
+12-26 04:46:24.961  2890  2890 I DiziTV  : Messung 16648 ms  (+297)  Erstes Bild
+12-26 04:46:25.369  2890  2890 I DiziTV  : Messung 17056 ms  (+408)  Player bereit
+12-26 04:46:25.370  2890  2890 I DiziTV  : bereit nach 17057 ms, Laenge 10000

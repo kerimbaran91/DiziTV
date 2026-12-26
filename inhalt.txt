@@ -1,0 +1,4 @@
+12-26 04:36:24.933  2890  2890 I DiziTV  : Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=1
+12-26 04:36:24.956  2890  2890 I DiziTV  : Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=1
+12-26 04:36:25.005  2890  2890 I DiziTV  : Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=1
+12-26 04:36:25.038  2890  2890 I DiziTV  : Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8000/w/ganz.m3u8?f=1
