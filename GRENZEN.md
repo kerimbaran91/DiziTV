@@ -91,6 +91,13 @@ Auf Wunsch des Nutzers. Schalter in der Quellenliste, dazu „Ohne Werbeblocker 
 - Gemerkt je Serie oder Einzelvideo, bei Katalogvideos gemeinsam.
 - Im Player der Webseite über CSS am Videoelement; Seiten mit eigenen Regeln können das verhindern.
 
+## Intro überspringen (seit 2.9)
+
+- Feste Zeit je Serie, keine Erkennung. Ein anders langes Intro oder eine Zusammenfassung davor verschiebt die Stelle.
+- Ohne Haken erscheint der Knopf 15 Sekunden lang und nach jeder Taste wieder, bis die Zeit erreicht ist. Solange er da ist, springt OK, statt anzuhalten.
+- Mit Haken startet jede Folge ab dieser Zeit; eine spätere gemerkte Stelle geht vor.
+- Ist eine Folge kürzer als die Zeit, startet sie von vorne. Livestreams und Videos ohne Spulen haben keinen Knopf.
+
 ## Technische Grenzen
 
 - **DRM** (Widevine, PlayReady, FairPlay): Die Quelle wird angezeigt, aber nicht abgespielt.

@@ -1,0 +1,59 @@
+package com.kerim.dizitv;
+import android.app.Dialog; import android.graphics.drawable.*; import android.os.SystemClock; import android.view.*; import android.widget.*;
+/** Intro ueberspringen: Zeit je Serie, Fenster zum Einstellen und Knopf unten rechts im Player. Nur bei Serien. */
+class Intro {
+  // ---------------- Knopf im Player ----------------
+  private final Player p; final TextView knopf; private long bis; private boolean hell = true;
+  /** Diese Folge wurde gleich hinter dem Intro gestartet. */ boolean gesprungen;
+  Intro(Player pl) {
+    p = pl; knopf = Ui.tv(p.act, "Intro \u00fcberspringen", 17, 0xFF101417, true, 1); knopf.setPadding(Ui.dp(22), Ui.dp(12), Ui.dp(22), Ui.dp(12)); knopf.setFocusable(false); knopf.setVisibility(View.GONE); farbe(true); knopf.setOnClickListener(v -> weiter());
+    FrameLayout.LayoutParams l = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.RIGHT); l.setMargins(0, 0, Ui.dp(40), Ui.dp(40)); p.addView(knopf, l);
+  }
+  private boolean an() { return p.s.intro > 0 && !p.s.introDirekt && !p.s.video(); }
+  /** Startstelle einer Folge: mit Haken nie vor dem Ende des Intros. */
+  int ab(int ms) { bis = 0; gesprungen = p.s.introDirekt && p.s.intro > 0 && !p.s.video() && ms < p.s.intro; knopf.setVisibility(View.GONE); if (gesprungen) android.util.Log.i("DiziTV", "Intro direkt uebersprungen: ab " + p.s.intro); return gesprungen ? p.s.intro : ms; }
+  /** Folge ist kuerzer als die eingestellte Zeit: ganz normal von vorne. */
+  boolean zuKurz() { if (!gesprungen || p.video == null) return false; int d = p.video.getDuration(); if (d <= 0 || d > p.s.intro + 1000) return false; gesprungen = false; p.startAt = 0; android.util.Log.i("DiziTV", "Intro-Zeit laenger als die Folge: von vorne"); p.seek(0); p.video.start(); return true; }
+  /** Knopf fuer eine Weile zeigen (bei Beginn und nach jeder Taste). */
+  void zeigen(int ms) { if (!an()) return; bis = Math.max(bis, SystemClock.elapsedRealtime() + ms); p.h.removeCallbacks(takt); takt.run(); }
+  private final Runnable takt = new Runnable() { public void run() { boolean da = moeglich() && SystemClock.elapsedRealtime() < bis; if (da != sichtbar()) { knopf.setVisibility(da ? View.VISIBLE : View.GONE); android.util.Log.i("DiziTV", "Intro-Knopf " + (da ? "da" : "weg")); } if (da) { lage(); if (hell == p.inButtons()) farbe(!hell); } if (!p.closed && (da || SystemClock.elapsedRealtime() < bis)) p.h.postDelayed(this, 250); } };
+  private boolean moeglich() { return an() && !p.closed && !p.test && p.video != null && p.prepared && p.picAt > 0 && p.wanted < 0 && p.video.isPlaying() && p.video.canSeek() && !p.video.isLive() && p.video.getDuration() > p.s.intro + 1000 && p.video.getCurrentPosition() < p.s.intro - 1000; }
+  boolean sichtbar() { return knopf.getVisibility() == View.VISIBLE; }
+  /** Ueber der Leiste, solange sie da ist. Weiss = OK springt, dunkel = OK gehoert gerade der Leiste. */
+  private void lage() { knopf.setTranslationY(p.over.getVisibility() == View.VISIBLE ? -Math.max(0, p.over.getHeight() - Ui.dp(78)) : 0); }
+  private void farbe(boolean h) { hell = h; knopf.setBackground(Ui.round(h ? Ui.FOCUS : 0xE0333639, 8)); knopf.setTextColor(h ? 0xFF101417 : Ui.TXT); }
+  /** true = gesprungen */
+  boolean weiter() { if (!sichtbar() || !moeglich()) return false; bis = 0; knopf.setVisibility(View.GONE); android.util.Log.i("DiziTV", "Intro uebersprungen: " + p.video.getCurrentPosition() + " -> " + p.s.intro); p.seek(p.s.intro); p.save(false); p.overlay(false); return true; }
+  void stop() { p.h.removeCallbacks(takt); bis = 0; knopf.setVisibility(View.GONE); }
+
+  // ---------------- Einstellung auf der Serienseite ----------------
+  static String text(Series s) { return s.intro <= 0 ? "Intro" : (s.introDirekt ? "Intro direkt \u00fcberspringen  \u00b7  " : "Intro  \u00b7  ") + Ui.time(s.intro); }
+  static void fenster(MainActivity a, Series s, Runnable fertig) {
+    final Dialog d = new Dialog(a, android.R.style.Theme_Material_NoActionBar); d.requestWindowFeature(Window.FEATURE_NO_TITLE); ScrollView sv = new ScrollView(a); sv.setFocusable(false); sv.setBackground(Ui.round(Ui.PANEL, 12)); sv.setClipToOutline(true); LinearLayout b = Ui.box(a, true); b.setPadding(Ui.dp(22), Ui.dp(18), Ui.dp(22), Ui.dp(18)); sv.addView(b);
+    b.addView(Ui.tv(a, "Intro \u00fcberspringen", 20, Ui.TXT, true, 1)); TextView m = Ui.tv(a, "Wann beginnt die Folge nach dem Intro? Gilt f\u00fcr alle Folgen von " + s.name + ".", 14, Ui.MUT, false, 0); m.setPadding(0, Ui.dp(4), 0, Ui.dp(12)); b.addView(m);
+    final int[] v = {s.intro / 60000, s.intro / 1000 % 60}; final boolean[] direkt = {s.introDirekt};
+    View erste = zeile(a, b, "Minuten", v, 0); zeile(a, b, "Sekunden", v, 1);
+    LinearLayout h = reihe(a); final TextView box = Ui.tv(a, direkt[0] ? "\u2713" : "", 16, Ui.TXT, true, 1); box.setGravity(Gravity.CENTER); box.setIncludeFontPadding(false); GradientDrawable rand = Ui.round(0, 4); rand.setStroke(Ui.dp(2), 0xFF8A8D90); box.setBackground(rand); box.setTextColor(Ui.col(Ui.TXT, false)); box.setDuplicateParentStateEnabled(true); h.addView(box, Ui.lp(Ui.dp(24), Ui.dp(24), 0, 0, 0, 12, 0)); h.addView(schrift(a, "Direkt \u00fcberspringen"), new LinearLayout.LayoutParams(0, -2, 1)); h.setContentDescription("Direkt \u00fcberspringen " + (direkt[0] ? "an" : "aus"));
+    h.setOnClickListener(x -> { direkt[0] = !direkt[0]; box.setText(direkt[0] ? "\u2713" : ""); h.setContentDescription("Direkt \u00fcberspringen " + (direkt[0] ? "an" : "aus")); }); b.addView(h, Ui.lp(-1, -2, 0, 0, 0, 0, 14));
+    LinearLayout k = Ui.box(a, false); TextView ok = Ui.button(a, "Speichern", x -> { d.dismiss(); setze(a, s, (v[0] * 60 + v[1]) * 1000, direkt[0]); fertig.run(); }); ok.setGravity(Gravity.CENTER); k.addView(ok, Ui.lp(0, -2, 1, 0, 0, 0, 0));
+    if (s.intro > 0) { TextView weg = Ui.button(a, "L\u00f6schen", x -> { d.dismiss(); setze(a, s, 0, false); fertig.run(); }); weg.setGravity(Gravity.CENTER); k.addView(weg, Ui.lp(0, -2, 1, 10, 0, 0, 0)); } b.addView(k, -1, -2);
+    d.setContentView(sv); d.setCanceledOnTouchOutside(true); Window w = d.getWindow(); w.setBackgroundDrawable(new ColorDrawable(0)); w.setGravity(Gravity.CENTER); w.setLayout(Math.min(Ui.dp(400), a.getResources().getDisplayMetrics().widthPixels - Ui.dp(32)), -2); w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND | WindowManager.LayoutParams.FLAG_FULLSCREEN); w.setDimAmount(0.6f); d.show(); erste.requestFocus();
+  }
+  private static void setze(MainActivity a, Series s, int ms, boolean direkt) { s.intro = ms; s.introDirekt = ms > 0 && direkt; a.store.save(); android.util.Log.i("DiziTV", "Intro " + s.name + ": " + ms + (s.introDirekt ? " direkt" : "")); a.toast(ms > 0 ? "Gespeichert: " + Ui.time(ms) : "Kein Intro eingestellt"); }
+  private static LinearLayout reihe(MainActivity a) { LinearLayout z = Ui.box(a, false); z.setGravity(Gravity.CENTER_VERTICAL); z.setBackground(Ui.bg(Ui.PANEL2, Ui.PANEL2, 6)); z.setPadding(Ui.dp(14), 0, Ui.dp(8), 0); z.setMinimumHeight(Ui.dp(46)); z.setFocusable(true); z.setClickable(true); Player.setDefaultHighlight(z); return z; }
+  private static TextView schrift(MainActivity a, String t) { TextView x = Ui.tv(a, t, 16, Ui.TXT, false, 1); x.setTextColor(Ui.col(Ui.TXT, false)); x.setDuplicateParentStateEnabled(true); return x; }
+  /** Fernbedienung: links/rechts aendert, gedrueckt halten geht schneller, OK geht weiter. Handy: Pfeile antippen oder halten. */
+  private static View zeile(MainActivity a, LinearLayout b, String name, int[] v, int i) {
+    LinearLayout z = reihe(a); z.addView(schrift(a, name), new LinearLayout.LayoutParams(0, -2, 1)); TextView l = pfeil(a, "\u2212"), w = schrift(a, ""), r = pfeil(a, "+"); w.setGravity(Gravity.CENTER); w.setTextSize(20); w.setTypeface(android.graphics.Typeface.DEFAULT_BOLD); z.addView(l, Ui.dp(48), Ui.dp(46)); z.addView(w, Ui.dp(54), -2); z.addView(r, Ui.dp(48), Ui.dp(46));
+    final Runnable zeig = () -> { w.setText(i == 0 ? "" + v[0] : (v[1] < 10 ? "0" : "") + v[1]); z.setContentDescription(name + " " + v[i]); }; zeig.run();
+    z.setOnKeyListener((x, k, e) -> { if (k != KeyEvent.KEYCODE_DPAD_LEFT && k != KeyEvent.KEYCODE_DPAD_RIGHT) return false; if (e.getAction() == KeyEvent.ACTION_DOWN) { dreh(v, i, k == KeyEvent.KEYCODE_DPAD_LEFT ? -1 : 1, e.getRepeatCount()); zeig.run(); } return true; });
+    z.setOnClickListener(x -> { View n = x.focusSearch(View.FOCUS_DOWN); if (n != null) n.requestFocus(); }); halten(l, v, i, -1, zeig); halten(r, v, i, 1, zeig); b.addView(z, Ui.lp(-1, -2, 0, 0, 0, 0, 8)); return z;
+  }
+  private static TextView pfeil(MainActivity a, String t) { TextView x = schrift(a, t); x.setTextSize(22); x.setGravity(Gravity.CENTER); return x; }
+  private static void halten(TextView t, int[] v, int i, int dir, Runnable zeig) {
+    final int[] n = {0}; final Runnable lauf = new Runnable() { public void run() { dreh(v, i, dir, n[0]++); zeig.run(); t.postDelayed(this, n[0] == 1 ? 450 : 110); } };
+    t.setOnTouchListener((x, e) -> { int q = e.getActionMasked(); if (q == MotionEvent.ACTION_DOWN) { n[0] = 0; t.getParent().requestDisallowInterceptTouchEvent(true); lauf.run(); } else if (q == MotionEvent.ACTION_UP || q == MotionEvent.ACTION_CANCEL) t.removeCallbacks(lauf); return true; });
+  }
+  /** Minuten 0 bis 59, Sekunden laufen im Kreis. Nach kurzem Halten geht es bei Sekunden in Fuenferschritten. */
+  static void dreh(int[] v, int i, int dir, int rep) { if (i == 0) { v[0] = Math.max(0, Math.min(59, v[0] + dir)); return; } if (rep < 4) v[1] = (v[1] + dir + 60) % 60; else v[1] = ((dir > 0 ? v[1] / 5 + 1 : (v[1] + 4) / 5 - 1) * 5 + 60) % 60; }
+}
