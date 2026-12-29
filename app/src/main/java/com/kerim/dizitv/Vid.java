@@ -10,7 +10,7 @@ import java.util.*;
   long silent() { return android.os.SystemClock.elapsedRealtime() - moved; }
   private final ExoPlayer p; private final PlayerView view; private Cb cb; private boolean ready;
   Vid(Context c, String url, int kind, Map<String,String> headers, int startMs, boolean site, final int need, String au, int akind, Map<String,String> ahead, String cap, IntroScan hoerer, Cb callback) {
-    super(c); web = site; cb = callback; setFocusable(false);
+    super(c); web = site; cb = callback; setFocusable(false); if (hoerer != null) { boolean g = au.length() > 0; tonUrl = g ? au : url; tonArt = g ? akind : kind; tonKopf = new HashMap<String,String>(g ? ahead : headers); }
     view = new PlayerView(c); view.setUseController(false); view.setShutterBackgroundColor(0xFF000000); view.setFocusable(false); view.setClickable(false); view.setDescendantFocusability(FOCUS_BLOCK_DESCENDANTS); addView(view, -1, -1);
     Map<String,String> h = new HashMap<String,String>(headers); String ua = h.remove("User-Agent");
     TransferListener flow = new TransferListener() { public void onTransferInitializing(DataSource s, DataSpec d, boolean n) { } public void onTransferStart(DataSource s, DataSpec d, boolean n) { moved = android.os.SystemClock.elapsedRealtime(); } public void onBytesTransferred(DataSource s, DataSpec d, boolean n, int b) { moved = android.os.SystemClock.elapsedRealtime(); } public void onTransferEnd(DataSource s, DataSpec d, boolean n) { } };
@@ -36,6 +36,7 @@ import java.util.*;
     MediaItem.Builder b = new MediaItem.Builder().setUri(Uri.parse(url)); if (kind == Probe.HLS) b.setMimeType(MimeTypes.APPLICATION_M3U8); else if (kind == Probe.DASH) b.setMimeType(MimeTypes.APPLICATION_MPD); if (startMs > 0) p.setMediaItem(b.build(), startMs); else p.setMediaItem(b.build());     if (au.length() > 0) { // Bild und Ton kommen getrennt: zusammen abspielen
       Map<String,String> ah = new HashMap<String,String>(ahead); String aa = ah.remove("User-Agent"); DefaultHttpDataSource.Factory h2 = new DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setConnectTimeoutMs(8000).setReadTimeoutMs(15000).setDefaultRequestProperties(ah).setTransferListener(flow); if (aa != null) h2.setUserAgent(aa);
       androidx.media3.exoplayer.source.MediaSource v2 = msf.createMediaSource(b.build()), a2 = new DefaultMediaSourceFactory(cookies(h2)).createMediaSource(item(au, akind)); androidx.media3.exoplayer.source.MediaSource m = new androidx.media3.exoplayer.source.MergingMediaSource(true, true, v2, a2); if (startMs > 0) p.setMediaSource(m, startMs); else p.setMediaSource(m); }
+    if (hoerer != null) p.addAnalyticsListener(new androidx.media3.exoplayer.analytics.AnalyticsListener() { @Override public void onDroppedVideoFrames(EventTime e, int n, long ms) { android.util.Log.i("DiziTV", "Ausgelassene Bilder: " + n + " in " + ms + " ms"); } });
     p.setPlayWhenReady(true); p.prepare();
   }
   /** Cookies je Adresse, wie im Browser. */
@@ -59,6 +60,8 @@ import java.util.*;
     if (best != null) p.setTrackSelectionParameters(b.clearVideoSizeConstraints().setOverrideForType(new TrackSelectionOverride(best, at)).build());
   }
   @Override String size() { VideoSize v = p.getVideoSize(); return v.width > 0 ? v.width + "x" + v.height : ""; }
+  /** Nur beim Intro-Scan: Tonquelle zum Vorauslauschen. */ String tonUrl; int tonArt; Map<String,String> tonKopf;
+  long puffer() { return p.getTotalBufferedDuration(); } boolean laedt() { return p.getPlaybackState() == androidx.media3.common.Player.STATE_BUFFERING; }
   int tracks() { Tracks t = p.getCurrentTracks(); return (t.isTypeSelected(C.TRACK_TYPE_VIDEO) ? 1 : 0) | (t.isTypeSelected(C.TRACK_TYPE_AUDIO) ? 2 : 0); }
   private static String code(Throwable e) { for (Throwable t = e; t != null; t = t.getCause()) if (t instanceof HttpDataSource.InvalidResponseCodeException) return " HTTP " + ((HttpDataSource.InvalidResponseCodeException) t).responseCode; return ""; }
   boolean canSeek() { return p.isCurrentMediaItemSeekable() && getDuration() > 0; }

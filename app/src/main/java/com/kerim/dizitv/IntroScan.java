@@ -30,12 +30,15 @@ class IntroScan {
   static void web(Context c, Series s) { merke(ordner(c, s), "web"); }
 
   // ---------------- Eine Folge ----------------
-  final Ep e; private final File d; private final Fund fund; private final int[] auf = new int[BIS]; private final List<int[]> muster = new ArrayList<int[]>(); private final List<Abdruck.Sucher> sucher = new ArrayList<Abdruck.Sucher>(); private final Abdruck ab; private boolean gefunden, gesichert, bereit; volatile boolean zu; private int gehoert;
+  final Ep e; private final File d; private final Fund fund; private final int[] auf = new int[BIS]; private final List<int[]> muster = new ArrayList<int[]>(); private final List<Abdruck.Sucher> sucher = new ArrayList<Abdruck.Sucher>(); private final Abdruck ab; private volatile boolean gefunden, bereit, kennt; private boolean gesichert; volatile boolean zu; private int gehoert;
   IntroScan(Context c, Series s, Ep ep, boolean bekannt, Fund f) { e = ep; d = ordner(c, s); fund = f; gefunden = bekannt; ab = new Abdruck(this::zahl);
-    EX.execute(() -> { for (File x : dateien(d, "m")) try { int[] m = zahlen(x); muster.add(m); sucher.add(new Abdruck.Sucher(m)); } catch (IOException q) { } bereit = true; android.util.Log.i("DiziTV", "Intro-Scan: S" + e.season + " F" + e.num + ", gelernt " + muster.size() + (gefunden ? ", Zeit bekannt" : "")); }); }
+    EX.execute(() -> { for (File x : dateien(d, "m")) try { int[] m = zahlen(x); muster.add(m); sucher.add(new Abdruck.Sucher(m)); } catch (IOException q) { } kennt = !muster.isEmpty(); bereit = true; android.util.Log.i("DiziTV", "Intro-Scan: S" + e.season + " F" + e.num + ", gelernt " + muster.size() + (gefunden ? ", Zeit bekannt" : "")); }); }
   private void zahl(double ms, int w) {
     int i = (int) Math.round(ms * Abdruck.PRO_S / 1000); if (i < 0) return; if (i < BIS) { if (auf[i] == 0) gehoert++; auf[i] = w == 0 ? 1 : w; } else if (!gesichert) sichern();
-    if (gefunden || i > BIS + 6000) return; for (int k = 0; k < sucher.size(); k++) { int p = sucher.get(k).zahl(w); if (p < 0) continue; gefunden = true; final int von = Math.max(0, (int) (ms - (p - 1) * 1000.0 / Abdruck.PRO_S)), bis = von + muster.get(k).length * 1000 / Abdruck.PRO_S + 200; android.util.Log.i("DiziTV", "Intro erkannt: " + von + " bis " + bis + ", bei " + (int) ms); merkeZeit(d, e.url, von, bis); Net.UI.post(() -> fund.da(e, von, bis)); return; }
+    if (!gefunden && i <= BIS + 6000) suche(sucher, ms, w, "erkannt");
+  }
+  private void suche(List<Abdruck.Sucher> l, double ms, int w, String wie) {
+    for (int k = 0; k < l.size(); k++) { int p = l.get(k).zahl(w); if (p < 0) continue; gefunden = true; final int von = Math.max(0, (int) (ms - (p - 1) * 1000.0 / Abdruck.PRO_S)), bis = von + muster.get(k).length * 1000 / Abdruck.PRO_S + 200; android.util.Log.i("DiziTV", "Intro " + wie + ": " + von + " bis " + bis + ", bei " + (int) ms); merkeZeit(d, e.url, von, bis); Net.UI.post(() -> fund.da(e, von, bis)); return; }
   }
   private void sichern() {
     if (gesichert) return; gesichert = true; if (gefunden || gehoert < MINDEST) return;
@@ -51,19 +54,30 @@ class IntroScan {
 
   // ---------------- Mithoeren zwischen Decoder und Lautsprecher: liest nur, der Ton laeuft unveraendert weiter ----------------
   DefaultRenderersFactory renderer(Context c) { return new DefaultRenderersFactory(c) { @Override protected AudioSink buildAudioSink(Context x, boolean f, boolean p) { AudioSink s = super.buildAudioSink(x, f, p); return s == null ? null : new Ohr(s); } }; }
-  private final java.util.concurrent.atomic.AtomicInteger warte = new java.util.concurrent.atomic.AtomicInteger();
-  private class Ohr extends ForwardingAudioSink {
-    private boolean pcm, offen, kaputt; private int hz = 48000, ch = 2, teil, zahl; private long versatz = C.TIME_UNSET, soll = Long.MIN_VALUE; private float summe; private float[] puffer = new float[2400]; private int n; private double start; private boolean frisch;
-    Ohr(AudioSink s) { super(s); }
-    @Override public void configure(Format f, int size, int[] map) throws AudioSink.ConfigurationException { super.configure(f, size, map); pcm = MimeTypes.AUDIO_RAW.equals(f.sampleMimeType) && f.pcmEncoding == C.ENCODING_PCM_16BIT && f.sampleRate >= 16000 && f.channelCount > 0; hz = f.sampleRate; ch = f.channelCount; soll = Long.MIN_VALUE; android.util.Log.i("DiziTV", "Intro-Scan hoert " + f.sampleMimeType + " " + hz + " Hz, " + ch + " Kanaele" + (pcm ? "" : ": nicht lesbar")); if (!pcm) merke(d, "ohne"); }
-    @Override public void setOutputStreamOffsetUs(long us) { versatz = us; super.setOutputStreamOffsetUs(us); }
-    @Override public void flush() { offen = false; soll = Long.MIN_VALUE; super.flush(); } @Override public void reset() { offen = false; soll = Long.MIN_VALUE; super.reset(); }
-    @Override public boolean handleBuffer(ByteBuffer b, long us, int units) throws AudioSink.InitializationException, AudioSink.WriteException { if (pcm && !offen && !kaputt && !zu) try { hoere(b, us); } catch (Throwable t) { kaputt = true; android.util.Log.w("DiziTV", "Intro-Scan aus: " + t); } boolean fertig = super.handleBuffer(b, us, units); offen = !fertig; return fertig; }
-    private void hoere(ByteBuffer b, long us) {
-      if (Math.abs(us - soll) > 60000 || soll == Long.MIN_VALUE) { n = 0; summe = 0; teil = zahl = 0; frisch = true; start = (us - (versatz != C.TIME_UNSET ? versatz : us >= 1000000000000L ? 1000000000000L : 0)) / 1000.0; }
+  /** Rechnet den Ton auf 12000 Hz um und reicht ihn stueckweise weiter. */
+  static abstract class Fluss {
+    boolean pcm, kaputt; volatile long versatz = C.TIME_UNSET; private int hz = 48000, ch = 2, teil, zahl, n; private volatile long soll = Long.MIN_VALUE; private float summe; private float[] puffer = new float[2400]; private double start; private boolean frisch; final java.util.concurrent.atomic.AtomicInteger warte = new java.util.concurrent.atomic.AtomicInteger();
+    void format(Format f) { pcm = MimeTypes.AUDIO_RAW.equals(f.sampleMimeType) && f.pcmEncoding == C.ENCODING_PCM_16BIT && f.sampleRate >= 16000 && f.channelCount > 0; hz = f.sampleRate; ch = f.channelCount; soll = Long.MIN_VALUE; }
+    void sprung() { soll = Long.MIN_VALUE; } boolean voll() { return warte.get() > 20; }
+    void hoere(ByteBuffer b, long us) {
+      if (!pcm || kaputt) return; if (Math.abs(us - soll) > 60000 || soll == Long.MIN_VALUE) { n = 0; summe = 0; teil = zahl = 0; frisch = true; start = (us - (versatz != C.TIME_UNSET ? versatz : us >= 1000000000000L ? 1000000000000L : 0)) / 1000.0; }
       ByteBuffer q = b.duplicate().order(ByteOrder.nativeOrder()); int fr = q.remaining() / 2 / ch, o = q.position(); int k = Math.min(ch, 2); soll = us + fr * 1000000L / hz;
       for (int i = 0; i < fr; i++) { int x = q.getShort(o); if (k == 2) x = (x + q.getShort(o + 2)) / 2; o += ch * 2; summe += x; zahl++; teil += Abdruck.SR; if (teil >= hz) { teil -= hz; puffer[n++] = summe / zahl; summe = 0; zahl = 0; if (n == puffer.length) raus(); } }
     }
-    private void raus() { final float[] p = puffer; final boolean f = frisch; final double t = start; puffer = new float[2400]; n = 0; frisch = false; if (warte.get() > 100) { soll = Long.MIN_VALUE; return; } warte.incrementAndGet(); EX.execute(() -> { warte.decrementAndGet(); if (f) { ab.neu(t); for (Abdruck.Sucher s : sucher) s.neu(); android.util.Log.i("DiziTV", "Intro-Scan: Ton ab " + (int) t + " ms"); } for (float x : p) ab.ton(x); }); }
+    private void raus() { final float[] p = puffer; final boolean f = frisch; final double t = start; puffer = new float[2400]; n = 0; frisch = false; if (warte.get() > 100) { soll = Long.MIN_VALUE; return; } warte.incrementAndGet(); EX.execute(() -> { warte.decrementAndGet(); stueck(p, f, t); }); }
+    abstract void stueck(float[] p, boolean neu, double ms);
+  }
+  private final Fluss fluss = new Fluss() { void stueck(float[] p, boolean neu, double t) { if (neu) { ab.neu(t); for (Abdruck.Sucher s : sucher) s.neu(); android.util.Log.i("DiziTV", "Intro-Scan: Ton ab " + (int) t + " ms"); } for (float x : p) ab.ton(x); } };
+  /** Zweites Ohr fuer das Vorauslauschen, sucht nur und zeichnet nichts auf. */
+  Fluss vorausFluss() { return new Fluss() { private List<Abdruck.Sucher> s; private final Abdruck a = new Abdruck((ms, w) -> { if (!gefunden) suche(s, ms, w, "voraus erkannt"); }); void stueck(float[] p, boolean neu, double t) { if (gefunden || zu) return; if (s == null) { s = new ArrayList<Abdruck.Sucher>(); for (int[] m : muster) s.add(new Abdruck.Sucher(m)); } if (neu) { a.neu(t); for (Abdruck.Sucher x : s) x.neu(); } for (float x : p) a.ton(x); } }; }
+  /** Etwas gelernt, aber in dieser Folge noch nicht gefunden. */
+  boolean suchtNoch() { return bereit && kennt && !gefunden && !zu; }
+  private class Ohr extends ForwardingAudioSink {
+    private boolean offen;
+    Ohr(AudioSink s) { super(s); }
+    @Override public void configure(Format f, int size, int[] map) throws AudioSink.ConfigurationException { super.configure(f, size, map); fluss.format(f); android.util.Log.i("DiziTV", "Intro-Scan hoert " + f.sampleMimeType + " " + f.sampleRate + " Hz, " + f.channelCount + " Kanaele" + (fluss.pcm ? "" : ": nicht lesbar")); if (!fluss.pcm) merke(d, "ohne"); }
+    @Override public void setOutputStreamOffsetUs(long us) { fluss.versatz = us; super.setOutputStreamOffsetUs(us); }
+    @Override public void flush() { offen = false; fluss.sprung(); super.flush(); } @Override public void reset() { offen = false; fluss.sprung(); super.reset(); }
+    @Override public boolean handleBuffer(ByteBuffer b, long us, int units) throws AudioSink.InitializationException, AudioSink.WriteException { if (!offen && !zu) try { fluss.hoere(b, us); } catch (Throwable t) { fluss.kaputt = true; android.util.Log.w("DiziTV", "Intro-Scan aus: " + t); } boolean fertig = super.handleBuffer(b, us, units); offen = !fertig; return fertig; }
   }
 }

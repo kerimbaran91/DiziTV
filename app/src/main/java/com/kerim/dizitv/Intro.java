@@ -10,7 +10,7 @@ class Intro {
     FrameLayout.LayoutParams l = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.RIGHT); l.setMargins(0, 0, Ui.dp(40), Ui.dp(40)); p.addView(knopf, l);
   }
   /** Intro dieser Folge: bei fester Zeit von 0 bis zur Minute, beim Scan das erkannte Stueck. bis = 0: nichts bekannt. */
-  private int von, ende; private IntroScan scan; private boolean schon; private long gezeigt;
+  private int von, ende; private IntroScan scan; private Voraus voraus; private boolean vorausAus; private boolean schon; private long gezeigt;
   private boolean an() { return ende > 0 && !p.s.introDirekt && !p.s.video(); }
   /** Startstelle einer Folge. Mit Haken nie mitten im bekannten Intro beginnen. */
   int ab(int ms) {
@@ -23,9 +23,15 @@ class Intro {
   /** Fuer den Player: hoert mit, wenn der Scan an ist, sonst null. */
   IntroScan hoerer() { return scan; }
   void webseite() { if (scan != null) { IntroScan.web(p.act, p.s); android.util.Log.i("DiziTV", "Intro-Scan: Player der Webseite, kein Mithoeren"); } }
-  void ende() { p.h.removeCallbacks(wache); if (scan != null) { scan.ende(); scan = null; } }
+  private void still() { if (voraus != null) { voraus.ende(); voraus = null; } }
+  /** Vorauslauschen starten, begleiten und beenden. Erst wenn das Bild laeuft. */
+  private void lausche() {
+    if (vorausAus || p.test || !(p.video instanceof Vid) || !p.prepared || p.picAt == 0) return; if (!scan.suchtNoch()) { still(); return; } Vid v = (Vid) p.video; if (v.tonUrl == null || v.isLive() || p.wanted >= 0) return; int t = v.getCurrentPosition();
+    try { if (voraus == null) { if (t > IntroScan.BIS * 50) return; voraus = new Voraus(p.act.getApplicationContext(), v.tonUrl, v.tonArt, v.tonKopf, t < 20000 ? 0 : t - 4000, scan); } if (!voraus.tick(t, v.puffer(), v.laedt(), v.isPlaying())) { vorausAus = true; still(); } } catch (Throwable x) { vorausAus = true; still(); android.util.Log.w("DiziTV", "Vorauslauschen: " + x); }
+  }
+  void ende() { still(); vorausAus = false; p.h.removeCallbacks(wache); if (scan != null) { scan.ende(); scan = null; } }
   /** Beim Scan: merkt, wann das erkannte Intro laeuft, und zeigt den Knopf oder springt. */
-  private final Runnable wache = new Runnable() { public void run() { p.h.removeCallbacks(this); if (p.closed || scan == null) return; p.h.postDelayed(this, 500); if (ende <= 0 || p.test || p.video == null || !p.prepared || p.picAt == 0 || p.wanted >= 0) return; int t = p.video.getCurrentPosition(); if (t < von - 2000) { schon = false; gezeigt = 0; return; } if (t < von || t >= ende - 1000) return;
+  private final Runnable wache = new Runnable() { public void run() { p.h.removeCallbacks(this); if (p.closed || scan == null) return; p.h.postDelayed(this, 500); lausche(); if (ende <= 0 || p.test || p.video == null || !p.prepared || p.picAt == 0 || p.wanted >= 0) return; int t = p.video.getCurrentPosition(); if (t < von) { if (t < von - 2000) { schon = false; gezeigt = 0; } if (von - t < 550) { p.h.removeCallbacks(this); p.h.postDelayed(this, Math.max(20, von - t)); } return; } if ( t >= ende - 1000) return;
     if (p.s.introDirekt) { if (schon || !p.video.isPlaying() || !p.video.canSeek() || p.video.getDuration() <= ende + 1000) return; schon = true; android.util.Log.i("DiziTV", "Intro automatisch uebersprungen: " + t + " -> " + ende); p.seek(ende); p.save(false); } else if (gezeigt == 0) { gezeigt = 1; zeigen(15000); } } };
   /** Nach dem Testen einer Quelle laeuft die Folge schon. */
   void nachWahl() { if (p.s.introDirekt && !p.s.introScan && ende > 0 && p.video.canSeek() && p.video.getDuration() > ende + 1000 && p.video.getCurrentPosition() < ende) { android.util.Log.i("DiziTV", "Intro direkt uebersprungen: ab " + ende); p.seek(ende); } else zeigen(15000); }
@@ -33,7 +39,7 @@ class Intro {
   boolean zuKurz() { if (!gesprungen || p.video == null) return false; int d = p.video.getDuration(); if (d <= 0 || d > ende + 1000) return false; gesprungen = false; p.startAt = 0; android.util.Log.i("DiziTV", "Intro-Zeit laenger als die Folge: von vorne"); p.seek(0); p.video.start(); return true; }
   /** Knopf fuer eine Weile zeigen (bei Beginn und nach jeder Taste). */
   void zeigen(int ms) { if (!an()) return; bis = Math.max(bis, SystemClock.elapsedRealtime() + ms); p.h.removeCallbacks(takt); takt.run(); }
-  private final Runnable takt = new Runnable() { public void run() { boolean da = moeglich() && SystemClock.elapsedRealtime() < bis; if (da != sichtbar()) { if (da) knopf.bringToFront(); knopf.setVisibility(da ? View.VISIBLE : View.GONE); android.util.Log.i("DiziTV", "Intro-Knopf " + (da ? "da" : "weg")); } if (da) { lage(); if (hell == p.inButtons()) farbe(!hell); } if (!p.closed && (da || SystemClock.elapsedRealtime() < bis)) p.h.postDelayed(this, 250); } };
+  private final Runnable takt = new Runnable() { public void run() { boolean da = moeglich() && SystemClock.elapsedRealtime() < bis; if (da != sichtbar()) { if (da) knopf.bringToFront(); knopf.setVisibility(da ? View.VISIBLE : View.GONE); android.util.Log.i("DiziTV", "Intro-Knopf " + (da ? "da bei " + p.video.getCurrentPosition() : "weg")); } if (da) { lage(); if (hell == p.inButtons()) farbe(!hell); } if (!p.closed && (da || SystemClock.elapsedRealtime() < bis)) p.h.postDelayed(this, 250); } };
   private boolean moeglich() { return an() && !p.closed && !p.test && p.video != null && p.prepared && p.picAt > 0 && p.wanted < 0 && p.video.isPlaying() && p.video.canSeek() && !p.video.isLive() && p.video.getDuration() > ende + 1000 && p.video.getCurrentPosition() >= von && p.video.getCurrentPosition() < ende - 1000; }
   boolean sichtbar() { return knopf.getVisibility() == View.VISIBLE; }
   /** Ueber der Leiste, solange sie da ist. Weiss = OK springt, dunkel = OK gehoert gerade der Leiste. */
@@ -41,7 +47,7 @@ class Intro {
   private void farbe(boolean h) { hell = h; knopf.setBackground(Ui.round(h ? Ui.FOCUS : 0xE0333639, 8)); knopf.setTextColor(h ? 0xFF101417 : Ui.TXT); }
   /** true = gesprungen */
   boolean weiter() { if (!sichtbar() || !moeglich()) return false; bis = 0; knopf.setVisibility(View.GONE); android.util.Log.i("DiziTV", "Intro uebersprungen: " + p.video.getCurrentPosition() + " -> " + ende); p.seek(ende); p.save(false); p.overlay(false); return true; }
-  void stop() { p.h.removeCallbacks(takt); bis = 0; knopf.setVisibility(View.GONE); }
+  void stop() { still(); p.h.removeCallbacks(takt); bis = 0; knopf.setVisibility(View.GONE); }
 
   // ---------------- Einstellung auf der Serienseite ----------------
   static String text(MainActivity a, Series s) { if (s.introScan) return "Intro-Scan" + (IntroScan.gelernt(a, s) > 0 ? "  \u2713" : "") + (s.introDirekt ? "  \u00b7  direkt" : ""); return s.intro <= 0 ? "Intro" : (s.introDirekt ? "Intro direkt \u00fcberspringen  \u00b7  " : "Intro  \u00b7  ") + Ui.time(s.intro); }

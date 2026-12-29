@@ -103,7 +103,10 @@ Auf Wunsch des Nutzers. Schalter in der Quellenliste, dazu „Ohne Werbeblocker 
 - Nur bei Serien mit Haken. Ohne Haken bleibt der Player unverändert, es wird nichts mitgehört.
 - Hört beim Anschauen die ersten 15 Minuten mit und speichert 20 Kennzahlen je Sekunde, keinen Ton. Alles bleibt auf dem Gerät und wird mit der Serie oder über „Löschen“ entfernt.
 - Gelernt wird das längste gemeinsame Stück zweier Folgen (15 Sekunden bis 4 Minuten). Danach werden die Aufzeichnungen gelöscht, nur das Muster bleibt (bis zu drei, z. B. je Staffel).
-- Erkannt wird etwa 3 Sekunden nach Beginn der Musik. Die Zeiten werden je Folge gemerkt.
+- Seit 2.11 liest ein zweiter, stummer Leser den Ton bis zu 30 Sekunden voraus, bis das Intro gefunden ist (höchstens 20 Minuten). Knopf und Sprung kommen dadurch am Anfang des Intros. Das kostet in dieser Zeit zusätzliche Daten.
+- Stockt das Video ohne Spulen, hört das Vorauslauschen für diese Folge auf. Dann gilt wie bei 2.10: erkannt etwa 3 Sekunden nach Beginn der Musik.
+- Beginnt eine Folge sofort mit dem Intro, muss dessen Ton erst geladen werden; der Knopf kann dort kurz nach dem Start kommen.
+- Die Zeiten werden je Folge gemerkt.
 - Nicht möglich im Player der Webseite, bei Kopierschutz und bei Ton, den erst der Fernseher entschlüsselt (Durchleitung).
 - Gemessen an 8 Folgen Küçük Ağa mit künstlich verschobenem Anfang: 168 von 168 erkannt, kein Fehlalarm.
 
