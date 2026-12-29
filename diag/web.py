@@ -17,7 +17,7 @@ def abdruck(x):
 MED=re.compile(r'\.(m3u8|mp4)([?#]|$)',re.I)
 with P() as q:
     b=q.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']);c=b.new_context(user_agent=UA,locale='tr-TR',viewport={'width':1280,'height':720});t0=time.time()
-    for slug in ('kucuk-aga','arka-sokaklar','poyraz-karayel','yaprak-dokumu','fatmagulun-sucu-ne'):
+    for slug in ('kucuk-aga',):
         if time.time()-t0>950:break
         g=c.new_page()
         try:
@@ -27,9 +27,9 @@ with P() as q:
         for u in h:
             m=re.search(r'/%s/bolumler/.*?(\d+)-bolum'%slug,u)
             if m and 'fragman' not in u:l[int(m[1])]=u
-        g.close();k=sorted(l);p('==',slug,'Folgen',k[:60]);wahl=k[:6] if slug!='kucuk-aga' else k[:8]
+        g.close();k=sorted(l);p('==',slug,'Folgen',k[:60]);wahl=range(1,9);l={i:'https://www.kanald.com.tr/kucuk-aga/bolumler/kucuk-aga-%d-bolum'%i for i in wahl}
         for nr in wahl:
-            if time.time()-t0>1050:break
+            if time.time()-t0>900:break
             g=c.new_page();f=[]
             g.on('request',lambda r:f.append(r.url) if MED.search(r.url) else None)
             try:
@@ -45,7 +45,7 @@ with P() as q:
             except Exception as e:p(nr,'Fehler',str(e)[:80]);g.close();continue
             g.close();f=[u for u in dict.fromkeys(f) if 'ads' not in u.lower() and 'fragman' not in u];f.sort(key=lambda u:'m3u8' not in u);ts=time.time()-t;ok=False
             for u in f[:4]:
-                t=time.time();r=subprocess.run(['timeout','90','ffmpeg','-loglevel','error','-user_agent',UA,'-headers','Referer: https://www.kanald.com.tr/\r\n','-i',u,'-map','0:a:0','-t','720','-ac','1','-ar',str(SR),'-f','s16le','-'],capture_output=True);x=np.frombuffer(r.stdout[:len(r.stdout)//2*2],np.int16).astype(np.float32)
+                t=time.time();r=subprocess.run(['timeout','200','ffmpeg','-loglevel','error','-user_agent',UA,'-headers','Referer: https://www.kanald.com.tr/\r\n','-i',u,'-map','0:a:0','-t','1200','-ac','1','-ar',str(SR),'-f','s16le','-'],capture_output=True);x=np.frombuffer(r.stdout[:len(r.stdout)//2*2],np.int16).astype(np.float32)
                 if len(x)<SR*120:p(nr,'kurz',len(x)//SR,re.sub(r'\?.*','',u)[-70:],r.stderr[-90:]);continue
                 a,e=abdruck(x);np.savez_compressed('uit/%s-%d.npz'%(slug,nr),a=a,e=e.astype(np.float32));p(nr,'ok',len(x)//SR,'s  suchen %.0f s laden %.0f s'%(ts,time.time()-t),re.sub(r'\?.*','',u)[-60:]);ok=True;break
             if not ok:p(nr,'nichts',len(f))
