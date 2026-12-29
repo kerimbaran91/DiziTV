@@ -5,6 +5,7 @@ class Abdruck {
   static final int SR = 12000, N = 4096, HOP = 600, PRO_S = 20, B = 33;
   /** Mittlere Bitfehler: unter GLEICH ist es dieselbe Aufnahme. Zufall liegt bei 0,5, dieselbe Musik in anderer Fassung bei 0,28. */
   static final float GLEICH = 0.22f;
+  /** Kuerzestes Logo, das noch gelernt wird. */ static final int KURZ = 2 * PRO_S;
   static final int MIN = 15 * PRO_S, MAX = 240 * PRO_S;
   interface Ziel { void zahl(double ms, int wert); }
   private final Ziel ziel; private final float[] ring = new float[N], re = new float[N], im = new float[N]; private static final float[] FEN = new float[N], CO = new float[N / 2], SI = new float[N / 2]; private static final int[] KANTE = new int[B + 1];
@@ -33,23 +34,23 @@ class Abdruck {
     if (r == null || r[2] < MIN || r[2] > MAX) return null; int f = 0; for (int i = 0; i < r[2]; i++) f += Integer.bitCount(a[r[0] + i] ^ b[r[1] + i]); return f < GLEICH * 32 * r[2] ? new int[]{r[0], r[1], r[2]} : null;
   }
 
-  /** Weiteres gemeinsames Stueck (Sponsor), 5 bis 60 s: entweder im gleichen Abstand zum Intro oder bei beiden Folgen in der ersten Minute. */
+  /** Weiteres gemeinsames Stueck (Sponsor, Logo), 2 bis 60 s: entweder im gleichen Abstand zum Intro oder bei beiden Folgen in der ersten Minute. */
   static int[] weitere(int[] a, int[] b, int[] intro) {
     int[] r = null; for (int teil = 0; teil < 2; teil++) { if (teil == 0 && intro == null) continue; int von = teil == 0 ? Math.max(0, intro[0] - 120 * PRO_S) : 0, bis = Math.min(a.length, teil == 0 ? intro[0] + intro[2] + 60 * PRO_S : 90 * PRO_S), l0 = teil == 0 ? intro[0] - intro[1] - 60 : -60 * PRO_S, l1 = teil == 0 ? intro[0] - intro[1] + 60 : 60 * PRO_S;
       for (int lag = l0; lag <= l1; lag++) { int s = 0, start = von; for (int i = von; i < bis; i++) { int j = i - lag; boolean weg = j < 0 || j >= b.length || intro != null && (i >= intro[0] - 10 && i < intro[0] + intro[2] + 10 || j >= intro[1] - 10 && j < intro[1] + intro[2] + 10) || teil == 1 && j >= 90 * PRO_S; if (weg) { s = 0; start = i + 1; continue; } int x = a[i], y = b[j]; s += x == 0 || y == 0 ? -8 : 8 - Integer.bitCount(x ^ y); if (s <= 0) { s = 0; start = i + 1; } else if (r == null || s > r[3]) r = new int[]{start, start - lag, i + 1 - start, s}; } } }
-    if (r == null || r[2] < 5 * PRO_S || r[2] > 60 * PRO_S) return null; int f = 0; for (int i = 0; i < r[2]; i++) f += Integer.bitCount(a[r[0] + i] ^ b[r[1] + i]); return f < 0.18f * 32 * r[2] ? new int[]{r[0], r[1], r[2]} : null;
+    if (r == null || r[2] < KURZ || r[2] > 60 * PRO_S) return null; int f = 0; for (int i = 0; i < r[2]; i++) f += Integer.bitCount(a[r[0] + i] ^ b[r[1] + i]); return f < 0.18f * 32 * r[2] ? new int[]{r[0], r[1], r[2]} : null;
   }
 
   /** Sucht das gelernte Intro in den letzten Sekunden des laufenden Tons. */
   static class Sucher {
-    static final int W = 60; private final int[] m, letzte = new int[W]; private int n; private int treffer = -1, folge;
-    Sucher(int[] muster) { m = muster; }
+    private final int W; private final int[] m, letzte; private int n; private int treffer = -1, folge;
+    /** Kurze Muster: kleineres Fenster, dafuer strenger. */ private final float grenze; Sucher(int[] muster) { this(muster, 60); } Sucher(int[] muster, int fenster) { m = muster; W = Math.max(30, Math.min(fenster, muster.length - 10)); letzte = new int[W]; grenze = W < 60 ? 0.17f : GLEICH; }
     void neu() { n = 0; folge = 0; }
     /** Naechste Kennzahl; Rueckgabe: Stelle im Intro, sobald es sicher ist, sonst -1. */
     int zahl(int w) {
       letzte[n++ % W] = w; if (n < W || n % 5 != 0) return -1; int best = 1 << 30, at = -1;
       for (int p = 0; p + W <= m.length; p++) { int f = 0; for (int i = 0; i < W && f < best; i += 2) f += Integer.bitCount(m[p + i] ^ letzte[(n + i) % W]); if (f < best) { best = f; at = p; } }
-      if (best >= GLEICH * 32 * W / 2) { folge = 0; return -1; } folge = folge > 0 && Math.abs(at - treffer - 5) <= 2 ? folge + 1 : 1; treffer = at;
+      if (best >= grenze * 32 * W / 2) { folge = 0; return -1; } folge = folge > 0 && Math.abs(at - treffer - 5) <= 2 ? folge + 1 : 1; treffer = at;
       // Mitten im Intro, obwohl der Anfang zu hoeren gewesen waere: Titelmusik, die spaeter in der Folge vorkommt
       if (at + W > 20 * PRO_S && n > at + W + 5 * PRO_S) return -1; return folge >= 2 ? at + W : -1;
     }
