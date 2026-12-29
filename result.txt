@@ -1,0 +1,13 @@
+FEHLT: Kanal D: aus Folge 2 und 3 gelernt
+FEHLT: Kanal D: in Folge 4 erkannt
+FEHLT: Kanal D: Knopf
+FEHLT: Kanal D: Knopf am Anfang der Musik (, soll 5000 bis 7500)
+FEHLT: Kanal D: springt
+FEHLT: Kanal D: zurueck zu Folge 3
+FEHLT: Kanal D: zurueck zu Folge 2
+OK Kanal D: am Anfang von Folge 1 kein Knopf
+FEHLT: Kanal D: Folge 1, Intro mitten in der Folge erkannt
+FEHLT: Kanal D: Beginn bei 6:52 (, soll 410000 bis 414000)
+FEHLT: Kanal D: Knopf in Folge 1
+FEHLT: Kanal D: genau am Anfang des Intros (, soll 411500 bis 412800)
+FEHLT: Kanal D: Folge 1 springt hinter das Intro

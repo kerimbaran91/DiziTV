@@ -1,0 +1,30 @@
+/a.mp4 -> Video ok=false  0.0s live=false   Verbindungsfehler: ConnectException Connection refused
+FEHLER Video != MP4
+/b.webm -> Video ok=false  0.0s live=false   Verbindungsfehler: ConnectException Connection refused
+FEHLER Video != WebM
+/api/strom -> Video ok=false  0.0s live=false   Verbindungsfehler: ConnectException Connection refused
+FEHLER Video != HLS
+FEHLER  != 1280x720, 640x360
+FEHLER 0 != 40
+/dash/m.mpd -> DASH ok=false  0.0s live=false   Verbindungsfehler: ConnectException Connection refused
+FEHLER  != 854x480
+FEHLER 0 != 40
+/dash/drm.mpd -> DASH ok=false  0.0s live=false   Verbindungsfehler: ConnectException Connection refused
+FEHLER false != true
+/verboten.mp4 -> Video ok=false  0.0s live=false   Verbindungsfehler: ConnectException Connection refused
+/versteckt -> Video ok=false  0.0s live=false   Verbindungsfehler: ConnectException Connection refused
+FEHLER Video != MP4
+/leer -> Video ok=false  0.0s live=false   Verbindungsfehler: ConnectException Connection refused
+FEHLER true != false
+/nur/b.webm -> Video ok=false  0.0s live=false   Verbindungsfehler: ConnectException Connection refused
+FEHLER true != false
+/nur/dash/drm.mpd -> DASH ok=false  0.0s live=false   Verbindungsfehler: ConnectException Connection refused
+FEHLER true != false
+/kurz.mp4 -> Video ok=false  0.0s live=false   Verbindungsfehler: ConnectException Connection refused
+FEHLER false != true
+/hls/live.m3u8 -> HLS ok=false  0.0s live=false   Verbindungsfehler: ConnectException Connection refused
+FEHLER false != true
+/umleitung -> Video ok=false  0.0s live=false   Verbindungsfehler: ConnectException Connection refused
+FEHLER true != false
+http://127.0.0.1:9/x.mp4 -> Video ok=false  0.0s live=false   Verbindungsfehler: ConnectException Connection refused
+Fehler: 15
