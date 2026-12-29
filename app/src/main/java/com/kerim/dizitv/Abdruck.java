@@ -44,7 +44,7 @@ class Abdruck {
   /** Sucht das gelernte Intro in den letzten Sekunden des laufenden Tons. */
   static class Sucher {
     private final int W; private final int[] m, letzte; private int n; private int treffer = -1, folge;
-    /** Kurze Muster: kleineres Fenster, dafuer strenger. */ private final float grenze; Sucher(int[] muster) { this(muster, 60); } Sucher(int[] muster, int fenster) { m = muster; W = Math.max(30, Math.min(fenster, muster.length - 10)); letzte = new int[W]; grenze = W < 60 ? 0.17f : GLEICH; }
+    /** Kurze Muster: kleineres Fenster, dafuer strenger. */ private final float grenze; Sucher(int[] muster) { this(muster, 60); } Sucher(int[] muster, int fenster) { m = muster; W = Math.max(30, Math.min(fenster, muster.length - 10)); letzte = new int[W]; grenze = W < 60 ? 0.19f : GLEICH; }
     void neu() { n = 0; folge = 0; }
     /** Naechste Kennzahl; Rueckgabe: Stelle im Intro, sobald es sicher ist, sonst -1. */
     int zahl(int w) {
