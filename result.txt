@@ -1,0 +1,5 @@
+OK ohne Scan MEDIA_NEXT
+OK ohne Scan MEDIA_NEXT
+OK ohne Scan MEDIA_PREVIOUS
+OK ohne Scan MEDIA_PREVIOUS
+OK ohne Scan MEDIA_PREVIOUS

@@ -1,0 +1,5 @@
+12-29 21:52:27.958  4262  4262 I DiziTV  : bereit nach 7322 ms, Laenge 5927680
+12-29 21:52:47.366  4262  4262 I DiziTV  : bereit nach 6521 ms, Laenge 5454560
+12-29 21:53:02.479  4262  4262 I DiziTV  : bereit nach 2365 ms, Laenge 5927680
+12-29 21:53:17.517  4262  4262 I DiziTV  : bereit nach 2217 ms, Laenge 5767480
+12-29 21:53:32.090  4262  4262 I DiziTV  : bereit nach 1619 ms, Laenge 6563680
