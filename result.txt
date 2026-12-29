@@ -1,0 +1,17 @@
+OK Serie ohne Bilder eingelesen
+OK Standbild Folge 1
+OK Standbild Folge 2
+OK Standbild Folge 3
+OK Standbild Folge 4
+OK Cover aus einer Folge
+OK Folgenbild neben vorhandener Serie
+OK Cover aus den Seitendaten
+OK Bild von der Folgenseite 1
+OK Bild von der Folgenseite 4
+OK Nur Webseiten-Player: sauber uebersprungen
+OK Wiedergabe unterbricht die Bildersuche
+OK Waehrend der Wiedergabe keine Bildersuche
+OK Bilder bleiben nach Neustart
+OK Folgen aktualisieren geht weiter
+OK Gespeicherte Serie: Cover ergaenzt
+OK Gespeicherte Serie: Folgenbilder ergaenzt
