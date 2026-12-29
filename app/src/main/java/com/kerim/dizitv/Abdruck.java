@@ -9,7 +9,7 @@ class Abdruck {
   interface Ziel { void zahl(double ms, int wert); }
   private final Ziel ziel; private final float[] ring = new float[N], re = new float[N], im = new float[N]; private static final float[] FEN = new float[N], CO = new float[N / 2], SI = new float[N / 2]; private static final int[] KANTE = new int[B + 1];
   static { for (int i = 0; i < N; i++) FEN[i] = (float) (0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1))); for (int i = 0; i < N / 2; i++) { CO[i] = (float) Math.cos(2 * Math.PI * i / N); SI[i] = (float) Math.sin(2 * Math.PI * i / N); } for (int i = 0; i <= B; i++) KANTE[i] = (int) Math.ceil(300 * Math.pow(10, i / (double) B) * N / SR); }
-  private int voll, seit; private double anfang; private long raus; private float[] vor1, vor2; private int zufall = 12345;
+  private int voll, seit; private double anfang; private long raus; private float[] vor1, vor2; /** Je Folge anders, sonst waere Stille am Anfang zweier Folgen "gleich". */ private int zufall = (int) System.nanoTime() * 31 + System.identityHashCode(this);
   Abdruck(Ziel z) { ziel = z; }
   /** Neuer Abschnitt ab dieser Stelle (Beginn oder nach dem Spulen). */
   void neu(double ms) { anfang = ms; voll = 0; seit = 0; raus = 0; vor1 = vor2 = null; }
