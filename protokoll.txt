@@ -1,0 +1,56 @@
+== lernen
+--------- beginning of main
+12-29 21:50:23.633  4174  4174 I DiziTV  : Messung 10 ms  (+10)  Seitenaufruf
+12-29 21:50:23.764  4174  4174 I DiziTV  : Messung 141 ms  (+131)  Seite antwortet
+12-29 21:50:23.773  4174  4174 I DiziTV  : Messung 151 ms  (+10)  Seitengerüst fertig
+12-29 21:50:23.795  4174  4174 I DiziTV  : Messung 172 ms  (+21)  Seite vollständig geladen
+12-29 21:50:24.623  4174  4174 I DiziTV  : Folgen einlesen: http://10.0.2.2:8000/introserie
+12-29 21:50:25.223  4174  4174 I DiziTV  : Uebersicht: 4 neue Folgen, gesamt 4, offen 0 Seiten, 0 Staffeln
+12-29 21:50:25.223  4174  4174 I DiziTV  : Folgen fertig: 4
+12-29 21:50:26.714  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv1.mp4
+12-29 21:50:29.490  4174  4174 I DiziTV  : Bild Cover Introserie: fertig, Standbild bei 10 %
+12-29 21:50:32.921  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv1.mp4
+12-29 21:50:34.486  4174  4174 I DiziTV  : Bild Introserie S1 F1: fertig, Standbild bei 10 %
+12-29 21:50:35.646  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv2.mp4
+12-29 21:50:37.072  4174  4174 I DiziTV  : Bild Introserie S1 F2: fertig, Standbild bei 10 %
+12-29 21:50:37.730  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv3.mp4
+12-29 21:50:39.367  4174  4174 I DiziTV  : Bild Introserie S1 F3: fertig, Standbild bei 10 %
+12-29 21:50:40.435  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv4.mp4
+12-29 21:50:42.087  4174  4174 I DiziTV  : Bild Introserie S1 F4: fertig, Standbild bei 10 %
+== direkt
+== bekannt
+--------- beginning of main
+12-29 22:01:56.804  7562  7562 I DiziTV  : Messung 11 ms  (+11)  Seitenaufruf
+12-29 22:01:57.001  7562  7562 I DiziTV  : Messung 209 ms  (+198)  Seite antwortet
+12-29 22:01:57.018  7562  7562 I DiziTV  : Messung 226 ms  (+17)  Erster Player: Videoelement
+12-29 22:01:57.018  7562  7562 I DiziTV  : Messung 227 ms  (+1)  Erste Medienquelle: Video, Videoelement
+12-29 22:01:57.043  7562  7562 I DiziTV  : Messung 251 ms  (+24)  Seitengerüst fertig
+12-29 22:01:57.657  7562  7562 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv2.mp4
+12-29 22:01:57.657  7562  7562 I DiziTV  : Messung 866 ms  (+615)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 22:01:57.675  7562  7562 I DiziTV  : Messung 884 ms  (+18)  Video läuft in der Seite
+12-29 22:01:57.832  7562  7562 I DiziTV  : Messung 1040 ms  (+156)  Seite vollständig geladen
+12-29 22:01:57.836  7562  7562 I DiziTV  : Messung 1045 ms  (+5)  Player der Webseite übernimmt
+12-29 22:01:57.836  7562  7562 I DiziTV  : Webseiten-Player: S1 F2
+12-29 22:01:58.426  7562  7562 I DiziTV  : Messung 1634 ms  (+589)  Player bereit
+12-29 22:01:58.426  7562  7562 I DiziTV  : bereit nach 1634 ms, Laenge 123000
+12-29 22:01:58.427  7562  7562 I DiziTV  : erstes Bild nach 1635 ms, Stelle 88028
+12-29 22:01:58.427  7562  7562 I DiziTV  : Messung 1635 ms  (+1)  Erstes Bild
+12-29 22:01:59.899  7562  7562 I DiziTV  : Messung 48 ms  (+48)  Seitenaufruf
+12-29 22:02:00.003  7562  7562 I DiziTV  : Messung 152 ms  (+104)  Seite antwortet
+12-29 22:02:00.025  7562  7562 I DiziTV  : Messung 174 ms  (+22)  Erster Player: Videoelement
+12-29 22:02:00.026  7562  7562 I DiziTV  : Messung 174 ms  (+0)  Erste Medienquelle: Video, Videoelement
+12-29 22:02:00.026  7562  7562 I DiziTV  : Messung 174 ms  (+0)  Seitengerüst fertig
+12-29 22:02:00.190  7562  7562 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv1.mp4
+12-29 22:02:00.190  7562  7562 I DiziTV  : Messung 338 ms  (+164)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 22:02:00.195  7562  7562 I DiziTV  : Messung 344 ms  (+6)  Video läuft in der Seite
+12-29 22:02:00.291  7562  7562 I DiziTV  : Messung 440 ms  (+96)  Seite vollständig geladen
+12-29 22:02:00.292  7562  7562 I DiziTV  : Messung 440 ms  (+0)  Player der Webseite übernimmt
+12-29 22:02:00.292  7562  7562 I DiziTV  : Webseiten-Player: S1 F1
+12-29 22:02:00.337  7562  7562 I DiziTV  : Messung 486 ms  (+46)  Player bereit
+12-29 22:02:00.337  7562  7562 I DiziTV  : bereit nach 486 ms, Laenge 108000
+12-29 22:02:00.338  7562  7562 I DiziTV  : erstes Bild nach 486 ms, Stelle 13192
+12-29 22:02:00.338  7562  7562 I DiziTV  : Messung 486 ms  (+0)  Erstes Bild
+== vier
+== zurueck3
+== zurueck2
+== kanald

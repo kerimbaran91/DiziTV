@@ -1,0 +1,183 @@
+OK Ohne Einstellung passiert nichts
+FEHLT: Intro-Scan eingeschaltet
+12-29 21:50:35.646  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv2.mp4
+12-29 21:50:37.072  4174  4174 I DiziTV  : Bild Introserie S1 F2: fertig, Standbild bei 10 %
+12-29 21:50:37.730  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv3.mp4
+12-29 21:50:39.367  4174  4174 I DiziTV  : Bild Introserie S1 F3: fertig, Standbild bei 10 %
+12-29 21:50:40.435  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv4.mp4
+12-29 21:50:42.087  4174  4174 I DiziTV  : Bild Introserie S1 F4: fertig, Standbild bei 10 %
+Hinweis: Reihenfolge im Fenster pruefen
+FEHLT: App hoert mit
+12-29 21:50:35.646  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv2.mp4
+12-29 21:50:37.072  4174  4174 I DiziTV  : Bild Introserie S1 F2: fertig, Standbild bei 10 %
+12-29 21:50:37.730  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv3.mp4
+12-29 21:50:39.367  4174  4174 I DiziTV  : Bild Introserie S1 F3: fertig, Standbild bei 10 %
+12-29 21:50:40.435  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv4.mp4
+12-29 21:50:42.087  4174  4174 I DiziTV  : Bild Introserie S1 F4: fertig, Standbild bei 10 %
+FEHLT: Folge 2 von selbst
+12-29 21:50:35.646  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv2.mp4
+12-29 21:50:37.072  4174  4174 I DiziTV  : Bild Introserie S1 F2: fertig, Standbild bei 10 %
+12-29 21:50:37.730  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv3.mp4
+12-29 21:50:39.367  4174  4174 I DiziTV  : Bild Introserie S1 F3: fertig, Standbild bei 10 %
+12-29 21:50:40.435  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv4.mp4
+12-29 21:50:42.087  4174  4174 I DiziTV  : Bild Introserie S1 F4: fertig, Standbild bei 10 %
+FEHLT: Folge 1 gemerkt
+12-29 21:50:35.646  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv2.mp4
+12-29 21:50:37.072  4174  4174 I DiziTV  : Bild Introserie S1 F2: fertig, Standbild bei 10 %
+12-29 21:50:37.730  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv3.mp4
+12-29 21:50:39.367  4174  4174 I DiziTV  : Bild Introserie S1 F3: fertig, Standbild bei 10 %
+12-29 21:50:40.435  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv4.mp4
+12-29 21:50:42.087  4174  4174 I DiziTV  : Bild Introserie S1 F4: fertig, Standbild bei 10 %
+FEHLT: Folge 3 von selbst
+12-29 21:50:35.646  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv2.mp4
+12-29 21:50:37.072  4174  4174 I DiziTV  : Bild Introserie S1 F2: fertig, Standbild bei 10 %
+12-29 21:50:37.730  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv3.mp4
+12-29 21:50:39.367  4174  4174 I DiziTV  : Bild Introserie S1 F3: fertig, Standbild bei 10 %
+12-29 21:50:40.435  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv4.mp4
+12-29 21:50:42.087  4174  4174 I DiziTV  : Bild Introserie S1 F4: fertig, Standbild bei 10 %
+FEHLT: Intro aus zwei Folgen gelernt
+12-29 21:50:35.646  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv2.mp4
+12-29 21:50:37.072  4174  4174 I DiziTV  : Bild Introserie S1 F2: fertig, Standbild bei 10 %
+12-29 21:50:37.730  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv3.mp4
+12-29 21:50:39.367  4174  4174 I DiziTV  : Bild Introserie S1 F3: fertig, Standbild bei 10 %
+12-29 21:50:40.435  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv4.mp4
+12-29 21:50:42.087  4174  4174 I DiziTV  : Bild Introserie S1 F4: fertig, Standbild bei 10 %
+FEHLT: Laenge stimmt (, soll 28500 bis 31000)
+FEHLT: Beginn in Folge 1 (, soll 17000 bis 19500)
+FEHLT: Beginn in Folge 2 (, soll 32000 bis 34500)
+FEHLT: Intro in Folge 3 erkannt
+12-29 21:50:35.646  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv2.mp4
+12-29 21:50:37.072  4174  4174 I DiziTV  : Bild Introserie S1 F2: fertig, Standbild bei 10 %
+12-29 21:50:37.730  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv3.mp4
+12-29 21:50:39.367  4174  4174 I DiziTV  : Bild Introserie S1 F3: fertig, Standbild bei 10 %
+12-29 21:50:40.435  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv4.mp4
+12-29 21:50:42.087  4174  4174 I DiziTV  : Bild Introserie S1 F4: fertig, Standbild bei 10 %
+FEHLT: Knopf erscheint
+12-29 21:50:35.646  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv2.mp4
+12-29 21:50:37.072  4174  4174 I DiziTV  : Bild Introserie S1 F2: fertig, Standbild bei 10 %
+12-29 21:50:37.730  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv3.mp4
+12-29 21:50:39.367  4174  4174 I DiziTV  : Bild Introserie S1 F3: fertig, Standbild bei 10 %
+12-29 21:50:40.435  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv4.mp4
+12-29 21:50:42.087  4174  4174 I DiziTV  : Bild Introserie S1 F4: fertig, Standbild bei 10 %
+FEHLT: Beginn in Folge 3 (, soll 23000 bis 25500)
+FEHLT: Ende in Folge 3 (, soll 53000 bis 55500)
+FEHLT: Knopf genau am Anfang des Intros (, soll 23500 bis 24700)
+FEHLT: Schon vorher erkannt
+12-29 21:50:35.646  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv2.mp4
+12-29 21:50:37.072  4174  4174 I DiziTV  : Bild Introserie S1 F2: fertig, Standbild bei 10 %
+12-29 21:50:37.730  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv3.mp4
+12-29 21:50:39.367  4174  4174 I DiziTV  : Bild Introserie S1 F3: fertig, Standbild bei 10 %
+12-29 21:50:40.435  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv4.mp4
+12-29 21:50:42.087  4174  4174 I DiziTV  : Bild Introserie S1 F4: fertig, Standbild bei 10 %
+FEHLT: OK springt hinter das Intro
+12-29 21:50:35.646  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv2.mp4
+12-29 21:50:37.072  4174  4174 I DiziTV  : Bild Introserie S1 F2: fertig, Standbild bei 10 %
+12-29 21:50:37.730  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv3.mp4
+12-29 21:50:39.367  4174  4174 I DiziTV  : Bild Introserie S1 F3: fertig, Standbild bei 10 %
+12-29 21:50:40.435  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv4.mp4
+12-29 21:50:42.087  4174  4174 I DiziTV  : Bild Introserie S1 F4: fertig, Standbild bei 10 %
+FEHLT: Haken auf dem Knopf
+text="Introserie"
+text="4 Folgen  •  1 Staffel"
+text="▶   Abspielen  ·  S1 F1"
+text="Intro"
+text="Folgen aktualisieren"
+text="Videos der Seite"
+text="Serie löschen"
+text="Staffel 1"
+text="Folge 1"
+text="Folge 2"
+text="Folge 3"
+text="Folge 4"
+FEHLT: Fenster zeigt das Ergebnis
+text="Introserie"
+text="4 Folgen  •  1 Staffel"
+text="▶   Abspielen  ·  S1 F1"
+text="Intro"
+text="Folgen aktualisieren"
+text="Videos der Seite"
+text="Serie löschen"
+text="Staffel 1"
+text="Folge 1"
+text="Folge 2"
+text="Folge 3"
+text="Folge 4"
+FEHLT: Beide Haken gespeichert
+12-29 21:59:18.643  4174  4174 I DiziTV  : Folgen fertig: 4
+12-29 21:59:22.367  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv1.mp4
+12-29 21:59:22.587  4174  4174 I DiziTV  : Inhalt: MP4 640x360 Bild und Ton http://10.0.2.2:8000/iv1.mp4
+12-29 21:59:24.053  4174  4174 I DiziTV  : Test: Webseiten-Player||3 seite:
+12-29 21:59:24.104  4174  4174 I DiziTV  : bereit nach 51 ms, Laenge 108000
+12-29 21:59:24.104  4174  4174 I DiziTV  : erstes Bild nach 52 ms, Stelle 886
+FEHLT: Folge 4
+--------- beginning of main
+12-29 21:59:37.206  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv2.mp4
+12-29 21:59:37.308  4174  4174 I DiziTV  : Webseiten-Player: S1 F2
+12-29 21:59:37.463  4174  4174 I DiziTV  : bereit nach 644 ms, Laenge 123000
+12-29 21:59:37.463  4174  4174 I DiziTV  : erstes Bild nach 645 ms, Stelle 0
+FEHLT: Springt von selbst
+--------- beginning of main
+12-29 21:59:37.206  4174  4174 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv2.mp4
+12-29 21:59:37.308  4174  4174 I DiziTV  : Webseiten-Player: S1 F2
+12-29 21:59:37.463  4174  4174 I DiziTV  : bereit nach 644 ms, Laenge 123000
+12-29 21:59:37.463  4174  4174 I DiziTV  : erstes Bild nach 645 ms, Stelle 0
+FEHLT: Springt genau am Anfang des Intros (, soll 38500 bis 39700)
+FEHLT: Ziel hinter dem Intro (, soll 68000 bis 70500)
+OK Kein Knopf dabei
+OK Zurueckspulen ins Intro bleibt moeglich
+FEHLT: Nach Neustart noch da
+text="Introserie"
+text="4 Folgen  •  1 Staffel"
+text="▶   Fortsetzen  ·  S1 F2  ·  01:28"
+text="Intro"
+text="Folge von vorne"
+text="Folgen aktualisieren"
+text="Quelle ändern: Webseiten-Player"
+text="Staffel 1"
+text="Folge 1"
+text="noch 01:34"
+text="Folge 2"
+text="noch 00:34"
+FEHLT: Zeit der Folge gemerkt
+12-29 22:01:58.426  7562  7562 I DiziTV  : bereit nach 1634 ms, Laenge 123000
+12-29 22:01:58.427  7562  7562 I DiziTV  : erstes Bild nach 1635 ms, Stelle 88028
+12-29 22:02:00.190  7562  7562 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv1.mp4
+12-29 22:02:00.292  7562  7562 I DiziTV  : Webseiten-Player: S1 F1
+12-29 22:02:00.337  7562  7562 I DiziTV  : bereit nach 486 ms, Laenge 108000
+12-29 22:02:00.338  7562  7562 I DiziTV  : erstes Bild nach 486 ms, Stelle 13192
+FEHLT: Bekannte Folge
+12-29 22:01:58.426  7562  7562 I DiziTV  : bereit nach 1634 ms, Laenge 123000
+12-29 22:01:58.427  7562  7562 I DiziTV  : erstes Bild nach 1635 ms, Stelle 88028
+12-29 22:02:00.190  7562  7562 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 640x360 http://10.0.2.2:8000/iv1.mp4
+12-29 22:02:00.292  7562  7562 I DiziTV  : Webseiten-Player: S1 F1
+12-29 22:02:00.337  7562  7562 I DiziTV  : bereit nach 486 ms, Laenge 108000
+12-29 22:02:00.338  7562  7562 I DiziTV  : erstes Bild nach 486 ms, Stelle 13192
+FEHLT: Bekannte Folge springt genau am Anfang (, soll 32500 bis 33700)
+FEHLT: Loeschen schaltet alles aus
+OK Danach wieder ganz normal
+FEHLT: Hinweis beim Webseiten-Player
+text="Folge"
+text="Folge"
+text="Text"
+text="P"
+text="nurseite"
+text="2 Folgen  •  1 Staffel"
+text="▶   Abspielen  ·  S1 F1"
+text="Intro"
+text="Folgen aktualisieren"
+text="Videos der Seite"
+text="Serie löschen"
+text="Staffel 1"
+FEHLT: Kanal D: aus Folge 2 und 3 gelernt
+FEHLT: Kanal D: in Folge 4 erkannt
+FEHLT: Kanal D: Knopf
+FEHLT: Kanal D: Knopf am Anfang der Musik (, soll 5000 bis 7500)
+FEHLT: Kanal D: springt
+FEHLT: Kanal D: zurueck zu Folge 3
+FEHLT: Kanal D: zurueck zu Folge 2
+OK Kanal D: am Anfang von Folge 1 kein Knopf
+FEHLT: Kanal D: Folge 1, Intro mitten in der Folge erkannt
+FEHLT: Kanal D: Beginn bei 6:52 (, soll 410000 bis 414000)
+FEHLT: Kanal D: Knopf in Folge 1
+FEHLT: Kanal D: genau am Anfang des Intros (, soll 411500 bis 412800)
+FEHLT: Kanal D: Folge 1 springt hinter das Intro
