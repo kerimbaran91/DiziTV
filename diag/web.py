@@ -6,7 +6,7 @@ def p(*a):
 UA='Mozilla/5.0 (Linux; Android 14; Android TV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';t0=time.time()
 with P() as q:
     b=q.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']);c=b.new_context(user_agent=UA,locale='tr-TR')
-    for nr in (8,10,13,18,25,35,45,57,65,80,100,120,145,160):
+    for nr in (40,41,43,):
         if time.time()-t0>800:break
         g=c.new_page();f=[];g.on('request',lambda r:f.append(r.url) if '.m3u8' in r.url else None)
         try:
