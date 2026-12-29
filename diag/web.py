@@ -27,7 +27,7 @@ with P() as q:
         for u in h:
             m=re.search(r'/%s/bolumler/.*?(\d+)-bolum'%slug,u)
             if m and 'fragman' not in u:l[int(m[1])]=u
-        g.close();k=sorted(l);p('==',slug,'Folgen',k[:60]);wahl=range(1,9);l={i:'https://www.kanald.com.tr/kucuk-aga/bolumler/kucuk-aga-%d-bolum'%i for i in wahl}
+        g.close();k=sorted(l);p('==',slug,'Folgen',k[:60]);wahl=range(1,9);g=c.new_page();g.goto('https://www.kanald.com.tr/kucuk-aga/bolumler?page=1&activeSeasonNumber=1',timeout=40000,wait_until='domcontentloaded');g.wait_for_timeout(2500);h=g.evaluate("[...document.querySelectorAll('a[href]')].filter(a=>a.querySelector('time')).map(a=>a.href)");g.goto('https://www.kanald.com.tr/kucuk-aga/bolumler?page=2&activeSeasonNumber=1',timeout=40000,wait_until='domcontentloaded');g.wait_for_timeout(2500);h+=g.evaluate("[...document.querySelectorAll('a[href]')].filter(a=>a.querySelector('time')).map(a=>a.href)");g.close();p(h[:40]);l={int(re.search(r'(\d+)-bolum',u)[1]):u for u in h if re.search(r'(\d+)-bolum',u)};wahl=[i for i in range(1,9) if i in l]
         for nr in wahl:
             if time.time()-t0>900:break
             g=c.new_page();f=[]
