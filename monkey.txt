@@ -1,0 +1,10 @@
+  bash arg: -f
+  bash arg: /data/local/tmp/tipp.txt
+  bash arg: 1
+args: [-f, /data/local/tmp/tipp.txt, 1]
+ arg: "-f"
+ arg: "/data/local/tmp/tipp.txt"
+ arg: "1"
+data="/data/local/tmp/tipp.txt"
+Events injected: 8
+## Network stats: elapsed time=786ms (0ms mobile, 0ms wifi, 786ms not connected)

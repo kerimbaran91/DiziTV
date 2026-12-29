@@ -1,0 +1,2 @@
+--------- beginning of main
+12-29 21:51:13.907  3465  3465 I DiziTV  : Doppeltipp +10 Sekunden -> 79157 ms von 160070
