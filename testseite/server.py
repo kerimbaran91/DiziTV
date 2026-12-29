@@ -32,6 +32,7 @@ if not os.path.exists('ok'):
     for n,v in enumerate((18,33,24,39),1):
         with wave.open('iv.wav','wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(12000);w.writeframes((array.array('h',[0]*72000)+musik(n,v-6)+musik(99,30)+musik(50+n,60)).tobytes())
         ff('-f','lavfi','-i',f'testsrc2=s=640x360:r=25:d={v+90}','-i','iv.wav','-c:v','libx264','-pix_fmt','yuv420p','-g','50','-c:a','aac','-ar','48000','-ac','2','-shortest','-movflags','+faststart',f'iv{n}.mp4')
+    for n in (1,2):ff('-f','lavfi','-i','testsrc2=s=1280x720:r=25:d=240','-f','lavfi','-i','sine=f=%d:d=240'%(300*n),'-vf',"drawtext=text='ÖZET':fontsize=44:fontcolor=white:box=1:boxcolor=black@0.7:boxborderw=12:x=60:y=60:enable='lt(t,%d)'"%(75*n),'-c:v','libx264','-preset','ultrafast','-pix_fmt','yuv420p','-g','50','-c:a','aac','-shortest','-movflags','+faststart',f'oz{n}.mp4')
     open('ok','w').write('1')
 P={'/':'''<title>Alle Formate</title><h3>MP4</h3><video src="/a.mp4" width=200 preload=metadata></video><h3>WebM im Shadow DOM</h3><div id=s></div><h3>iFrame fremde Seite</h3><iframe src="http://HOST:8001/rahmen" width=300 height=200></iframe>
 <h3>Erst nach Klick</h3><button class="play-button" id=k>Start</button><div id=z></div><a href="/verboten.mp4">Download</a>

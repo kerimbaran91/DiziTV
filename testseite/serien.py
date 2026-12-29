@@ -11,6 +11,8 @@ def seite(p,q):
         k=p[7:];return '<title>%s</title>'%p[1:]+('<script type="application/ld+json">{"@context":"https://schema.org","@type":"TVSeries","name":"x","image":{"@type":"ImageObject","url":"/cov.jpg"}}</script>' if k=='1' else '')+'<h1>%s</h1><img src="/logo.jpg" class=logo><div class="episodes">'%p[1:].capitalize()+''.join('<a href="/bf%s/%d">Folge %d</a> '%(k,i,i) for i in range(1,5))+'</div>'
     if p[:3]=='/bf' and p[4:5]=='/':
         k,i=p[3],p[5:];return '<title>Folge</title>'+('<meta property="og:image" content="/%s">'%('og%s.jpg'%i if k=='3' else 'logo.jpg') if k in'34' else '')+'<h1>Folge %s</h1>'%i+('<iframe src="http://HOST:8001/baup/nurseite" width=640 height=360 allow="autoplay"></iframe>' if k=='4' else '<video src="/bv%s.mp4" width=640 height=360 controls></video>'%i)
+    if p=='/ozetserie':return '<title>Ozetserie</title><h1>Ozetserie</h1><div class="episodes">'+''.join('<a href="/ozf/%d">Folge %d</a> '%(i,i) for i in (1,2))+'</div>'
+    if p[:5]=='/ozf/':return '<title>Folge</title><h1>Folge</h1><video src="/oz%s.mp4" width=640 height=360 controls></video>'%p[5:]
     if p=='/introserie':return '<title>Introserie</title><h1>Introserie</h1><div class="episodes">'+''.join('<a href="/ivf/%d">Folge %d</a> '%(i,i) for i in range(1,5))+'</div>'
     if p[:5]=='/ivf/':return '<title>Folge</title><h1>Folge</h1><video src="/iv%s.mp4" width=640 height=360 controls></video>'%p[5:]
     if p=='/unklar':return '<title>Unklar</title><h1>Auswahl</h1><div class=x><a href="/a1">1</a><a href="/a2">2</a><a href="/a3">3</a><a href="/a4">4</a></div>'
