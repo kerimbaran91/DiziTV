@@ -1,0 +1,22 @@
+== f1
+== f2
+== f3
+== direkt
+== weiter
+== kurz
+== web
+--------- beginning of main
+12-29 21:59:44.004  6572  6572 I DiziTV  : Messung 134 ms  (+134)  Seitenaufruf
+12-29 21:59:44.180  6572  6572 I DiziTV  : Messung 310 ms  (+176)  Seitengerüst fertig
+12-29 21:59:44.220  6572  6572 I DiziTV  : Messung 349 ms  (+39)  Seite antwortet
+12-29 21:59:44.222  6572  6572 I DiziTV  : Messung 351 ms  (+2)  Seite vollständig geladen
+12-29 21:59:45.918  6572  6572 I DiziTV  : Folgen einlesen: http://10.0.2.2:8000/bau/nurseite
+12-29 21:59:46.519  6572  6572 I DiziTV  : Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-29 21:59:46.519  6572  6572 I DiziTV  : Folgen fertig: 2
+12-29 21:59:47.710  6572  6572 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/65758179-03c0-4d98-8f7b-0b917ce6a809
+12-29 21:59:50.972  6572  6572 I DiziTV  : Bild Cover nurseite: nicht moeglich, keine direkte Quelle
+12-29 21:59:51.813  6572  6572 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob] blob:http://10.0.2.2:8001/644a472b-4718-4683-9e5a-463284d65d25
+12-29 21:59:55.229  6572  6572 I DiziTV  : Bild nurseite S1 F2: nicht moeglich, keine direkte Quelle
+12-29 21:59:58.227  6572  6572 I DiziTV  : Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob] blob:http://10.0.2.2:8001/1dcc2a60-eab4-4c4c-8b9d-eb310411859c
+12-29 22:00:01.723  6572  6572 I DiziTV  : Bild nurseite S1 F1: nicht moeglich, keine direkte Quelle
+== kanald

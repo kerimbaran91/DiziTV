@@ -1,0 +1,7 @@
+-rw-r--r-- 1 runner runner 2271389 Dec 29 21:47 /tmp/l1
+-rw-r--r-- 1 runner runner  283985 Dec 29 21:47 /tmp/l2
+-rw-r--r-- 1 runner runner  515082 Dec 29 21:47 /tmp/l3
+/tmp/l1: 70255 Regeln, 54575 Server, 445 ms
+/tmp/l2: 5272 Regeln, 319 Server, 51 ms
+/tmp/l3: 5294 Regeln, 207 Server, 66 ms
+Werbeblocker-Pruefungen ok
