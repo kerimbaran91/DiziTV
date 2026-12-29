@@ -9,7 +9,7 @@ import java.util.*;
   /** So lange kam vom Server nichts mehr (ms). */
   long silent() { return android.os.SystemClock.elapsedRealtime() - moved; }
   private final ExoPlayer p; private final PlayerView view; private Cb cb; private boolean ready;
-  Vid(Context c, String url, int kind, Map<String,String> headers, int startMs, boolean site, final int need, String au, int akind, Map<String,String> ahead, String cap, Cb callback) {
+  Vid(Context c, String url, int kind, Map<String,String> headers, int startMs, boolean site, final int need, String au, int akind, Map<String,String> ahead, String cap, IntroScan hoerer, Cb callback) {
     super(c); web = site; cb = callback; setFocusable(false);
     view = new PlayerView(c); view.setUseController(false); view.setShutterBackgroundColor(0xFF000000); view.setFocusable(false); view.setClickable(false); view.setDescendantFocusability(FOCUS_BLOCK_DESCENDANTS); addView(view, -1, -1);
     Map<String,String> h = new HashMap<String,String>(headers); String ua = h.remove("User-Agent");
@@ -20,7 +20,7 @@ import java.util.*;
     DefaultMediaSourceFactory msf = new DefaultMediaSourceFactory(src);
     // Abgelehnte Anfragen (4xx) nicht wiederholen, vor dem Start hoechstens ein zweiter Versuch: danach uebernimmt der Player der Webseite
     if (site) msf.setLoadErrorHandlingPolicy(new androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy() { @Override public long getRetryDelayMsFor(LoadErrorInfo i) { if (i.exception instanceof HttpDataSource.InvalidResponseCodeException && ((HttpDataSource.InvalidResponseCodeException) i.exception).responseCode / 100 == 4) return C.TIME_UNSET; return started ? super.getRetryDelayMsFor(i) : i.errorCount > 1 ? C.TIME_UNSET : 200; } @Override public int getMinimumLoadableRetryCount(int t) { return started ? 6 : 1; } });
-    p = new ExoPlayer.Builder(c, new DefaultRenderersFactory(c).setEnableDecoderFallback(true)).setMediaSourceFactory(msf)
+    p = new ExoPlayer.Builder(c, (hoerer == null ? new DefaultRenderersFactory(c) : hoerer.renderer(c)).setEnableDecoderFallback(true)).setMediaSourceFactory(msf)
       .setBandwidthMeter(site ? new androidx.media3.exoplayer.upstream.DefaultBandwidthMeter.Builder(c).setInitialBitrateEstimate(8000000).build() : androidx.media3.exoplayer.upstream.DefaultBandwidthMeter.getSingletonInstance(c)).setLoadControl(new DefaultLoadControl.Builder().setBufferDurationsMs(15000, 50000, site ? 600 : 1000, 2500).build()).setReleaseTimeoutMs(1500).build();
     // Gewaehlte Aufloesung ist die Obergrenze; darunter wird nur bei langsamem Internet geschaltet
     if (site && cap.matches("\\d+x\\d+")) { int w = Integer.parseInt(cap.split("x")[0]), g = Integer.parseInt(cap.split("x")[1]); p.setTrackSelectionParameters(p.getTrackSelectionParameters().buildUpon().setMaxVideoSize(w + 16, Math.max(g, w) + 16).build()); }

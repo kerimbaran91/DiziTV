@@ -98,6 +98,15 @@ Auf Wunsch des Nutzers. Schalter in der Quellenliste, dazu „Ohne Werbeblocker 
 - Mit Haken startet jede Folge ab dieser Zeit; eine spätere gemerkte Stelle geht vor.
 - Ist eine Folge kürzer als die Zeit, startet sie von vorne. Livestreams und Videos ohne Spulen haben keinen Knopf.
 
+## Intro-Scan (seit 2.10)
+
+- Nur bei Serien mit Haken. Ohne Haken bleibt der Player unverändert, es wird nichts mitgehört.
+- Hört beim Anschauen die ersten 15 Minuten mit und speichert 20 Kennzahlen je Sekunde, keinen Ton. Alles bleibt auf dem Gerät und wird mit der Serie oder über „Löschen“ entfernt.
+- Gelernt wird das längste gemeinsame Stück zweier Folgen (15 Sekunden bis 4 Minuten). Danach werden die Aufzeichnungen gelöscht, nur das Muster bleibt (bis zu drei, z. B. je Staffel).
+- Erkannt wird etwa 3 Sekunden nach Beginn der Musik. Die Zeiten werden je Folge gemerkt.
+- Nicht möglich im Player der Webseite, bei Kopierschutz und bei Ton, den erst der Fernseher entschlüsselt (Durchleitung).
+- Gemessen an 8 Folgen Küçük Ağa mit künstlich verschobenem Anfang: 168 von 168 erkannt, kein Fehlalarm.
+
 ## Technische Grenzen
 
 - **DRM** (Widevine, PlayReady, FairPlay): Die Quelle wird angezeigt, aber nicht abgespielt.

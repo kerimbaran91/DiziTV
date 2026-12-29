@@ -22,6 +22,16 @@ if not os.path.exists('ok'):
     for n in range(1,5):ff('-f','lavfi','-i','testsrc2=s=640x360:r=25:d=60','-vf','hue=h=%d'%(n*80)+(",drawbox=x=0:y=0:w=iw:h=ih:color=black:t=fill:enable='lt(t,9)'" if n==2 else ''),'-c:v','libx264','-pix_fmt','yuv420p','-g','50','-movflags','+faststart','bv%d.mp4'%n);ff('-f','lavfi','-i','mandelbrot=s=480x270','-vf','hue=h=%d'%(n*70),'-frames:v','1','og%d.jpg'%n)
     ff('-f','lavfi','-i','mandelbrot=s=400x600','-frames:v','1','cov.jpg');ff('-f','lavfi','-i','color=c=red:s=300x300','-frames:v','1','logo.jpg')
     ff('-f','lavfi','-i','testsrc2=s=640x480:r=25:d=90','-c:v','libx264','-pix_fmt','yuv420p','-g','50','-movflags','+faststart','vier.mp4');ff('-f','lavfi','-i','testsrc2=s=640x268:r=25:d=90','-vf','pad=640:360:0:46','-c:v','libx264','-pix_fmt','yuv420p','-g','50','-movflags','+faststart','balken.mp4')
+    # Introserie: Szene, gleiche Musik (30 s), Rest; die Szene ist jedes Mal anders lang
+    import random,math,array,wave
+    def musik(saat,s):
+        z=random.Random(saat);r=array.array('h')
+        for k in range(int(s/.3)):
+            t=[(z.uniform(320,2800),z.uniform(0,6)) for _ in range(5)];r.extend(int(sum(math.sin(2*math.pi*f*i/12000+q) for f,q in t)*3500) for i in range(3600))
+        return r
+    for n,v in enumerate((18,33,24,39),1):
+        with wave.open('iv.wav','wb') as w:w.setnchannels(1);w.setsampwidth(2);w.setframerate(12000);w.writeframes((musik(n,v)+musik(99,30)+musik(50+n,60)).tobytes())
+        ff('-f','lavfi','-i',f'testsrc2=s=640x360:r=25:d={v+90}','-i','iv.wav','-c:v','libx264','-pix_fmt','yuv420p','-g','50','-c:a','aac','-ar','48000','-ac','2','-shortest','-movflags','+faststart',f'iv{n}.mp4')
     open('ok','w').write('1')
 P={'/':'''<title>Alle Formate</title><h3>MP4</h3><video src="/a.mp4" width=200 preload=metadata></video><h3>WebM im Shadow DOM</h3><div id=s></div><h3>iFrame fremde Seite</h3><iframe src="http://HOST:8001/rahmen" width=300 height=200></iframe>
 <h3>Erst nach Klick</h3><button class="play-button" id=k>Start</button><div id=z></div><a href="/verboten.mp4">Download</a>

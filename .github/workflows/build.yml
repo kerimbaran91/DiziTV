@@ -21,7 +21,7 @@ jobs:
           BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1)
           $BT/zipalign -f 4 out-ci/unsigned.apk /tmp/a.apk
           $BT/apksigner sign --ks /tmp/t.jks --ks-pass pass:android --out /tmp/test.apk /tmp/a.apk
-          curl -sfL -o /tmp/v281.apk https://github.com/kerimbaran91/DiziTV/releases/download/v22/DiziTV_v2.8.1.apk && $BT/apksigner sign --ks /tmp/t.jks --ks-pass pass:android --out /tmp/alt281.apk /tmp/v281.apk
+          curl -sfL -o /tmp/v29.apk https://github.com/kerimbaran91/DiziTV/releases/download/v23/DiziTV_v2.9.apk && $BT/apksigner sign --ks /tmp/t.jks --ks-pass pass:android --out /tmp/alt29.apk /tmp/v29.apk
       - name: Ergebnis des Builds ablegen
         if: always()
         run: |
@@ -45,6 +45,7 @@ jobs:
           - { zweig: ci-handy, skript: handytest, ziel: google_apis, arch: x86_64, profil: pixel_6 }
           - { zweig: ci-format, skript: format, ziel: android-tv, arch: x86, profil: tv_1080p }
           - { zweig: ci-intro, skript: intro, ziel: android-tv, arch: x86, profil: tv_1080p }
+          - { zweig: ci-scan, skript: scan, ziel: android-tv, arch: x86, profil: tv_1080p }
           - { zweig: ci-intro2, skript: introhandy, ziel: google_apis, arch: x86_64, profil: pixel_6 }
           - { zweig: ci-bild, skript: bilder, ziel: android-tv, arch: x86, profil: tv_1080p }
     steps:

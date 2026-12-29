@@ -1,0 +1,32 @@
+#!/bin/bash
+# Intro-Scan: mithoeren, lernen, erkennen, Knopf, automatisch ueberspringen.
+adb(){ timeout 60 "$(which adb)" "$@"; }
+O=uit; mkdir -p $O; P=com.kerim.dizitv; adb logcat -G 8M; S=http://10.0.2.2:8000
+shot(){ adb exec-out screencap -p > $O/$1.png; }
+lg(){ adb logcat -d -s DiziTV:*; }
+k(){ for x in "$@"; do adb shell input keyevent $x; sleep 0.8; done; }
+mal(){ for i in $(seq $1); do adb shell input keyevent $2; sleep 0.3; done; }
+wart(){ for i in $(seq $2); do lg | grep -qE -- "$1" && return 0; sleep 1; done; return 1; }
+pruef(){ if wart "$1" $2; then echo "OK $3" >> $O/result.txt; else echo "FEHLT: $3" >> $O/result.txt; lg | grep -v Messung | tail -6 >> $O/result.txt; fi; }
+nicht(){ if lg | grep -qE -- "$1"; then echo "FEHLT: $2" >> $O/result.txt; lg | grep -E -- "$1" | tail -3 >> $O/result.txt; else echo "OK $2" >> $O/result.txt; fi; }
+sichern(){ { echo "== $1"; lg; } >> $O/protokoll.txt; }
+xml(){ adb shell uiautomator dump /sdcard/u.xml > /dev/null; adb shell cat /sdcard/u.xml; }
+hat(){ xml > /tmp/h.xml; grep -qE "text=\"$1\"" /tmp/h.xml && echo "OK $2" >> $O/result.txt || { echo "FEHLT: $2" >> $O/result.txt; grep -oE 'text="[^"]+"' /tmp/h.xml | head -12 >> $O/result.txt; }; }
+raus(){ for i in 1 2 3; do k BACK; sleep 1; xml | grep -q "Folgen aktualisieren" && return; done; }
+send(){ adb logcat -c; adb shell am start -n $P/.MainActivity -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "$1" > /dev/null; }
+probe(){ k DPAD_CENTER; wart "Inhalt: |Erste Medienquelle|laeuft in der Seite" 40; sleep 7; k DPAD_CENTER; wart "erstes Bild" 40; sleep 3; }
+adb install -r /tmp/test.apk; adb shell am start -n $P/.MainActivity; sleep 45; adb shell am force-stop $P; adb shell am start -n $P/.MainActivity; sleep 6
+nah(){ w=$(lg | grep -oP "$1" | tail -1); if [ -n "$w" ] && [ $w -ge $2 ] && [ $w -le $3 ]; then echo "OK $4 ($w)" >> $O/result.txt; else echo "FEHLT: $4 ($w, soll $2 bis $3)" >> $O/result.txt; fi; }
+send $S/wahl; wart "Folgen fertig: 5" 40; sleep 2; probe; k DPAD_CENTER; wart "Quelle gewaehlt" 10; sleep 3; nicht "Intro" "Ohne Einstellung passiert nichts"; k BACK BACK BACK
+send $S/introserie; wart "Folgen fertig: 4" 40; sleep 3; k DPAD_RIGHT DPAD_CENTER DPAD_DOWN DPAD_DOWN DPAD_CENTER; sleep 1; shot 01_fenster; k DPAD_UP; sleep 1; shot 02_minuten_aus; k DPAD_DOWN DPAD_DOWN; k DPAD_DOWN; shot 02b; k DPAD_CENTER; pruef "Intro Introserie: 0 scan$" 5 "Intro-Scan eingeschaltet"; sleep 1; shot 03_knopf
+[ "$(lg | grep -c 'Introserie: 0 scan$')" -ge 1 ] || echo "Hinweis: Reihenfolge im Fenster pruefen" >> $O/result.txt
+k DPAD_LEFT; probe; k DPAD_CENTER; wart "Quelle gewaehlt" 10; pruef "Intro-Scan hoert audio/raw" 5 "App hoert mit"; pruef "Intro-Scan: S1 F2" 130 "Folge 2 von selbst"; pruef "Intro-Scan: 1[0-9][0-9] s gemerkt, 1 Folgen" 5 "Folge 1 gemerkt"; pruef "Intro-Scan: S1 F3" 140 "Folge 3 von selbst"; pruef "Intro gelernt" 15 "Intro aus zwei Folgen gelernt"; nah "gelernt: \K\d+" 28500 31000 "Laenge stimmt"; nah "vorher ab \K\d+" 17000 19500 "Beginn in Folge 1"; nah "hier ab \K\d+" 32000 34500 "Beginn in Folge 2"
+pruef "Intro erkannt" 45 "Intro in Folge 3 erkannt"; pruef "Intro-Knopf da" 3 "Knopf erscheint"; shot 04_knopf; nah "erkannt: \K\d+" 23000 25500 "Beginn in Folge 3"; nah "erkannt: \d+ bis \K\d+" 53000 55500 "Ende in Folge 3"; nah "Intro da: Stelle \K\d+" 25000 30000 "Knopf kurz nach Beginn"; k DPAD_CENTER; pruef "Intro uebersprungen: .* -> 5[345]" 3 "OK springt hinter das Intro"; sleep 2; shot 05_danach; sichern lernen; raus; sleep 1; shot 06_serie; hat "Intro-Scan  ✓" "Haken auf dem Knopf"
+adb logcat -c; k DPAD_RIGHT DPAD_CENTER; sleep 1; shot 07_gelernt; hat "Intro erkannt, 0:(29|30|31) lang." "Fenster zeigt das Ergebnis"; k DPAD_DOWN DPAD_CENTER DPAD_DOWN DPAD_CENTER; pruef "Intro Introserie: 0 scan direkt" 5 "Beide Haken gespeichert"; sleep 1; shot 08_beide
+k DPAD_LEFT DPAD_CENTER; wart "erstes Bild" 40; sleep 2; adb logcat -c; k MEDIA_NEXT; pruef "Intro-Scan: S1 F4" 30 "Folge 4"; pruef "Intro automatisch uebersprungen" 70 "Springt von selbst"; nah "automatisch uebersprungen: \K\d+" 40000 45500 "Szene davor lief ganz"; nah "automatisch uebersprungen: \d+ -> \K\d+" 68000 70500 "Ziel hinter dem Intro"; nicht "Intro-Knopf da" "Kein Knopf dabei"; sleep 2; shot 09_automatisch; adb logcat -c; k DPAD_LEFT DPAD_LEFT DPAD_LEFT; sleep 4; nicht "automatisch uebersprungen" "Zurueckspulen ins Intro bleibt moeglich"; sichern direkt; raus
+adb shell am force-stop $P; adb shell am start -n $P/.MainActivity > /dev/null; sleep 6; k DPAD_CENTER; sleep 3; hat "Intro-Scan  ✓  ·  direkt" "Nach Neustart noch da"; adb logcat -c; k DPAD_CENTER; wart "erstes Bild" 40; sleep 1; k MEDIA_PREVIOUS; sleep 6; k MEDIA_PREVIOUS; pruef "S1 F2, gelernt 1, Zeit bekannt" 20 "Zeit der Folge gemerkt"; pruef "automatisch uebersprungen" 60 "Bekannte Folge"; nah "automatisch uebersprungen: \K\d+" 32000 34500 "Springt gleich am Anfang des Intros"; sichern bekannt; raus
+adb logcat -c; k DPAD_RIGHT DPAD_CENTER DPAD_DOWN DPAD_DOWN DPAD_RIGHT; shot 10_loeschen; k DPAD_CENTER; pruef "Intro Introserie: 0$" 5 "Loeschen schaltet alles aus"; sleep 1; adb logcat -c; k DPAD_LEFT DPAD_CENTER; wart "erstes Bild" 40; sleep 4; nicht "Intro" "Danach wieder ganz normal"; raus; k BACK
+send $S/bau/nurseite; wart "Folgen fertig: 2" 40; sleep 3; k DPAD_RIGHT DPAD_CENTER DPAD_DOWN DPAD_DOWN DPAD_CENTER DPAD_DOWN DPAD_DOWN DPAD_CENTER; sleep 1; k DPAD_LEFT; probe; k DPAD_CENTER; wart "Quelle gewaehlt" 10; sleep 3; raus; k DPAD_RIGHT DPAD_CENTER; sleep 1; shot 11_webseite; hat "Diese Serie läuft im Player.*" "Hinweis beim Webseiten-Player"; k BACK BACK
+# echte Serie: zwei Folgen je 2:40 anhoeren
+send "https://www.kanald.com.tr/kucuk-aga/bolumler"; wart "vorbereitet" 150; sleep 2; k DPAD_RIGHT DPAD_CENTER DPAD_DOWN DPAD_DOWN DPAD_CENTER DPAD_DOWN DPAD_DOWN DPAD_CENTER; sleep 1; adb logcat -c; k DPAD_LEFT DPAD_CENTER; wart "erstes Bild" 60; sleep 160; k MEDIA_NEXT; wart "Intro-Scan: S1 F2" 10; wart "gemerkt, 1 Folgen" 10; sleep 170; k MEDIA_NEXT; pruef "Intro gelernt" 30 "Kanal D: gelernt"; pruef "Intro erkannt" 90 "Kanal D: in der dritten Folge erkannt"; pruef "Intro-Knopf da" 3 "Kanal D: Knopf"; shot 12_kanald; k DPAD_CENTER; pruef "Intro uebersprungen" 3 "Kanal D: springt"; sleep 8; shot 13_kanald_danach; lg | grep -E "Intro|Laenge" > $O/kanald.txt; sichern kanald; raus
+adb logcat -d -b crash > $O/crash.txt; cat $O/result.txt; true
