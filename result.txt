@@ -1,0 +1,37 @@
+OK Suchergebnisse als Katalog
+OK Laedt beim Blaettern nach
+OK Alle vier Seiten, dann Schluss
+OK Kachel spielt
+OK Richtiges Hauptvideo (Kachel 86)
+OK Qualitaet im Player waehlbar
+OK Zurueck an derselben Kachel (86)
+OK Startseite: nur der Katalog, keine Katalogvideos
+OK Kurzes echtes Hauptvideo (Kachel 5)
+OK Endlosseite: 90 Videos
+OK Mehr-laden-Knopf: 24 Videos
+OK Kachel ohne Adresse
+OK Kachel fuehrt zur Serie
+OK Seite ohne Videos: Hinweis
+OK Vorschlaege gefunden
+OK Ton bleibt an (erstes Lesen)
+OK Zweimal Runter oeffnet sie
+OK Hoch schliesst
+OK Wieder auf
+OK Zurueck schliesst
+OK Vorschlag spielt (Video 3)
+OK Neue Vorschlaege zum neuen Video
+OK Zurueck zum vorigen Video
+OK Voriges Video laeuft weiter
+OK Vorschlaege auch bei gemerkter Quelle
+OK Ton bleibt an (leises Laden)
+OK Seite wird wieder geschlossen
+OK Danach wieder im Katalog
+OK Spaet geladene Vorschlaege
+OK Vorschlaege laden nach
+OK Kachel fuehrt zu einer Uebersicht: oeffnet als Katalog
+OK Video aus der Unteruebersicht spielt
+OK Vorschlaege: 44 statt 4 nach dem Durchrollen
+OK Mehrere Bloecke: 24 statt 4 Vorschlaege
+OK Ohne Vorschlaege bleibt der Player gleich
+OK Nach Update: Fortsetzen spielt
+OK Nach Update: gemerkte Quelle gilt weiter

@@ -1,0 +1,8 @@
+Ton im Katalog (stumm erwartet): - STREAM_MUSIC: Muted: true Muted Internally: false 
+12-29 21:49:55.519  4396  4396 I DiziTV  : Katalog: erste Kacheln nach 427 ms
+0
+12-29 21:50:27.545  4396  4396 I DiziTV  : erstes Bild nach 1083 ms, Stelle 0
+12-29 21:50:53.929  4396  4396 I DiziTV  : erstes Bild nach 401 ms, Stelle 21816
+12-29 21:54:45.420  7286  7286 I DiziTV  : Vorschlaege: 12
+12-29 21:54:45.759  7286  7286 I DiziTV  : erstes Bild nach 1318 ms, Stelle 0
+Vorbereitung 2.12.1: gewaehlt: HLS|1280x720|3

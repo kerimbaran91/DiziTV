@@ -1,0 +1,29 @@
+Ton nach Neustart: false
+Ton nach Neustart: false
+Ton nach Neustart: false
+Ton nach Neustart: false
+Ton nach Neustart: false
+Ton nach Neustart: false
+Ton nach Neustart: false
+- STREAM_MUSIC:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:3
+   Current: 2 (speaker): 3, 40000000 (default): 3
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_MUSIC
+- STREAM_MUSIC:
+   Muted: false
+   Muted Internally: false
+   Min: 0
+   Max: 15
+   streamVolume:3
+   Current: 2 (speaker): 3, 40000000 (default): 3
+   Devices: speaker(2)
+   Volume Group: AUDIO_STREAM_MUSIC
+Ton nach Neustart: false
+Ton nach Neustart: false
+Ton nach Neustart: false
+Ton nach Neustart: false
