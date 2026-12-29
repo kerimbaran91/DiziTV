@@ -1,0 +1,98 @@
+== erste
+--------- beginning of main
+12-29 21:51:04.648  4146  4976 I DiziTV  : Intro-Scan: S1 F40, gelernt 0
+12-29 21:51:04.669  4146  4146 I DiziTV  : Seite wird geöffnet [Seite antwortet nicht, Player fehlt, 0 Klicks, 0 Adressen, ] 22 ms
+12-29 21:51:05.169  4146  4146 I DiziTV  : Video wird gesucht [Seite ok, Player fehlt, 0 Klicks, 0 Adressen, visible, 20 B/s, 76 Skripte, Fenster: Arama muhteşem ikili ARAMA SONUÇLARI Sonuç bulunamadı... DİĞ] 521 ms
+12-29 21:51:10.253  4146  4146 I DiziTV  : Video wird geprüft [Seite ok, Player fehlt, 0 Klicks, 1 Adressen, visible, 33 B/s, 108 Skripte, Fenster: Arama muhteşem ikili ARAMA SONUÇLARI Sonuç bulunamadı... DİĞ] 5605 ms
+12-29 21:51:12.077  4146  5008 I DiziTV  : Intro-Scan hoert audio/raw 44100 Hz, 2 Kanaele
+12-29 21:51:12.106  4146  4976 I DiziTV  : Intro-Scan: Ton ab 12 ms
+12-29 21:51:12.130  4146  4146 I DiziTV  : erstes Bild nach 7482 ms, Stelle 0
+12-29 21:51:12.204  4146  4146 I DiziTV  : bereit nach 7556 ms, Laenge 5399600
+12-29 21:51:16.644  4146  4146 I DiziTV  : Schrift: Hinweistafel
+12-29 21:51:16.644  4146  4146 I DiziTV  : Vorspann da: 0 bis 5500
+12-29 21:51:16.644  4146  4146 I DiziTV  : Intro automatisch uebersprungen: 4493 -> 5500
+12-29 21:51:16.701  4146  4146 I DiziTV  : Ausgelassene Bilder: 4 in 4517 ms
+12-29 21:51:17.089  4146  4976 I DiziTV  : Intro-Scan: Ton ab 5515 ms
+12-29 21:53:36.257  4146  4146 I DiziTV  : Schrift: Ozet
+12-29 21:53:39.313  4146  4146 I DiziTV  : Schrift: Ozet
+12-29 21:53:39.313  4146  4146 I DiziTV  : Ozet laeuft seit 141634
+12-29 21:53:39.316  4146  4146 I DiziTV  : Ozet-Suche ab 145153
+12-29 21:53:45.589  4146  4146 I DiziTV  : Schrift: Ozet
+12-29 21:53:45.589  4146  4146 I DiziTV  : Ozet-Suche: 175153 ja, 3347 + 2930 ms
+12-29 21:53:48.175  4146  4146 I DiziTV  : Schrift: Ozet
+12-29 21:53:48.175  4146  4146 I DiziTV  : Ozet-Suche: 208040 ja, 308 + 2277 ms
+12-29 21:53:50.921  4146  4146 I DiziTV  : Schrift: Ozet
+12-29 21:53:50.921  4146  4146 I DiziTV  : Ozet-Suche: 264040 ja, 281 + 2465 ms
+12-29 21:53:53.803  4146  4146 I DiziTV  : Schrift: Ozet
+12-29 21:53:53.803  4146  4146 I DiziTV  : Ozet-Suche: 320040 ja, 285 + 2597 ms
+12-29 21:53:56.420  4146  4146 I DiziTV  : Schrift: Ozet
+12-29 21:53:56.420  4146  4146 I DiziTV  : Ozet-Suche: 376040 ja, 284 + 2333 ms
+12-29 21:53:59.206  4146  4146 I DiziTV  : Schrift: Ozet
+12-29 21:53:59.206  4146  4146 I DiziTV  : Ozet-Suche: 432040 ja, 298 + 2487 ms
+12-29 21:54:01.709  4146  4146 I DiziTV  : Schrift: Ozet
+12-29 21:54:01.711  4146  4146 I DiziTV  : Ozet-Suche: 488040 ja, 317 + 2188 ms
+12-29 21:54:04.850  4146  4146 I DiziTV  : Ozet-Suche: 544040 nein, 665 + 2474 ms
+12-29 21:54:08.419  4146  4146 I DiziTV  : Schrift: Ozet
+12-29 21:54:08.419  4146  4146 I DiziTV  : Ozet-Suche: 512040 ja, 672 + 2897 ms
+12-29 21:54:11.447  4146  4146 I DiziTV  : Schrift: Ozet
+12-29 21:54:11.447  4146  4146 I DiziTV  : Ozet-Suche: 528040 ja, 353 + 2674 ms
+12-29 21:54:14.326  4146  4146 I DiziTV  : Schrift: Ozet
+12-29 21:54:14.326  4146  4146 I DiziTV  : Ozet-Suche: 536040 ja, 327 + 2551 ms
+12-29 21:54:17.262  4146  4146 I DiziTV  : Schrift: Ozet
+12-29 21:54:17.262  4146  4146 I DiziTV  : Ozet-Suche: 540040 ja, 202 + 2734 ms
+12-29 21:54:19.788  4146  4146 I DiziTV  : Schrift: Ozet
+12-29 21:54:19.788  4146  4146 I DiziTV  : Ozet-Suche: 542040 ja, 172 + 2354 ms
+12-29 21:54:23.896  4146  4146 I DiziTV  : Ozet-Suche: 543040 nein, 1637 + 2471 ms
+12-29 21:54:26.922  4146  4146 I DiziTV  : Ozet-Suche: 552040 nein, 273 + 2752 ms
+12-29 21:54:26.922  4146  4146 I DiziTV  : Ozet-Suche: bis 542240, 15 Bilder in 47609 ms
+12-29 21:54:26.933  4146  4146 I DiziTV  : Ozet da: 141634 bis 542240
+12-29 21:54:26.933  4146  4146 I DiziTV  : Ozet: 141634 bis 542240
+12-29 21:54:26.952  4146  4146 I DiziTV  : Intro automatisch uebersprungen: 195064 -> 542240
+12-29 21:54:27.399  4146  4976 I DiziTV  : Intro-Scan: Ton ab 542244 ms
+== zweite
+--------- beginning of main
+12-29 21:54:54.558  4146  4976 I DiziTV  : Intro-Scan: 569 s gemerkt, 1 Folgen
+12-29 21:54:54.558  4146  4976 I DiziTV  : Intro-Scan: nichts Gemeinsames, Vergleich 0 ms
+12-29 21:54:54.558  4146  4976 I DiziTV  : Intro-Scan: S1 F41, gelernt 0
+12-29 21:54:54.702  4146  4146 I DiziTV  : Seite wird geöffnet [Seite antwortet nicht, Player fehlt, 0 Klicks, 0 Adressen, ] 23 ms
+12-29 21:54:55.118  4146  4146 I DiziTV  : Video wird gesucht [Seite ok, Player fehlt, 0 Klicks, 0 Adressen, visible, 1000 B/s, 0 Skripte] 439 ms
+12-29 21:55:00.987  4146  4146 I DiziTV  : Video wird geprüft [Seite ok, Player fehlt, 0 Klicks, 1 Adressen, visible, 26 B/s, 108 Skripte, Fenster: Arama muhteşem ikili ARAMA SONUÇLARI Sonuç bulunamadı... DİĞ] 6308 ms
+12-29 21:55:01.889  4146  4146 I DiziTV  : erstes Bild nach 7210 ms, Stelle 0
+12-29 21:55:01.889  4146  5898 I DiziTV  : Intro-Scan hoert audio/raw 44100 Hz, 2 Kanaele
+12-29 21:55:01.979  4146  4976 I DiziTV  : Intro-Scan: Ton ab 12 ms
+12-29 21:55:02.168  4146  4146 I DiziTV  : bereit nach 7489 ms, Laenge 5699440
+12-29 21:55:05.309  4146  4146 I DiziTV  : Schrift: Hinweistafel
+12-29 21:55:05.309  4146  4146 I DiziTV  : Vorspann da: 0 bis 5500
+12-29 21:55:05.309  4146  4146 I DiziTV  : Intro automatisch uebersprungen: 3182 -> 5500
+12-29 21:55:05.429  4146  4976 I DiziTV  : Intro-Scan: Ton ab 5515 ms
+== dritte
+--------- beginning of main
+12-29 21:59:27.307  4146  4976 I DiziTV  : Intro-Scan: 267 s gemerkt, 2 Folgen
+12-29 21:59:27.422  4146  4146 I DiziTV  : Seite wird geöffnet [Seite antwortet nicht, Player fehlt, 0 Klicks, 0 Adressen, ] 24 ms
+12-29 21:59:27.466  4146  4976 I DiziTV  : Sponsor gelernt: 7950 ms, hier ab 5650, vorher ab 5750
+12-29 21:59:27.467  4146  4976 I DiziTV  : Intro gelernt: 117450 ms, hier ab 22400, vorher ab 22400, Vergleich 160 ms
+12-29 21:59:27.467  4146  4976 I DiziTV  : Intro-Scan: S1 F43, gelernt 1
+12-29 21:59:27.897  4146  4146 I DiziTV  : Video wird gesucht [Seite ok, Player fehlt, 0 Klicks, 0 Adressen, visible, 20 B/s, 71 Skripte, Fenster: Arama muhteşem ikili ARAMA SONUÇLARI Sonuç bulunamadı... DİĞ] 499 ms
+12-29 21:59:33.400  4146  4146 I DiziTV  : Video wird geprüft [Seite ok, Player fehlt, 0 Klicks, 1 Adressen, visible, 28 B/s, 108 Skripte, Fenster: Arama muhteşem ikili ARAMA SONUÇLARI Sonuç bulunamadı... DİĞ] 6002 ms
+12-29 21:59:34.654  4146  7092 I DiziTV  : Intro-Scan hoert audio/raw 44100 Hz, 2 Kanaele
+12-29 21:59:34.716  4146  4146 I DiziTV  : erstes Bild nach 7318 ms, Stelle 0
+12-29 21:59:34.849  4146  4976 I DiziTV  : Intro-Scan: Ton ab 12 ms
+12-29 21:59:34.852  4146  4146 I DiziTV  : bereit nach 7454 ms, Laenge 5658000
+12-29 21:59:34.902  4146  4146 I DiziTV  : Vorauslauschen ab 0
+12-29 21:59:37.194  4146  4976 I DiziTV  : Sponsor erkannt: 5662 bis 13812, bei 7962
+12-29 21:59:37.227  4146  4146 I DiziTV  : Sponsor da: 5662 bis 13812
+12-29 21:59:38.502  4146  4146 I DiziTV  : Schrift: Hinweistafel
+12-29 21:59:38.502  4146  4146 I DiziTV  : Vorspann da: 0 bis 5500
+12-29 21:59:38.505  4146  4146 I DiziTV  : Intro automatisch uebersprungen: 3367 -> 13812
+12-29 21:59:38.631  4146  4976 I DiziTV  : Intro-Scan: Ton ab 13828 ms
+12-29 21:59:39.701  4146  4976 I DiziTV  : Intro voraus erkannt: 22362 bis 140012, bei 25712
+12-29 21:59:39.712  4146  4146 I DiziTV  : Intro da: Stelle 14704
+12-29 21:59:39.712  4146  4146 I DiziTV  : Intro da: 22362 bis 140012
+12-29 21:59:39.723  4146  4146 I DiziTV  : Ozet-Suche ab 140012, erst nachsehen
+12-29 21:59:47.387  4146  4146 I DiziTV  : Intro automatisch uebersprungen: 22363 -> 140012
+12-29 21:59:47.406  4146  4146 I DiziTV  : Ausgelassene Bilder: 1 in 8623 ms
+12-29 21:59:47.680  4146  4976 I DiziTV  : Intro-Scan: Ton ab 140029 ms
+12-29 21:59:48.099  4146  4146 I DiziTV  : Ozet-Suche: 143012 nein, 3089 + 5290 ms
+12-29 21:59:50.343  4146  4146 I DiziTV  : Ozet-Suche: 146512 nein, 318 + 1927 ms
+12-29 21:59:52.957  4146  4146 I DiziTV  : Ozet-Suche: 151012 nein, 419 + 2194 ms
+12-29 21:59:52.958  4146  4146 I DiziTV  : Ozet-Suche ohne Ergebnis: kein Ozet, 3 Bilder in 13238 ms

@@ -1,0 +1,22 @@
+OK Serie geladen
+OK Haken gespeichert
+OK Folge startet
+OK Ozet gelesen
+OK Ende im Hintergrund gefunden
+OK Ein Sprung
+FEHLT: Zweite Folge
+12-29 21:55:01.979  4146  4976 I DiziTV  : Intro-Scan: Ton ab 12 ms
+12-29 21:55:02.168  4146  4146 I DiziTV  : bereit nach 7489 ms, Laenge 5699440
+12-29 21:55:05.309  4146  4146 I DiziTV  : Schrift: Hinweistafel
+12-29 21:55:05.309  4146  4146 I DiziTV  : Vorspann da: 0 bis 5500
+12-29 21:55:05.309  4146  4146 I DiziTV  : Intro automatisch uebersprungen: 3182 -> 5500
+12-29 21:55:05.429  4146  4976 I DiziTV  : Intro-Scan: Ton ab 5515 ms
+OK Dritte Folge: Intro
+OK Sucht schon vorher
+FEHLT: Dritte Folge: Ende gefunden
+12-29 21:59:47.406  4146  4146 I DiziTV  : Ausgelassene Bilder: 1 in 8623 ms
+12-29 21:59:47.680  4146  4976 I DiziTV  : Intro-Scan: Ton ab 140029 ms
+12-29 21:59:48.099  4146  4146 I DiziTV  : Ozet-Suche: 143012 nein, 3089 + 5290 ms
+12-29 21:59:50.343  4146  4146 I DiziTV  : Ozet-Suche: 146512 nein, 318 + 1927 ms
+12-29 21:59:52.957  4146  4146 I DiziTV  : Ozet-Suche: 151012 nein, 419 + 2194 ms
+12-29 21:59:52.958  4146  4146 I DiziTV  : Ozet-Suche ohne Ergebnis: kein Ozet, 3 Bilder in 13238 ms
