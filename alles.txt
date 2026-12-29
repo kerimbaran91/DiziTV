@@ -1,0 +1,1641 @@
+--------- beginning of main
+12-29 21:48:51.278 I/lowmemorykiller(  131): Using psi monitors for memory pressure detection
+12-29 21:48:51.278 I/lowmemorykiller(  131): Process polling is supported
+12-29 21:48:51.278 I/lowmemorykiller(  131): Process reaper initialized with 2 threads in the pool
+--------- beginning of system
+12-29 21:48:58.164 I/ActivityManager(  480): Memory class: 192
+12-29 21:49:02.679 I/ActivityManager(  480): Connection with lmkd established
+12-29 21:49:02.679 I/lowmemorykiller(  131): lmkd data connection established
+12-29 21:49:09.904 W/ActivityManager(  480): Unable to start service Intent { act=android.service.notification.NotificationListenerService cmp=com.google.android.tvrecommendations/.NotificationsService } U=0: not found
+12-29 21:49:10.157 I/ActivityManager(  480): System now ready
+12-29 21:49:10.217 W/ActivityManager(  480): com.android.systemui inode == 0 (b/152760674)
+12-29 21:49:10.217 W/ActivityManager(  480): com.google.android.gms inode == 0 (b/152760674)
+12-29 21:49:10.224 I/ActivityManager(  480): Start proc 779:com.android.systemui/u0a97 for service {com.android.systemui/com.android.systemui.wallpapers.ImageWallpaper}
+12-29 21:49:10.229 W/ActivityManager(  480): com.google.android.permissioncontroller inode == 0 (b/152760674)
+12-29 21:49:10.229 W/ActivityManager(  480): com.google.android.gms inode == 0 (b/152760674)
+12-29 21:49:10.241 I/ActivityManager(  480): Start proc 780:com.google.android.permissioncontroller/u0a120 for service {com.google.android.permissioncontroller/com.android.permissioncontroller.permission.service.PermissionControllerServiceImpl}
+12-29 21:49:10.319 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10120. pid: 780
+12-29 21:49:10.515 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10097. pid: 779
+12-29 21:49:10.576 W/ActivityManager(  480): com.android.providers.settings inode == 0 (b/152760674)
+12-29 21:49:10.576 W/ActivityManager(  480): com.google.android.gms inode == 0 (b/152760674)
+12-29 21:49:10.580 I/ActivityManager(  480): Start proc 868:WebViewLoader-x86/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for 
+12-29 21:49:10.656 W/ActivityManager(  480): com.google.android.networkstack.tethering inode == 0 (b/152760674)
+12-29 21:49:10.656 W/ActivityManager(  480): com.google.android.gms inode == 0 (b/152760674)
+12-29 21:49:10.660 I/ActivityManager(  480): Start proc 891:com.android.networkstack.process/1073 for service {com.google.android.networkstack/com.android.server.NetworkStackService}
+12-29 21:49:10.673 I/ActivityManager(  480): Process WebViewLoader-x86 (pid 868) has died: psvc PER 
+12-29 21:49:10.682 I/ActivityManager(  480): Current user:0
+12-29 21:49:10.732 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 1073. pid: 891
+12-29 21:49:10.794 W/ActivityManager(  480): com.google.android.bluetooth inode == 0 (b/152760674)
+12-29 21:49:10.794 W/ActivityManager(  480): com.google.android.gms inode == 0 (b/152760674)
+12-29 21:49:10.830 I/ActivityManager(  480): Start proc 935:com.google.android.bluetooth/1002 for service {com.google.android.bluetooth/com.android.bluetooth.btservice.AdapterService}
+12-29 21:49:10.831 W/ActivityManager(  480): com.android.se inode == 0 (b/152760674)
+12-29 21:49:10.831 W/ActivityManager(  480): com.google.android.gms inode == 0 (b/152760674)
+12-29 21:49:10.839 I/ActivityManager(  480): Start proc 949:com.android.se/1068 for added application com.android.se
+12-29 21:49:10.839 W/ActivityManager(  480): com.android.tv.settings inode == 0 (b/152760674)
+12-29 21:49:10.839 W/ActivityManager(  480): com.google.android.gms inode == 0 (b/152760674)
+12-29 21:49:10.845 I/ActivityManager(  480): Start proc 950:com.android.tv.settings/1000 for top-activity {com.android.tv.settings/com.android.tv.settings.system.FallbackHome}
+12-29 21:49:10.849 W/ActivityManager(  480): Unable to start service Intent { flg=0x100 cmp=com.android.systemui/.keyguard.KeyguardService } U=0: not found
+12-29 21:49:10.947 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 1000. pid: 950
+12-29 21:49:10.961 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 1068. pid: 949
+12-29 21:49:11.009 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 1002. pid: 935
+12-29 21:49:11.104 W/ActivityManager(  480): com.google.android.tv.remote.service inode == 0 (b/152760674)
+12-29 21:49:11.104 W/ActivityManager(  480): com.google.android.gms inode == 0 (b/152760674)
+12-29 21:49:11.116 I/ActivityManager(  480): Start proc 1028:com.google.android.tv.remote.service/u0a81 for service {com.google.android.tv.remote.service/com.google.android.tv.remote.service.AtvRemoteProviderService}
+12-29 21:49:11.298 I/ActivityManager(  480): About to commit checkpoint
+12-29 21:49:11.341 W/ActivityManager(  480): com.google.android.gsf inode == 0 (b/152760674)
+12-29 21:49:11.363 W/ActivityManager(  480): Unable to start service Intent { act=android.service.notification.NotificationListenerService cmp=com.google.android.tvrecommendations/.NotificationsService } U=0: not found
+12-29 21:49:11.363 I/ActivityManager(  480): Start proc 1060:com.google.android.gms.persistent/u0a84 for broadcast {com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService$PersistentTrustedReceiver}
+12-29 21:49:11.366 W/ActivityManager(  480): com.google.android.inputmethod.latin inode == 0 (b/152760674)
+12-29 21:49:11.366 W/ActivityManager(  480): com.google.android.gms inode == 0 (b/152760674)
+12-29 21:49:11.370 I/ActivityManager(  480): User 0 state changed from BOOTING to RUNNING_LOCKED
+12-29 21:49:11.379 I/ActivityManager(  480): Start proc 1064:com.google.android.inputmethod.latin/u0a89 for service {com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME}
+12-29 21:49:11.379 W/ActivityManager(  480): com.google.android.ext.services inode == 0 (b/152760674)
+12-29 21:49:11.379 W/ActivityManager(  480): com.google.android.gms inode == 0 (b/152760674)
+12-29 21:49:11.422 W/ActivityManager(  480): Slow operation: 57ms so far, now at startProcess: returned from zygote!
+12-29 21:49:11.423 W/ActivityManager(  480): Slow operation: 58ms so far, now at startProcess: done updating battery stats
+12-29 21:49:11.424 W/ActivityManager(  480): Slow operation: 58ms so far, now at startProcess: building log message
+12-29 21:49:11.424 I/ActivityManager(  480): Start proc 1071:com.google.android.ext.services/u0a111 for on-hold
+12-29 21:49:11.424 W/ActivityManager(  480): Slow operation: 59ms so far, now at startProcess: starting to update pids map
+12-29 21:49:11.424 W/ActivityManager(  480): Slow operation: 59ms so far, now at startProcess: done updating pids map
+12-29 21:49:11.803 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10089. pid: 1064
+12-29 21:49:11.813 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10081. pid: 1028
+12-29 21:49:11.833 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10111. pid: 1071
+12-29 21:49:11.872 W/ActivityManager(  480): com.google.android.marvin.talkback inode == 0 (b/152760674)
+12-29 21:49:11.872 W/ActivityManager(  480): com.google.android.gms inode == 0 (b/152760674)
+12-29 21:49:11.878 I/ActivityManager(  480): Start proc 1162:com.google.android.marvin.talkback/u0a95 for broadcast {com.google.android.marvin.talkback/com.google.android.accessibility.talkback.BootReceiver}
+12-29 21:49:11.960 I/ActivityManager(  480): com.google.android.devicelockcontroller is exempt from freezer
+12-29 21:49:11.966 W/ActivityManager(  480): com.google.android.devicelockcontroller inode == 0 (b/152760674)
+12-29 21:49:11.966 W/ActivityManager(  480): com.google.android.gms inode == 0 (b/152760674)
+12-29 21:49:11.986 I/ActivityManager(  480): Start proc 1191:com.google.android.devicelockcontroller/u0a117 for broadcast {com.google.android.devicelockcontroller/com.android.devicelockcontroller.receivers.LockedBootCompletedReceiver}
+12-29 21:49:12.062 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10095. pid: 1162
+12-29 21:49:12.133 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10117. pid: 1191
+12-29 21:49:12.145 I/ActivityManager(  480): User 0 state changed from RUNNING_LOCKED to RUNNING_UNLOCKING
+12-29 21:49:12.387 I/ActivityManager(  480): Start proc 1251:com.google.process.gservices/u0a84 for content provider {com.google.android.gsf/com.google.android.gsf.gservices.GservicesProvider}
+12-29 21:49:12.402 I/ActivityManager(  480): Start proc 1255:com.google.android.providers.media.module/u0a103 for service {com.google.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl}
+12-29 21:49:12.407 I/ActivityManager(  480): User 0 state changed from RUNNING_UNLOCKING to RUNNING_UNLOCKED
+12-29 21:49:12.412 I/ActivityManager(  480): Start proc 1258:com.google.android.katniss:interactor/u0a83 for service {com.google.android.katniss/com.google.android.katniss.search.serviceapi.KatnissVoiceInteractionService}
+12-29 21:49:12.458 I/ActivityManager(  480): Start proc 1271:com.android.emulator.multidisplay/1000 for added application com.android.emulator.multidisplay
+12-29 21:49:12.521 I/ActivityManager(  480): Start proc 1280:com.android.providers.tv/u0a61 for broadcast {com.android.providers.tv/com.android.providers.tv.PackageChangedReceiver}
+12-29 21:49:12.552 I/ActivityManager(  480): Start proc 1298:com.google.android.tvrecommendations/u0a82 for service {com.google.android.tvrecommendations/com.google.android.tvrecommendations.NotificationsService}
+12-29 21:49:12.573 W/ActivityManager(  480): Slow operation: 59ms so far, now at startProcess: returned from zygote!
+12-29 21:49:12.585 W/ActivityManager(  480): Slow operation: 60ms so far, now at startProcess: done updating battery stats
+12-29 21:49:12.585 W/ActivityManager(  480): Slow operation: 71ms so far, now at startProcess: building log message
+12-29 21:49:12.585 I/ActivityManager(  480): Start proc 1315:com.android.tv.provision/u0a76 for top-activity {com.android.tv.provision/com.android.tv.provision.DefaultActivity}
+12-29 21:49:12.585 W/ActivityManager(  480): Slow operation: 71ms so far, now at startProcess: starting to update pids map
+12-29 21:49:12.586 W/ActivityManager(  480): Slow operation: 71ms so far, now at startProcess: done updating pids map
+12-29 21:49:12.617 I/ActivityManager(  480): Start proc 1320:com.android.keychain/1000 for service {com.android.keychain/com.android.keychain.KeyChainService}
+12-29 21:49:12.845 I/ActivityManager(  480): Background started FGS: Allowed [callingPackage: com.google.android.tv.remote.service; callingUid: 10081; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.tv.remote.service/.RemoteService }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<null>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-29 21:49:12.924 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10076. pid: 1315
+12-29 21:49:12.936 I/ActivityManager(  480): com.android.managedprovisioning is exempt from freezer
+12-29 21:49:12.967 I/ActivityManager(  480): Start proc 1405:com.android.managedprovisioning/u0a56 for broadcast {com.android.managedprovisioning/com.android.managedprovisioning.ota.PreBootListener}
+12-29 21:49:12.997 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10084. pid: 1251
+12-29 21:49:13.002 W/ActivityManager(  480): Unable to start service Intent { act=com.google.android.gms.gservices.START pkg=com.google.android.gms } U=0: not found
+12-29 21:49:13.002 W/ActivityManager(  480): Unbind failed: could not find connection for android.os.BinderProxy@49f89f0
+12-29 21:49:13.020 I/ActivityManager(  480): Start proc 1417:com.google.android.gms/u0a84 for service {com.google.android.gms/com.google.android.gms.chimera.GmsBoundBrokerService}
+12-29 21:49:13.042 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 1000. pid: 1320
+12-29 21:49:13.076 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 1000. pid: 1271
+12-29 21:49:13.110 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10061. pid: 1280
+12-29 21:49:13.179 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10056. pid: 1405
+12-29 21:49:13.227 I/ActivityManager(  480): Start proc 1484:android.process.acore/u0a54 for content provider {com.android.providers.contacts/com.android.providers.contacts.ContactsProvider2}
+12-29 21:49:13.270 I/ActivityManager(  480): Start proc 1500:com.android.providers.calendar/u0a53 for broadcast {com.android.providers.calendar/com.android.providers.calendar.CalendarUpgradeReceiver}
+12-29 21:49:13.279 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10083. pid: 1258
+12-29 21:49:13.296 I/ActivityManager(  480): Start proc 1509:com.google.android.tvlauncher/u0a78 for top-activity {com.google.android.tvlauncher/com.google.android.tvlauncher.MainActivity}
+12-29 21:49:13.443 I/ActivityManager(  480): Background started FGS: Allowed [callingPackage: com.google.android.inputmethod.latin; callingUid: 10089; uidState: IMPB; uidBFSL: n/a; intent: Intent { cmp=com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService }; code:CURRENT_INPUT_METHOD; tempAllowListReason:<null>; targetSdkVersion:33; callerTargetSdkVersion:33; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-29 21:49:13.457 W/ActivityManager(  480): Foreground service started from background can not have location/camera/microphone access: service com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.dataservice.superpacks.SuperpacksForegroundTaskService
+12-29 21:49:13.473 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10053. pid: 1500
+12-29 21:49:13.508 I/ActivityManager(  480): Start proc 1639:com.google.android.katniss:search/u0a83 for service {com.google.android.katniss/com.google.android.apps.tvsearch.settings.SearchSettingsService}
+12-29 21:49:13.659 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10103. pid: 1255
+12-29 21:49:13.674 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10082. pid: 1298
+12-29 21:49:13.695 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10078. pid: 1509
+12-29 21:49:13.735 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10054. pid: 1484
+12-29 21:49:13.746 I/ActivityManager(  480): Start proc 1708:android.process.media/u0a57 for content provider {com.android.providers.media/com.android.providers.media.LegacyMediaProvider}
+12-29 21:49:13.991 I/ActivityManager(  480): Start proc 1736:com.google.android.youtube.tv/u0a94 for broadcast {com.google.android.youtube.tv/com.google.android.libraries.youtube.tv.recommendations.RecommendationsScheduler$Receiver}
+12-29 21:49:14.599 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10094. pid: 1736
+12-29 21:49:14.785 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10057. pid: 1708
+12-29 21:49:14.827 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10084. pid: 1060
+12-29 21:49:14.996 I/ActivityManager(  480): Start proc 1901:com.android.externalstorage/u0a59 for broadcast {com.android.externalstorage/com.android.externalstorage.MountReceiver}
+12-29 21:49:15.002 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10083. pid: 1639
+12-29 21:49:15.014 I/ActivityManager(  480): Start proc 1907:com.google.process.gapps/u0a84 for content provider {com.google.android.gsf/com.google.android.gsf.settings.GoogleSettingsProvider}
+12-29 21:49:15.023 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10084. pid: 1417
+12-29 21:49:15.290 I/ActivityManager(  480): Posting BOOT_COMPLETED user #0
+12-29 21:49:15.818 W/ActivityManager(  480): Slow operation: 327ms so far, now at startProcess: done starting proc!
+12-29 21:49:15.821 W/ActivityManager(  480): Slow operation: 329ms so far, now at startProcess: asking zygote to start proc
+12-29 21:49:15.927 W/ActivityManager(  480): Slow operation: 435ms so far, now at startProcess: returned from zygote!
+12-29 21:49:16.097 W/ActivityManager(  480): Slow operation: 605ms so far, now at startProcess: done updating battery stats
+12-29 21:49:16.097 W/ActivityManager(  480): Slow operation: 605ms so far, now at startProcess: building log message
+12-29 21:49:16.097 I/ActivityManager(  480): Start proc 1978:com.android.localtransport/1000 for service {com.android.localtransport/com.android.localtransport.LocalTransportService}
+12-29 21:49:16.097 W/ActivityManager(  480): Slow operation: 605ms so far, now at startProcess: starting to update pids map
+12-29 21:49:16.097 W/ActivityManager(  480): Slow operation: 605ms so far, now at startProcess: done updating pids map
+12-29 21:49:16.254 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10059. pid: 1901
+12-29 21:49:16.411 I/ActivityManager(  480): Start proc 2025:com.google.android.play.games/u0a88 for broadcast {com.google.android.play.games/com.google.android.gms.games.pano.recommendation.GamesPanoBroadcastReceiver}
+12-29 21:49:16.543 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10084. pid: 1907
+12-29 21:49:16.605 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 1000. pid: 1978
+12-29 21:49:17.705 I/ActivityManager(  480): Start proc 2138:com.android.dynsystem/1000 for broadcast {com.android.dynsystem/com.android.dynsystem.BootCompletedReceiver}
+12-29 21:49:17.819 I/ActivityManager(  480): Broadcasting: Intent { act=com.android.emulator.multidisplay.START flg=0x400000 cmp=com.android.emulator.multidisplay/.MultiDisplayServiceReceiver }
+12-29 21:49:17.820 I/ActivityManager(  480): Enqueued broadcast Intent { act=com.android.emulator.multidisplay.START flg=0x400000 cmp=com.android.emulator.multidisplay/.MultiDisplayServiceReceiver }: 0
+12-29 21:49:18.441 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 1000. pid: 2138
+12-29 21:49:18.674 W/ActivityManager(  480): Slow operation: 186ms so far, now at startProcess: done updating battery stats
+12-29 21:49:18.674 W/ActivityManager(  480): Slow operation: 186ms so far, now at startProcess: building log message
+12-29 21:49:18.674 I/ActivityManager(  480): Start proc 2187:com.android.dynsystem:dynsystem/1000 for service {com.android.dynsystem/com.android.dynsystem.DynamicSystemInstallationService}
+12-29 21:49:18.674 W/ActivityManager(  480): Slow operation: 186ms so far, now at startProcess: starting to update pids map
+12-29 21:49:18.674 W/ActivityManager(  480): Slow operation: 186ms so far, now at startProcess: done updating pids map
+12-29 21:49:18.804 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10088. pid: 2025
+12-29 21:49:18.808 I/ActivityManager(  480): Broadcast completed: result=0
+12-29 21:49:18.831 I/ActivityManager(  480): Start proc 2206:com.android.intentresolver/u0a63 for broadcast {com.android.intentresolver/com.android.intentresolver.ChooserActivityReEnabler}
+12-29 21:49:19.227 I/ActivityManager(  480): com.android.shell is exempt from freezer
+12-29 21:49:19.361 W/ActivityManager(  480): Slow operation: 135ms so far, now at startProcess: done updating battery stats
+12-29 21:49:19.361 W/ActivityManager(  480): Slow operation: 135ms so far, now at startProcess: building log message
+12-29 21:49:19.361 I/ActivityManager(  480): Start proc 2232:com.android.shell/2000 for broadcast {com.android.shell/com.android.shell.HeapDumpReceiver}
+12-29 21:49:19.361 W/ActivityManager(  480): Slow operation: 135ms so far, now at startProcess: starting to update pids map
+12-29 21:49:19.361 W/ActivityManager(  480): Slow operation: 135ms so far, now at startProcess: done updating pids map
+12-29 21:49:19.581 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 1000. pid: 2187
+12-29 21:49:19.586 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10063. pid: 2206
+12-29 21:49:19.637 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 2000. pid: 2232
+12-29 21:49:19.642 I/ActivityManager(  480): Killing 2206:com.android.intentresolver/u0a63 (adj 0): change com.android.intentresolver
+12-29 21:49:19.708 W/ActivityManager(  480): finishReceiver: no app for android.os.BinderProxy@113584f
+12-29 21:49:19.781 W/ActivityManager(  480): Slow operation: 62ms so far, now at startProcess: returned from zygote!
+12-29 21:49:19.782 W/ActivityManager(  480): Slow operation: 63ms so far, now at startProcess: done updating battery stats
+12-29 21:49:19.782 W/ActivityManager(  480): Slow operation: 63ms so far, now at startProcess: building log message
+12-29 21:49:19.782 I/ActivityManager(  480): Start proc 2263:com.google.android.configupdater/u0a77 for broadcast {com.google.android.configupdater/com.google.android.configupdater.MainReceiver}
+12-29 21:49:19.783 W/ActivityManager(  480): Slow operation: 63ms so far, now at startProcess: starting to update pids map
+12-29 21:49:19.783 W/ActivityManager(  480): Slow operation: 63ms so far, now at startProcess: done updating pids map
+12-29 21:49:20.169 I/ActivityManager(  480): com.google.android.packageinstaller is exempt from freezer
+12-29 21:49:20.180 I/ActivityManager(  480): Start proc 2306:com.google.android.packageinstaller/u0a64 for broadcast {com.google.android.packageinstaller/com.android.packageinstaller.TemporaryFileManager}
+12-29 21:49:20.340 I/ActivityManager(  480): reportOnUserCompletedEvent(0): stored=10, eligible=111
+12-29 21:49:20.442 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10077. pid: 2263
+12-29 21:49:20.926 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10064. pid: 2306
+12-29 21:49:20.944 I/ActivityManager(  480): com.android.vending is exempt from freezer
+12-29 21:49:20.976 I/ActivityManager(  480): Start proc 2369:com.android.vending/u0a85 for broadcast {com.android.vending/com.google.android.finsky.verifier.impl.PackageVerificationReceiver}
+12-29 21:49:21.117 I/ActivityManager(  480): Start proc 2386:com.google.android.rkpdapp/u0a108 for broadcast {com.google.android.rkpdapp/com.android.rkpdapp.BootReceiver}
+12-29 21:49:21.408 I/ActivityManager(  480): Background started FGS: Allowed [callingPackage: com.google.android.tv.remote.service; callingUid: 10081; uidState: BTOP; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.tv.remote.service/.DiscoveryService }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<7a5b16 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:true]
+12-29 21:49:21.430 I/ActivityManager(  480): Start proc 2411:com.google.android.syncadapters.calendar/u0a93 for broadcast {com.google.android.syncadapters.calendar/com.google.android.libraries.notifications.entrypoints.restart.RestartReceiver}
+12-29 21:49:21.441 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10108. pid: 2386
+12-29 21:49:21.712 W/ActivityManager(  480): Slow operation: 136ms so far, now at attachApplicationLocked: immediately before bindApplication
+12-29 21:49:21.712 W/ActivityManager(  480): Slow operation: 136ms so far, now at attachApplicationLocked: immediately after bindApplication
+12-29 21:49:21.713 W/ActivityManager(  480): Slow operation: 136ms so far, now at attachApplicationLocked: after updateLruProcessLocked
+12-29 21:49:22.155 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10093. pid: 2411
+12-29 21:49:22.940 W/ActivityManager(  480): Unable to start service Intent { act=com.google.android.gms.nearby.discovery:ACTION_INIT_MESSAGES_PATH cmp=com.google.android.gms/.nearby.discovery.service.DiscoveryService } U=0: not found
+12-29 21:49:22.944 I/ActivityManager(  480): Finished processing BOOT_COMPLETED for u0
+12-29 21:49:23.634 I/ActivityManager(  480): com.android.vending is exempt from freezer
+12-29 21:49:23.854 W/ActivityManager(  480): Slow operation: 221ms so far, now at startProcess: done updating battery stats
+12-29 21:49:23.854 W/ActivityManager(  480): Slow operation: 221ms so far, now at startProcess: building log message
+12-29 21:49:23.854 I/ActivityManager(  480): Start proc 2596:com.android.vending:instant_app_installer/u0a85 for service {com.android.vending/com.google.android.finsky.instantapps.PhenotypeUpdateService}
+12-29 21:49:23.854 W/ActivityManager(  480): Slow operation: 221ms so far, now at startProcess: starting to update pids map
+12-29 21:49:23.854 W/ActivityManager(  480): Slow operation: 221ms so far, now at startProcess: done updating pids map
+12-29 21:49:24.101 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10085. pid: 2369
+12-29 21:49:24.149 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10085. pid: 2596
+12-29 21:49:24.395 I/ActivityManager(  480): Start proc 2683:com.google.android.gms.unstable/u0a84 for service {com.google.android.gms/com.google.android.gms.droidguard.DroidGuardService}
+12-29 21:49:24.415 W/ActivityManager(  480): Unable to start service Intent { cmp=com.google.android.gms/.fido.authenticator.service.AuthenticatorService } U=0: not found
+12-29 21:49:24.695 I/ActivityManager(  480): com.android.vending is exempt from freezer
+12-29 21:49:24.717 I/ActivityManager(  480): Start proc 2731:com.android.vending:background/u0a85 for service {com.android.vending/com.google.frameworks.client.data.android.server.play.BackgroundProcessEndpointService}
+12-29 21:49:24.779 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10084. pid: 2683
+12-29 21:49:25.087 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10085. pid: 2731
+12-29 21:49:26.664 W/ActivityManager(  480): Slow operation: 58ms so far, now at startProcess: done updating battery stats
+12-29 21:49:26.664 W/ActivityManager(  480): Slow operation: 58ms so far, now at startProcess: building log message
+12-29 21:49:26.664 I/ActivityManager(  480): Start proc 2949:com.kerim.dizitv/u0a122 for next-top-activity {com.kerim.dizitv/com.kerim.dizitv.MainActivity}
+12-29 21:49:26.665 W/ActivityManager(  480): Slow operation: 58ms so far, now at startProcess: starting to update pids map
+12-29 21:49:26.665 W/ActivityManager(  480): Slow operation: 59ms so far, now at startProcess: done updating pids map
+12-29 21:49:26.782 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10122. pid: 2949
+12-29 21:49:26.882 I/DiziTV  ( 2949): Werbeblocker: 40 Regeln, 40 Werbeserver
+12-29 21:49:27.494 W/ActivityManager(  480): Unable to start service Intent { cmp=com.google.android.apps.mediashell/.LocalGrpcAuthService } U=0: not found
+12-29 21:49:28.563 W/ActivityManager(  480): Unable to start service Intent { cmp=com.google.android.katniss/com.google.android.apps.tvsearch.led.controller.LedHalService } U=0: not found
+12-29 21:49:32.017 W/ActivityManager(  480): Unable to start service Intent { cmp=com.google.android.gms/.fido.authenticator.service.AuthenticatorService } U=0: not found
+12-29 21:49:32.080 W/ActivityManager(  480): Unable to start service Intent { act=com.google.android.gms.nearby.discovery:ACTION_INIT_MESSAGES_PATH cmp=com.google.android.gms/.nearby.discovery.service.DiscoveryService } U=0: not found
+12-29 21:49:34.111 I/ActivityManager(  480): com.android.vending is exempt from freezer
+12-29 21:49:34.151 I/ActivityManager(  480): Start proc 3161:com.android.vending:quick_launch/u0a85 for service {com.android.vending/com.google.frameworks.client.data.android.server.play.QuickLaunchProcessEndpointService}
+12-29 21:49:34.575 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10085. pid: 3161
+12-29 21:49:35.808 I/lowmemorykiller(  131): lmkd data connection established
+12-29 21:49:35.837 I/lowmemorykiller(  131): Using psi monitors for memory pressure detection
+12-29 21:49:35.837 I/lowmemorykiller(  131): Properties reinitilized
+12-29 21:49:35.837 I/lowmemorykiller( 3262): lmkd updated properties successfully
+12-29 21:49:35.837 I/lowmemorykiller(  131): lmkd data connection dropped
+12-29 21:49:35.837 I/lowmemorykiller(  131): closing lmkd data connection
+12-29 21:49:39.410 I/ActivityManager(  480): Background started FGS: Allowed [callingPackage: com.android.vending; callingUid: 10085; uidState: TRNB; uidBFSL: n/a; intent: Intent { dat=vpaservice://startvpafordeferredsetupnotification/... cmp=com.android.vending/com.google.android.finsky.setup.VpaService }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<,reasonCode:SYSTEM_ALLOW_LISTED,duration:9223372036854775807,callingUid:-1>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-29 21:49:39.690 I/lowmemorykiller(  131): lmkd data connection established
+12-29 21:49:39.713 I/lowmemorykiller(  131): Using psi monitors for memory pressure detection
+12-29 21:49:39.713 I/lowmemorykiller(  131): Properties reinitilized
+12-29 21:49:39.713 I/lowmemorykiller( 3333): lmkd updated properties successfully
+12-29 21:49:39.713 I/lowmemorykiller(  131): lmkd data connection dropped
+12-29 21:49:39.713 I/lowmemorykiller(  131): closing lmkd data connection
+12-29 21:49:40.507 I/DiziTV  ( 2949): Werbeblocker: 80859 Regeln, 55095 Werbeserver
+12-29 21:49:43.535 I/ActivityManager(  480): Process com.google.android.gms (pid 1417) has died: vis FGS 
+12-29 21:49:43.538 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.icing.service.IndexService in 1000ms for connection
+12-29 21:49:43.538 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.chimera.GmsBoundBrokerService in 11000ms for connection
+12-29 21:49:43.538 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 21000ms for start-requested
+12-29 21:49:43.538 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.icing.service.AppIndexingService in 31000ms for connection
+12-29 21:49:43.538 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.checkin.CheckinApiService in 41000ms for connection
+12-29 21:49:43.542 I/ActivityManager(  480): Force stopping com.android.vending appid=10085 user=-1: installPackageLI
+12-29 21:49:43.542 I/ActivityManager(  480): Killing 2596:com.android.vending:instant_app_installer/u0a85 (adj 915): stop com.android.vending due to installPackageLI
+12-29 21:49:43.549 I/ActivityManager(  480): Killing 2369:com.android.vending/u0a85 (adj 227): stop com.android.vending due to installPackageLI
+12-29 21:49:43.560 I/ActivityManager(  480): Killing 2731:com.android.vending:background/u0a85 (adj 0): stop com.android.vending due to installPackageLI
+12-29 21:49:43.561 I/ActivityManager(  480): Killing 3161:com.android.vending:quick_launch/u0a85 (adj 0): stop com.android.vending due to installPackageLI
+12-29 21:49:43.655 I/ActivityManager(  480): Process com.google.android.gms.persistent (pid 1060) has died: fg  FGS 
+12-29 21:49:43.665 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentApiService in 30873ms for connection
+12-29 21:49:43.665 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.presencemanager.service.PresenceManagerPresenceReportService in 40873ms for start-requested
+12-29 21:49:43.665 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.GoogleLocationService in 50873ms for start-requested
+12-29 21:49:43.665 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentBoundBrokerService in 60873ms for connection
+12-29 21:49:43.665 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.auth.setup.devicesignals.LockScreenService in 70873ms for start-requested
+12-29 21:49:43.665 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.fused.FusedLocationService in 80873ms for connection
+12-29 21:49:43.665 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.server.HardwareArProviderService in 90873ms for connection
+12-29 21:49:43.665 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.internal.GoogleLocationManagerService in 100873ms for start-requested
+12-29 21:49:43.665 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.gcm.GcmService in 110873ms for start-requested
+12-29 21:49:43.665 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.gcm.nts.SchedulerService in 120873ms for start-requested
+12-29 21:49:43.665 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/com.google.android.location.network.NetworkLocationService in 130873ms for connection
+12-29 21:49:43.665 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentDirectBootAwareApiService in 140873ms for connection
+12-29 21:49:43.665 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.chimera.PersistentIntentOperationService in 150873ms for start-requested
+12-29 21:49:43.665 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/com.google.android.contextmanager.service.ContextManagerService in 160873ms for start-requested
+12-29 21:49:43.665 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.common.stats.GmsCoreStatsService in 170873ms for start-requested
+12-29 21:49:43.666 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.location.persistent.LocationPersistentService in 180873ms for start-requested
+12-29 21:49:43.666 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.deviceconnection.service.DeviceConnectionWatcherService in 190873ms for start-requested
+12-29 21:49:43.666 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.clearcut.debug.ClearcutDebugDumpService in 200873ms for start-requested
+12-29 21:49:43.666 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.gms/.location.geocode.GeocodeService in 210873ms for connection
+12-29 21:49:43.690 I/ActivityManager(  480): Start proc 3454:com.google.android.gms.persistent/u0a84 for content provider {com.google.android.gms/com.google.android.gms.auth.account.be.legacy.AccountContentProvider}
+12-29 21:49:43.713 W/ActivityManager(  480): Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsBoundBrokerService in 825ms for other
+12-29 21:49:43.713 W/ActivityManager(  480): Rescheduling restart of crashed service com.google.android.gms/.chimera.GmsIntentOperationService in 10825ms for other
+12-29 21:49:43.859 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10084. pid: 3454
+12-29 21:49:44.451 I/ActivityManager(  480): Start proc 3542:com.google.android.gms/u0a84 for service {com.google.android.gms/com.google.android.gms.chimera.GmsIntentOperationService}
+12-29 21:49:44.733 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10084. pid: 3542
+12-29 21:49:46.224 I/ActivityManager(  480): Force stopping com.android.vending appid=10085 user=0: pkg removed
+12-29 21:49:46.234 I/ActivityManager(  480):   Force stopping service ServiceRecord{6a7b7bc u0 com.android.vending/com.google.android.finsky.contentfilterui.ContentFiltersService}
+12-29 21:49:46.235 I/ActivityManager(  480):   Force stopping service ServiceRecord{3df65ef u0 com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain}
+12-29 21:49:46.258 I/ActivityManager(  480): com.android.vending is exempt from freezer
+12-29 21:49:46.279 I/ActivityManager(  480): Start proc 3650:com.android.vending/u0a85 for service {com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain}
+12-29 21:49:46.350 I/ActivityManager(  480): com.android.vending is exempt from freezer
+12-29 21:49:46.357 I/ActivityManager(  480): Start proc 3667:com.android.vending:background/u0a85 for broadcast {com.android.vending/com.google.android.finsky.packagemonitor.backgroundimpl.BackgroundPackageMonitorReceiverImpl$RegisteredReceiver}
+12-29 21:49:46.567 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10085. pid: 3667
+12-29 21:49:46.606 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10085. pid: 3650
+12-29 21:49:48.340 W/ActivityManager(  480): Unable to start service Intent { cmp=com.google.android.gms/.fido.fido2.pollux.CableAuthenticatorService } U=0: not found
+12-29 21:49:48.494 W/ActivityManager(  480): Unable to start service Intent { act=com.google.android.gms.findmydevice.spot.service.management.START pkg=com.google.android.gms } U=0: not found
+12-29 21:49:48.494 W/ActivityManager(  480): Unbind failed: could not find connection for android.os.BinderProxy@e21cd89
+12-29 21:49:48.915 W/ActivityManager(  480): Unable to start service Intent { act=com.google.android.gms.findmydevice.spot.service.management.START pkg=com.google.android.gms } U=0: not found
+12-29 21:49:48.916 W/ActivityManager(  480): Unbind failed: could not find connection for android.os.BinderProxy@6ef9d02
+12-29 21:49:49.361 W/ActivityManager(  480): Unable to start service Intent { act=com.google.android.gms.findmydevice.spot.service.management.START pkg=com.google.android.gms } U=0: not found
+12-29 21:49:49.366 W/ActivityManager(  480): Unbind failed: could not find connection for android.os.BinderProxy@545dfca
+12-29 21:49:50.225 W/ActivityManager(  480): Unable to start service Intent { act=com.google.android.gms.securitystate.provider.api.SecurityStateUpdateInfoRegistrationApiService.START pkg=com.google.android.gms } U=0: not found
+12-29 21:49:50.226 W/ActivityManager(  480): Unbind failed: could not find connection for android.os.BinderProxy@9a0b55b
+12-29 21:49:50.415 W/ActivityManager(  480): Unable to start service Intent { act=com.google.android.gms.findmydevice.spot.service.management.START pkg=com.google.android.gms } U=0: not found
+12-29 21:49:50.417 W/ActivityManager(  480): Unbind failed: could not find connection for android.os.BinderProxy@45bc540
+12-29 21:50:16.794 I/ActivityManager(  480): Start proc 4097:com.google.android.webview:webview_service/u0a92 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-29 21:50:16.831 I/ActivityManager(  480): Start proc 4111:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:0}
+12-29 21:50:16.904 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10092. pid: 4097
+12-29 21:50:16.907 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99000. pid: 4111
+12-29 21:50:16.953 I/ActivityManager(  480): Start proc 4153:com.google.android.webview:webview_apk/u0a92 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-29 21:50:16.962 I/DiziTV  ( 2949): Messung 210 ms  (+210)  Seitenaufruf
+12-29 21:50:17.124 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10092. pid: 4153
+12-29 21:50:17.233 I/DiziTV  ( 2949): Messung 486 ms  (+276)  Seite antwortet
+12-29 21:50:17.256 I/DiziTV  ( 2949): Messung 509 ms  (+23)  Seitengerüst fertig
+12-29 21:50:17.280 I/DiziTV  ( 2949): Messung 532 ms  (+23)  Seite vollständig geladen
+12-29 21:50:17.748 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/wahl
+12-29 21:50:18.348 I/DiziTV  ( 2949): Uebersicht: 5 neue Folgen, gesamt 5, offen 0 Seiten, 0 Staffeln
+12-29 21:50:18.348 I/DiziTV  ( 2949): Folgen fertig: 5
+12-29 21:50:18.370 I/ActivityManager(  480): Killing 4111:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a122i0 (adj 0): isolated not needed
+12-29 21:50:19.073 I/ActivityManager(  480): Start proc 4220:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i1 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:1}
+12-29 21:50:19.100 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99001. pid: 4220
+12-29 21:50:19.198 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=1
+12-29 21:50:19.243 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/ganz.m3u8?f=1
+12-29 21:50:19.243 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/klein.m3u8?f=1
+12-29 21:50:19.292 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/bild.m3u8?f=1
+12-29 21:50:21.045 I/DiziTV  ( 2949): Messung 13 ms  (+13)  Seitenaufruf
+12-29 21:50:21.143 I/DiziTV  ( 2949): Messung 112 ms  (+99)  Erste Medienquelle: HLS, Quelltext
+12-29 21:50:21.146 I/DiziTV  ( 2949): Messung 114 ms  (+2)  Seite antwortet
+12-29 21:50:21.148 I/DiziTV  ( 2949): Messung 117 ms  (+3)  Seitengerüst fertig
+12-29 21:50:21.154 I/DiziTV  ( 2949): Messung 122 ms  (+5)  Seite vollständig geladen
+12-29 21:50:21.166 I/DiziTV  ( 2949): Messung 135 ms  (+13)  Quelle geprüft in 18 ms: HLS ok
+12-29 21:50:21.166 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/ton.m3u8?f=1
+12-29 21:50:21.167 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/bild.m3u8?f=1
+12-29 21:50:21.167 I/DiziTV  ( 2949): Messung 136 ms  (+1)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-29 21:50:21.167 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/klein.m3u8?f=1
+12-29 21:50:21.191 I/DiziTV  ( 2949): Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=1
+12-29 21:50:21.196 I/DiziTV  ( 2949): Messung 165 ms  (+29)  Quelle geprüft in 43 ms: HLS ok
+12-29 21:50:21.197 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/ganz.m3u8?f=1
+12-29 21:50:21.222 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=1
+12-29 21:50:21.250 I/DiziTV  ( 2949): Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=1
+12-29 21:50:21.275 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8000/w/ganz.m3u8?f=1
+12-29 21:50:24.462 I/DiziTV  ( 2949): Test: HLS|1280x720|3 http://10.0.2.2:8000/w/ganz.m3u8?f=1
+12-29 21:50:24.466 I/DiziTV  ( 2949): Messung 4 ms  (+4)  Übergabe an ExoPlayer
+12-29 21:50:24.892 I/DiziTV  ( 2949): erstes Bild nach 429 ms, Stelle 0
+12-29 21:50:24.895 I/DiziTV  ( 2949): Messung 433 ms  (+429)  Erstes Bild
+12-29 21:50:25.368 I/DiziTV  ( 2949): Messung 906 ms  (+473)  Player bereit
+12-29 21:50:25.374 I/DiziTV  ( 2949): bereit nach 912 ms, Laenge 40000
+12-29 21:50:30.809 I/DiziTV  ( 2949): Test: HLS|640x360|3 http://10.0.2.2:8000/w/klein.m3u8?f=1
+12-29 21:50:30.811 I/DiziTV  ( 2949): Messung 1 ms  (+1)  Übergabe an ExoPlayer
+12-29 21:50:31.079 I/DiziTV  ( 2949): erstes Bild nach 270 ms, Stelle 0
+12-29 21:50:31.080 I/DiziTV  ( 2949): Messung 270 ms  (+269)  Erstes Bild
+12-29 21:50:31.129 I/DiziTV  ( 2949): Messung 320 ms  (+50)  Player bereit
+12-29 21:50:31.129 I/DiziTV  ( 2949): bereit nach 320 ms, Laenge 40000
+12-29 21:50:47.001 I/DiziTV  ( 2949): Test: HLS|1280x720|3 http://10.0.2.2:8000/w/ganz.m3u8?f=1
+12-29 21:50:47.002 I/DiziTV  ( 2949): Messung 1 ms  (+1)  Übergabe an ExoPlayer
+12-29 21:50:47.312 I/DiziTV  ( 2949): erstes Bild nach 311 ms, Stelle 0
+12-29 21:50:47.317 I/DiziTV  ( 2949): Messung 316 ms  (+315)  Erstes Bild
+12-29 21:50:47.317 I/DiziTV  ( 2949): Messung 316 ms  (+0)  Player bereit
+12-29 21:50:47.317 I/DiziTV  ( 2949): bereit nach 316 ms, Laenge 40000
+12-29 21:50:50.201 I/DiziTV  ( 2949): Quelle gewaehlt: HLS|1280x720|3
+12-29 21:50:50.418 W/ActivityManager(  480): Exception when unbinding service com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:1
+12-29 21:50:50.418 W/ActivityManager(  480): android.os.DeadObjectException
+12-29 21:50:50.418 W/ActivityManager(  480): 	at android.os.BinderProxy.transactNative(Native Method)
+12-29 21:50:50.418 W/ActivityManager(  480): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-29 21:50:50.418 W/ActivityManager(  480): 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+12-29 21:50:50.418 W/ActivityManager(  480): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+12-29 21:50:50.418 W/ActivityManager(  480): 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:3970)
+12-29 21:50:50.418 W/ActivityManager(  480): 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13446)
+12-29 21:50:50.418 W/ActivityManager(  480): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2907)
+12-29 21:50:50.418 W/ActivityManager(  480): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+12-29 21:50:50.418 W/ActivityManager(  480): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-29 21:50:50.418 W/ActivityManager(  480): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-29 21:50:50.419 W/lowmemorykiller(  131): Failed to open /proc/4220/oom_score_adj; errno=2: process 4220 might have been killed
+12-29 21:50:50.420 I/ActivityManager(  480): Killing 4220:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0a122i1 (adj 905): isolated not needed
+12-29 21:50:54.308 I/DiziTV  ( 2949): Messung 21 ms  (+21)  Seitenaufruf
+12-29 21:50:54.347 I/ActivityManager(  480): Start proc 4446:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0i2 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:2}
+12-29 21:50:54.404 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99002. pid: 4446
+12-29 21:50:54.473 I/DiziTV  ( 2949): Messung 185 ms  (+164)  Seite antwortet
+12-29 21:50:54.483 I/DiziTV  ( 2949): Messung 196 ms  (+11)  Erste Medienquelle: HLS, Quelltext
+12-29 21:50:54.489 I/DiziTV  ( 2949): Messung 202 ms  (+6)  Quelle geprüft in 5 ms: HLS ok
+12-29 21:50:54.489 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ganz.m3u8?f=2
+12-29 21:50:54.493 I/DiziTV  ( 2949): Messung 206 ms  (+4)  Quelle geprüft in 7 ms: HLS ok
+12-29 21:50:54.493 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=2
+12-29 21:50:54.493 I/DiziTV  ( 2949): Messung 206 ms  (+0)  Quelle geprüft in 4 ms: HLS ok
+12-29 21:50:54.493 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-29 21:50:54.501 I/DiziTV  ( 2949): Messung 214 ms  (+8)  Seitengerüst fertig
+12-29 21:50:54.514 I/DiziTV  ( 2949): Messung 227 ms  (+13)  Seite vollständig geladen
+12-29 21:50:54.522 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/klein.m3u8?f=2
+12-29 21:50:54.523 I/DiziTV  ( 2949): Messung 235 ms  (+8)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-29 21:50:54.554 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8000/w/ganz.m3u8?f=2
+12-29 21:50:54.554 I/DiziTV  ( 2949): Messung 267 ms  (+32)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 14 Punkte
+12-29 21:50:54.554 I/DiziTV  ( 2949): Folgenquelle: S1 F2 http://10.0.2.2:8000/w/ganz.m3u8?f=2
+12-29 21:50:54.555 I/DiziTV  ( 2949): Messung 268 ms  (+1)  Übergabe an ExoPlayer
+12-29 21:50:54.677 I/DiziTV  ( 2949): Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=2
+12-29 21:50:54.678 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-29 21:50:54.702 I/DiziTV  ( 2949): Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=2
+12-29 21:50:54.822 I/DiziTV  ( 2949): erstes Bild nach 534 ms, Stelle 0
+12-29 21:50:54.822 I/DiziTV  ( 2949): Messung 535 ms  (+267)  Erstes Bild
+12-29 21:50:54.911 I/DiziTV  ( 2949): Messung 624 ms  (+89)  Player bereit
+12-29 21:50:54.950 I/DiziTV  ( 2949): bereit nach 663 ms, Laenge 40000
+12-29 21:50:54.960 I/ActivityManager(  480): Killing 4446:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0a122i2 (adj 0): isolated not needed
+12-29 21:50:57.290 I/DiziTV  ( 2949): Messung 25 ms  (+25)  Seitenaufruf
+12-29 21:50:57.350 W/ActivityManager(  480): Slow operation: 52ms so far, now at startProcess: done updating battery stats
+12-29 21:50:57.350 W/ActivityManager(  480): Slow operation: 52ms so far, now at startProcess: building log message
+12-29 21:50:57.350 I/ActivityManager(  480): Start proc 4515:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3/u0i3 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:3}
+12-29 21:50:57.350 W/ActivityManager(  480): Slow operation: 52ms so far, now at startProcess: starting to update pids map
+12-29 21:50:57.350 W/ActivityManager(  480): Slow operation: 52ms so far, now at startProcess: done updating pids map
+12-29 21:50:57.370 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99003. pid: 4515
+12-29 21:50:57.449 I/DiziTV  ( 2949): Messung 183 ms  (+158)  Seite antwortet
+12-29 21:50:57.459 I/DiziTV  ( 2949): Messung 194 ms  (+11)  Erste Medienquelle: HLS, Quelltext
+12-29 21:50:57.466 I/DiziTV  ( 2949): Messung 201 ms  (+7)  Quelle geprüft in 5 ms: HLS ok
+12-29 21:50:57.466 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-29 21:50:57.466 I/DiziTV  ( 2949): Messung 201 ms  (+0)  Quelle geprüft in 4 ms: HLS ok
+12-29 21:50:57.466 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-29 21:50:57.479 I/DiziTV  ( 2949): Messung 214 ms  (+13)  Seitengerüst fertig
+12-29 21:50:57.484 I/DiziTV  ( 2949): Messung 219 ms  (+5)  Seite vollständig geladen
+12-29 21:50:57.491 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-29 21:50:57.491 I/DiziTV  ( 2949): Messung 226 ms  (+7)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-29 21:50:57.525 I/DiziTV  ( 2949): Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-29 21:50:57.532 I/DiziTV  ( 2949): Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-29 21:50:57.577 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-29 21:50:57.579 I/DiziTV  ( 2949): Messung 314 ms  (+88)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 14 Punkte
+12-29 21:50:57.580 I/DiziTV  ( 2949): Folgenquelle: S1 F3 http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-29 21:50:57.581 I/DiziTV  ( 2949): Messung 316 ms  (+2)  Übergabe an ExoPlayer
+12-29 21:50:57.784 I/DiziTV  ( 2949): erstes Bild nach 519 ms, Stelle 0
+12-29 21:50:57.834 I/DiziTV  ( 2949): Messung 568 ms  (+252)  Erstes Bild
+12-29 21:50:57.888 W/DiziTV  ( 2949): Player-Fehler Es kommt nur Bild, kein Ton.
+12-29 21:50:57.928 I/DiziTV  ( 2949): Messung 663 ms  (+95)  Fehler: Es kommt nur Bild, kein Ton.
+12-29 21:50:57.935 I/ActivityManager(  480): Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3 (pid 4515) has died: vis BTOP
+12-29 21:50:57.936 W/ActivityManager(  480): Scheduling restart of crashed service com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:3 in 1000ms for connection
+12-29 21:50:58.087 I/DiziTV  ( 2949): Messung 21 ms  (+21)  Seitenaufruf
+12-29 21:50:58.133 I/ActivityManager(  480): Start proc 4555:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:4/u0i4 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:4}
+12-29 21:50:58.195 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99004. pid: 4555
+12-29 21:50:58.240 I/DiziTV  ( 2949): Messung 174 ms  (+153)  Seite antwortet
+12-29 21:50:58.250 I/DiziTV  ( 2949): Messung 183 ms  (+9)  Erste Medienquelle: HLS, Quelltext
+12-29 21:50:58.252 I/DiziTV  ( 2949): Messung 186 ms  (+3)  Quelle geprüft in 2 ms: HLS ok
+12-29 21:50:58.252 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-29 21:50:58.256 I/DiziTV  ( 2949): Messung 190 ms  (+4)  Quelle geprüft in 5 ms: HLS ok
+12-29 21:50:58.256 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-29 21:50:58.275 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-29 21:50:58.278 I/DiziTV  ( 2949): Messung 212 ms  (+22)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 14 Punkte
+12-29 21:50:58.279 I/DiziTV  ( 2949): Folgenquelle: S1 F3 http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-29 21:50:58.280 I/DiziTV  ( 2949): Messung 214 ms  (+2)  Übergabe an ExoPlayer
+12-29 21:50:58.290 I/DiziTV  ( 2949): Messung 223 ms  (+9)  Seitengerüst fertig
+12-29 21:50:58.306 I/DiziTV  ( 2949): Messung 240 ms  (+17)  Quelle geprüft in 54 ms: HLS ok
+12-29 21:50:58.306 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-29 21:50:58.322 I/DiziTV  ( 2949): Messung 255 ms  (+15)  Seite vollständig geladen
+12-29 21:50:58.363 I/DiziTV  ( 2949): Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-29 21:50:58.546 I/DiziTV  ( 2949): erstes Bild nach 480 ms, Stelle 0
+12-29 21:50:58.547 I/DiziTV  ( 2949): Messung 481 ms  (+226)  Erstes Bild
+12-29 21:50:58.617 I/ActivityManager(  480): Killing 4555:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:4/u0a122i4 (adj 0): isolated not needed
+12-29 21:50:58.662 W/DiziTV  ( 2949): Player-Fehler Es kommt nur Bild, kein Ton.
+12-29 21:50:58.671 I/DiziTV  ( 2949): Messung 605 ms  (+124)  Fehler: Es kommt nur Bild, kein Ton.
+12-29 21:50:58.671 I/DiziTV  ( 2949): Messung 605 ms  (+0)  Zurück zur Testseite: Es kommt nur Bild, kein Ton.
+12-29 21:50:58.671 I/DiziTV  ( 2949): Testseite wieder: Es kommt nur Bild, kein Ton.
+12-29 21:50:58.854 I/DiziTV  ( 2949): Messung 26 ms  (+26)  Seitenaufruf
+12-29 21:50:58.897 I/ActivityManager(  480): Start proc 4595:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5/u0i5 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:5}
+12-29 21:50:58.922 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99005. pid: 4595
+12-29 21:50:59.000 I/DiziTV  ( 2949): Messung 172 ms  (+146)  Seite antwortet
+12-29 21:50:59.018 I/DiziTV  ( 2949): Messung 190 ms  (+18)  Erste Medienquelle: HLS, Quelltext
+12-29 21:50:59.021 I/DiziTV  ( 2949): Messung 193 ms  (+3)  Quelle geprüft in 2 ms: HLS ok
+12-29 21:50:59.021 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-29 21:50:59.023 I/DiziTV  ( 2949): Messung 195 ms  (+2)  Quelle geprüft in 1 ms: HLS ok
+12-29 21:50:59.023 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-29 21:50:59.057 I/DiziTV  ( 2949): Messung 229 ms  (+34)  Seitengerüst fertig
+12-29 21:50:59.062 I/DiziTV  ( 2949): Messung 234 ms  (+5)  Seite vollständig geladen
+12-29 21:50:59.063 I/DiziTV  ( 2949): Messung 235 ms  (+1)  Quelle geprüft in 43 ms: HLS ok
+12-29 21:50:59.063 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-29 21:50:59.086 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=3
+12-29 21:50:59.101 I/DiziTV  ( 2949): Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-29 21:50:59.108 I/DiziTV  ( 2949): Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=3
+12-29 21:51:05.659 I/DiziTV  ( 2949): Test: HLS|640x360|3 http://10.0.2.2:8000/w/klein.m3u8?f=3
+12-29 21:51:05.661 I/DiziTV  ( 2949): Messung 2 ms  (+2)  Übergabe an ExoPlayer
+12-29 21:51:05.919 I/DiziTV  ( 2949): erstes Bild nach 260 ms, Stelle 0
+12-29 21:51:05.920 I/DiziTV  ( 2949): Messung 260 ms  (+258)  Erstes Bild
+12-29 21:51:05.920 I/DiziTV  ( 2949): Messung 261 ms  (+1)  Player bereit
+12-29 21:51:05.920 I/DiziTV  ( 2949): bereit nach 261 ms, Laenge 40000
+12-29 21:51:09.605 I/DiziTV  ( 2949): Quelle gewaehlt: HLS|640x360|3
+12-29 21:51:09.670 I/ActivityManager(  480): Killing 4595:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5/u0a122i5 (adj 0): isolated not needed
+12-29 21:51:10.946 I/DiziTV  ( 2949): Messung 19 ms  (+19)  Seitenaufruf
+12-29 21:51:11.002 W/ActivityManager(  480): Slow operation: 52ms so far, now at startProcess: building log message
+12-29 21:51:11.002 I/ActivityManager(  480): Start proc 4715:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:6/u0i6 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:6}
+12-29 21:51:11.002 W/ActivityManager(  480): Slow operation: 52ms so far, now at startProcess: starting to update pids map
+12-29 21:51:11.002 W/ActivityManager(  480): Slow operation: 52ms so far, now at startProcess: done updating pids map
+12-29 21:51:11.031 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99006. pid: 4715
+12-29 21:51:11.120 I/DiziTV  ( 2949): Messung 193 ms  (+174)  Seite antwortet
+12-29 21:51:11.132 I/DiziTV  ( 2949): Messung 204 ms  (+11)  Erste Medienquelle: HLS, Quelltext
+12-29 21:51:11.135 I/DiziTV  ( 2949): Messung 208 ms  (+4)  Quelle geprüft in 1 ms: HLS ok
+12-29 21:51:11.136 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=4
+12-29 21:51:11.148 I/DiziTV  ( 2949): Messung 221 ms  (+13)  Seitengerüst fertig
+12-29 21:51:11.154 I/DiziTV  ( 2949): Messung 227 ms  (+6)  Seite vollständig geladen
+12-29 21:51:11.161 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/kleinzu.m3u8?f=4
+12-29 21:51:11.161 I/DiziTV  ( 2949): Messung 234 ms  (+7)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-29 21:51:11.226 I/DiziTV  ( 2949): Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=4
+12-29 21:51:12.730 I/DiziTV  ( 2949): Messung 1803 ms  (+1569)  Seite wird durchsucht
+12-29 21:51:22.928 I/DiziTV  ( 2949): Messung 12000 ms  (+10197)  Gewählte Quelle nicht gefunden
+12-29 21:51:22.928 I/DiziTV  ( 2949): Messung 12001 ms  (+1)  Zurück zur Testseite: Diese Quelle gibt es hier nicht.
+12-29 21:51:22.928 I/DiziTV  ( 2949): Testseite wieder: Diese Quelle gibt es hier nicht.
+12-29 21:51:22.928 I/DiziTV  ( 2949): Messung 12001 ms  (+0)  Abgebrochen
+12-29 21:51:28.537 I/ActivityManager(  480): Killing 4715:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:6/u0a122i6 (adj 0): isolated not needed
+12-29 21:51:30.643 I/ActivityManager(  480): Start proc 4794:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7/u0i7 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:7}
+12-29 21:51:30.713 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99007. pid: 4794
+12-29 21:51:30.800 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=1
+12-29 21:51:30.807 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=1
+12-29 21:51:30.821 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/klein.m3u8?f=1
+12-29 21:51:30.845 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/ganz.m3u8?f=1
+12-29 21:51:30.859 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=1
+12-29 21:51:30.876 I/DiziTV  ( 2949): Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=1
+12-29 21:51:30.971 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8000/w/ganz.m3u8?f=1
+12-29 21:51:30.975 I/DiziTV  ( 2949): Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=1
+12-29 21:51:31.429 I/DiziTV  ( 2949): Bild Cover Wahlserie wahl: fertig, Standbild bei 10 %
+12-29 21:51:31.435 I/ActivityManager(  480): Killing 4794:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7/u0a122i7 (adj 0): isolated not needed
+12-29 21:51:35.252 I/DiziTV  ( 2949): Messung 23 ms  (+23)  Seitenaufruf
+12-29 21:51:35.293 I/ActivityManager(  480): Start proc 4868:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:8/u0i8 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:8}
+12-29 21:51:35.337 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99008. pid: 4868
+12-29 21:51:35.429 I/DiziTV  ( 2949): Messung 200 ms  (+177)  Seite antwortet
+12-29 21:51:35.442 I/DiziTV  ( 2949): Messung 213 ms  (+13)  Erste Medienquelle: HLS, Quelltext
+12-29 21:51:35.444 I/DiziTV  ( 2949): Messung 215 ms  (+2)  Quelle geprüft in 2 ms: HLS ok
+12-29 21:51:35.444 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/kleinstumm.m3u8?f=5
+12-29 21:51:35.452 I/DiziTV  ( 2949): Messung 223 ms  (+8)  Quelle geprüft in 9 ms: HLS ok
+12-29 21:51:35.452 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/ton.m3u8?f=5
+12-29 21:51:35.463 I/DiziTV  ( 2949): Messung 234 ms  (+11)  Seitengerüst fertig
+12-29 21:51:35.468 I/DiziTV  ( 2949): Messung 239 ms  (+5)  Seite vollständig geladen
+12-29 21:51:35.516 I/DiziTV  ( 2949): Inhalt: HLS 640x360 nur Bild http://10.0.2.2:8000/w/kleinstumm.m3u8?f=5
+12-29 21:51:35.516 I/DiziTV  ( 2949): Messung 287 ms  (+48)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 10 Punkte
+12-29 21:51:35.516 I/DiziTV  ( 2949): Folgenquelle: S1 F5 http://10.0.2.2:8000/w/kleinstumm.m3u8?f=5
+12-29 21:51:35.517 I/DiziTV  ( 2949): Messung 288 ms  (+1)  Übergabe an ExoPlayer
+12-29 21:51:35.613 I/DiziTV  ( 2949): Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=5
+12-29 21:51:35.753 I/DiziTV  ( 2949): erstes Bild nach 524 ms, Stelle 0
+12-29 21:51:35.753 I/DiziTV  ( 2949): Messung 524 ms  (+236)  Erstes Bild
+12-29 21:51:35.824 W/DiziTV  ( 2949): Player-Fehler Es kommt nur Bild, kein Ton.
+12-29 21:51:35.824 I/DiziTV  ( 2949): Messung 595 ms  (+71)  Fehler: Es kommt nur Bild, kein Ton.
+12-29 21:51:35.887 I/ActivityManager(  480): Killing 4868:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:8/u0a122i8 (adj 0): isolated not needed
+12-29 21:51:36.023 I/DiziTV  ( 2949): Messung 32 ms  (+32)  Seitenaufruf
+12-29 21:51:36.063 I/ActivityManager(  480): Start proc 4905:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:9/u0i9 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:9}
+12-29 21:51:36.077 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99009. pid: 4905
+12-29 21:51:36.152 I/DiziTV  ( 2949): Messung 162 ms  (+130)  Seite antwortet
+12-29 21:51:36.164 I/DiziTV  ( 2949): Messung 173 ms  (+11)  Erste Medienquelle: HLS, Quelltext
+12-29 21:51:36.169 I/DiziTV  ( 2949): Messung 179 ms  (+6)  Quelle geprüft in 3 ms: HLS ok
+12-29 21:51:36.169 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/kleinstumm.m3u8?f=5
+12-29 21:51:36.186 I/DiziTV  ( 2949): Messung 196 ms  (+17)  Seitengerüst fertig
+12-29 21:51:36.191 I/DiziTV  ( 2949): Messung 201 ms  (+5)  Seite vollständig geladen
+12-29 21:51:36.198 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/ton.m3u8?f=5
+12-29 21:51:36.198 I/DiziTV  ( 2949): Messung 208 ms  (+7)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-29 21:51:36.201 I/DiziTV  ( 2949): Inhalt: HLS 640x360 nur Bild http://10.0.2.2:8000/w/kleinstumm.m3u8?f=5
+12-29 21:51:36.201 I/DiziTV  ( 2949): Messung 211 ms  (+3)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 10 Punkte
+12-29 21:51:36.202 I/DiziTV  ( 2949): Folgenquelle: S1 F5 http://10.0.2.2:8000/w/kleinstumm.m3u8?f=5
+12-29 21:51:36.202 I/DiziTV  ( 2949): Messung 212 ms  (+1)  Übergabe an ExoPlayer
+12-29 21:51:36.215 I/DiziTV  ( 2949): Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=5
+12-29 21:51:36.436 I/DiziTV  ( 2949): erstes Bild nach 446 ms, Stelle 0
+12-29 21:51:36.439 I/DiziTV  ( 2949): Messung 449 ms  (+237)  Erstes Bild
+12-29 21:51:36.484 W/DiziTV  ( 2949): Player-Fehler Es kommt nur Bild, kein Ton.
+12-29 21:51:36.484 I/DiziTV  ( 2949): Messung 494 ms  (+45)  Fehler: Es kommt nur Bild, kein Ton.
+12-29 21:51:36.484 I/DiziTV  ( 2949): Messung 494 ms  (+0)  Zurück zur Testseite: Es kommt nur Bild, kein Ton.
+12-29 21:51:36.484 I/DiziTV  ( 2949): Testseite wieder: Es kommt nur Bild, kein Ton.
+12-29 21:51:36.508 I/ActivityManager(  480): Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:9 (pid 4905) has died: vis BTOP
+12-29 21:51:36.509 W/ActivityManager(  480): Scheduling restart of crashed service com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:9 in 1000ms for connection
+12-29 21:51:36.719 I/DiziTV  ( 2949): Messung 22 ms  (+22)  Seitenaufruf
+12-29 21:51:36.767 I/ActivityManager(  480): Start proc 4945:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:10/u0i10 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:10}
+12-29 21:51:36.808 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99010. pid: 4945
+12-29 21:51:36.883 I/DiziTV  ( 2949): Messung 186 ms  (+164)  Seite antwortet
+12-29 21:51:36.899 I/DiziTV  ( 2949): Messung 202 ms  (+16)  Erste Medienquelle: HLS, Quelltext
+12-29 21:51:36.901 I/DiziTV  ( 2949): Messung 204 ms  (+2)  Quelle geprüft in 2 ms: HLS ok
+12-29 21:51:36.901 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/kleinstumm.m3u8?f=5
+12-29 21:51:36.920 I/DiziTV  ( 2949): Inhalt: HLS 640x360 nur Bild http://10.0.2.2:8000/w/kleinstumm.m3u8?f=5
+12-29 21:51:36.926 I/DiziTV  ( 2949): Messung 229 ms  (+25)  Seitengerüst fertig
+12-29 21:51:36.932 I/DiziTV  ( 2949): Messung 234 ms  (+5)  Seite vollständig geladen
+12-29 21:51:36.935 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/ton.m3u8?f=5
+12-29 21:51:36.935 I/DiziTV  ( 2949): Messung 238 ms  (+4)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-29 21:51:36.987 I/DiziTV  ( 2949): Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=5
+12-29 21:51:41.651 I/ActivityManager(  480): Killing 4945:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:10/u0a122i10 (adj 0): isolated not needed
+12-29 21:51:43.886 I/ActivityManager(  480): Start proc 4989:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:11/u0i11 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:11}
+12-29 21:51:43.921 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99011. pid: 4989
+12-29 21:51:44.020 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=1
+12-29 21:51:44.022 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=1
+12-29 21:51:44.058 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/klein.m3u8?f=1
+12-29 21:51:44.058 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/ganz.m3u8?f=1
+12-29 21:51:44.066 I/DiziTV  ( 2949): Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=1
+12-29 21:51:44.100 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=1
+12-29 21:51:44.113 I/DiziTV  ( 2949): Inhalt: HLS 640x360 Bild und Ton http://10.0.2.2:8000/w/klein.m3u8?f=1
+12-29 21:51:44.216 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8000/w/ganz.m3u8?f=1
+12-29 21:51:44.342 I/ActivityManager(  480): Start proc 5029:com.google.android.youtube.tv.recommendations/u0a94 for service {com.google.android.youtube.tv/com.google.android.libraries.youtube.tv.recommendations.RecommendationService}
+12-29 21:51:44.613 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10094. pid: 5029
+12-29 21:51:44.699 I/DiziTV  ( 2949): Bild Wahlserie wahl S1 F1: fertig, Standbild bei 10 %
+12-29 21:51:44.742 I/ActivityManager(  480): Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:11 (pid 4989) has died: cch CACC
+12-29 21:51:44.743 W/ActivityManager(  480): Scheduling restart of crashed service com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:11 in 1000ms for connection
+12-29 21:51:44.844 I/DiziTV  ( 2949): Messung 42 ms  (+42)  Seitenaufruf
+12-29 21:51:44.886 I/ActivityManager(  480): Start proc 5115:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12/u0i12 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:12}
+12-29 21:51:44.988 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99012. pid: 5115
+12-29 21:51:45.056 I/DiziTV  ( 2949): Messung 254 ms  (+212)  Seite antwortet
+12-29 21:51:45.084 I/DiziTV  ( 2949): Messung 281 ms  (+27)  Seitengerüst fertig
+12-29 21:51:45.111 I/DiziTV  ( 2949): Messung 309 ms  (+28)  Seite vollständig geladen
+12-29 21:51:45.803 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/paar
+12-29 21:51:46.405 I/DiziTV  ( 2949): Uebersicht: 5 neue Folgen, gesamt 5, offen 0 Seiten, 0 Staffeln
+12-29 21:51:46.405 I/DiziTV  ( 2949): Folgen fertig: 5
+12-29 21:51:46.421 I/ActivityManager(  480): Killing 5115:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12/u0a122i12 (adj 0): isolated not needed
+12-29 21:51:47.103 I/ActivityManager(  480): Start proc 5172:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:13/u0i13 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:13}
+12-29 21:51:47.138 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99013. pid: 5172
+12-29 21:51:47.233 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=1
+12-29 21:51:47.275 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8000/w/bild.m3u8?f=1
+12-29 21:51:49.113 I/DiziTV  ( 2949): Messung 13 ms  (+13)  Seitenaufruf
+12-29 21:51:49.232 I/DiziTV  ( 2949): Messung 132 ms  (+119)  Seite antwortet
+12-29 21:51:49.237 I/DiziTV  ( 2949): Messung 136 ms  (+4)  Erste Medienquelle: HLS, Quelltext
+12-29 21:51:49.241 I/DiziTV  ( 2949): Messung 141 ms  (+5)  Quelle geprüft in 4 ms: HLS ok
+12-29 21:51:49.241 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=1
+12-29 21:51:49.242 I/DiziTV  ( 2949): Messung 142 ms  (+1)  Quelle geprüft in 5 ms: HLS ok
+12-29 21:51:49.242 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=1
+12-29 21:51:49.256 I/DiziTV  ( 2949): Messung 156 ms  (+14)  Seitengerüst fertig
+12-29 21:51:49.257 I/DiziTV  ( 2949): Messung 156 ms  (+0)  Seite vollständig geladen
+12-29 21:51:49.314 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=1
+12-29 21:51:49.351 I/DiziTV  ( 2949): Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=1
+12-29 21:52:00.394 I/DiziTV  ( 2949): Test: HLS + Ton|1280x720|3 http://10.0.2.2:8000/w/bild.m3u8?f=1
+12-29 21:52:00.396 I/DiziTV  ( 2949): Messung 2 ms  (+2)  Übergabe an ExoPlayer
+12-29 21:52:00.686 I/DiziTV  ( 2949): erstes Bild nach 292 ms, Stelle 0
+12-29 21:52:00.688 I/DiziTV  ( 2949): Messung 292 ms  (+290)  Erstes Bild
+12-29 21:52:00.738 I/DiziTV  ( 2949): Messung 343 ms  (+51)  Player bereit
+12-29 21:52:00.738 I/DiziTV  ( 2949): bereit nach 344 ms, Laenge 40000
+12-29 21:52:05.402 I/DiziTV  ( 2949): Quelle gewaehlt: HLS + Ton|1280x720|3
+12-29 21:52:05.455 I/ActivityManager(  480): Killing 5172:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:13/u0a122i13 (adj 0): isolated not needed
+12-29 21:52:06.682 I/DiziTV  ( 2949): Messung 16 ms  (+16)  Seitenaufruf
+12-29 21:52:06.709 I/ActivityManager(  480): Start proc 5262:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:14/u0i14 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:14}
+12-29 21:52:06.785 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99014. pid: 5262
+12-29 21:52:06.853 I/DiziTV  ( 2949): Messung 187 ms  (+171)  Seite antwortet
+12-29 21:52:06.864 I/DiziTV  ( 2949): Messung 198 ms  (+11)  Erste Medienquelle: HLS, Quelltext
+12-29 21:52:06.868 I/DiziTV  ( 2949): Messung 201 ms  (+3)  Quelle geprüft in 2 ms: HLS ok
+12-29 21:52:06.868 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-29 21:52:06.869 I/DiziTV  ( 2949): Messung 203 ms  (+2)  Quelle geprüft in 4 ms: HLS ok
+12-29 21:52:06.870 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8000/w/ton.m3u8?f=2
+12-29 21:52:06.877 I/DiziTV  ( 2949): Messung 211 ms  (+8)  Seitengerüst fertig
+12-29 21:52:06.879 I/DiziTV  ( 2949): Messung 213 ms  (+2)  Seite vollständig geladen
+12-29 21:52:06.951 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 nur Bild http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-29 21:52:07.000 I/DiziTV  ( 2949): Inhalt: HLS  nur Ton http://10.0.2.2:8000/w/ton.m3u8?f=2
+12-29 21:52:07.003 I/DiziTV  ( 2949): Messung 334 ms  (+121)  Hauptvideo gewählt: HLS + Ton, Bild und Ton aus zwei Quellen, 4 Punkte
+12-29 21:52:07.003 I/DiziTV  ( 2949): Folgenquelle: S1 F2 http://10.0.2.2:8000/w/bild.m3u8?f=2
+12-29 21:52:07.004 I/DiziTV  ( 2949): Messung 338 ms  (+4)  Übergabe an ExoPlayer
+12-29 21:52:07.224 I/DiziTV  ( 2949): erstes Bild nach 558 ms, Stelle 0
+12-29 21:52:07.224 I/DiziTV  ( 2949): Messung 558 ms  (+220)  Erstes Bild
+12-29 21:52:07.346 I/ActivityManager(  480): Killing 5262:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:14/u0a122i14 (adj 0): isolated not needed
+12-29 21:52:07.396 I/DiziTV  ( 2949): Messung 730 ms  (+172)  Player bereit
+12-29 21:52:07.396 I/DiziTV  ( 2949): bereit nach 730 ms, Laenge 40000
+12-29 21:52:10.817 I/DiziTV  ( 2949): Messung 24 ms  (+24)  Seitenaufruf
+12-29 21:52:10.849 I/ActivityManager(  480): Start proc 5328:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15/u0i15 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:15}
+12-29 21:52:10.912 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99015. pid: 5328
+12-29 21:52:10.995 I/DiziTV  ( 2949): Messung 201 ms  (+177)  Seite antwortet
+12-29 21:52:11.012 I/DiziTV  ( 2949): Messung 219 ms  (+18)  Seitengerüst fertig
+12-29 21:52:11.028 I/DiziTV  ( 2949): Messung 235 ms  (+16)  Seite vollständig geladen
+12-29 21:52:11.793 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/bau/sofort
+12-29 21:52:12.394 I/DiziTV  ( 2949): Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-29 21:52:12.394 I/DiziTV  ( 2949): Folgen fertig: 2
+12-29 21:52:12.412 I/ActivityManager(  480): Killing 5328:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15/u0a122i15 (adj 0): isolated not needed
+12-29 21:52:13.189 I/ActivityManager(  480): Start proc 5358:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:16/u0i16 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:16}
+12-29 21:52:13.221 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99016. pid: 5358
+12-29 21:52:13.726 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:52:14.709 I/DiziTV  ( 2949): Bild Cover sofort: fertig, Standbild bei 10 %
+12-29 21:52:14.718 I/ActivityManager(  480): Killing 5358:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:16/u0a122i16 (adj 0): isolated not needed
+12-29 21:52:14.902 I/DiziTV  ( 2949): Messung 12 ms  (+12)  Seitenaufruf
+12-29 21:52:14.933 I/ActivityManager(  480): Start proc 5404:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:17/u0i17 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:17}
+12-29 21:52:14.973 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99017. pid: 5404
+12-29 21:52:15.073 I/DiziTV  ( 2949): Messung 184 ms  (+172)  Seite antwortet
+12-29 21:52:15.094 I/DiziTV  ( 2949): Messung 205 ms  (+21)  Seitengerüst fertig
+12-29 21:52:15.114 I/DiziTV  ( 2949): Messung 225 ms  (+20)  Erster Player: Videoelement
+12-29 21:52:15.115 I/DiziTV  ( 2949): Messung 226 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:52:15.320 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:52:15.321 I/DiziTV  ( 2949): Messung 431 ms  (+205)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:52:15.400 I/DiziTV  ( 2949): Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8001/lang.mp4
+12-29 21:52:15.834 I/DiziTV  ( 2949): Messung 944 ms  (+513)  Video läuft in der Seite
+12-29 21:52:15.835 I/DiziTV  ( 2949): Messung 946 ms  (+2)  Seite vollständig geladen
+12-29 21:52:23.233 I/DiziTV  ( 2949): Test: MP4|1280x720|3 http://10.0.2.2:8001/lang.mp4
+12-29 21:52:23.234 I/DiziTV  ( 2949): Messung 1 ms  (+1)  Übergabe an ExoPlayer
+12-29 21:52:23.527 I/DiziTV  ( 2949): erstes Bild nach 294 ms, Stelle 0
+12-29 21:52:23.568 I/DiziTV  ( 2949): Messung 335 ms  (+334)  Erstes Bild
+12-29 21:52:23.590 I/DiziTV  ( 2949): Messung 357 ms  (+22)  Player bereit
+12-29 21:52:23.636 I/DiziTV  ( 2949): bereit nach 403 ms, Laenge 160070
+--- sofort Versuch 1 21:52:24
+12-29 21:52:27.686 I/DiziTV  ( 2949): Quelle gewaehlt: MP4|1280x720|3
+12-29 21:52:27.710 I/ActivityManager(  480): Killing 5404:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:17/u0a122i17 (adj 0): isolated not needed
+12-29 21:52:29.124 I/DiziTV  ( 2949): Messung 21 ms  (+21)  Seitenaufruf
+12-29 21:52:29.161 I/ActivityManager(  480): Start proc 5495:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:18/u0i18 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:18}
+12-29 21:52:29.201 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99018. pid: 5495
+12-29 21:52:29.328 I/DiziTV  ( 2949): Messung 225 ms  (+204)  Seite antwortet
+12-29 21:52:29.358 I/DiziTV  ( 2949): Messung 256 ms  (+31)  Seitengerüst fertig
+12-29 21:52:29.379 I/DiziTV  ( 2949): Messung 277 ms  (+21)  Erster Player: Videoelement
+12-29 21:52:29.379 I/DiziTV  ( 2949): Messung 277 ms  (+0)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:52:29.615 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:52:29.615 I/DiziTV  ( 2949): Messung 513 ms  (+236)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:52:29.653 I/DiziTV  ( 2949): Messung 551 ms  (+38)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, 56 Punkte
+12-29 21:52:29.654 I/DiziTV  ( 2949): Folgenquelle: S1 F2 http://10.0.2.2:8001/lang.mp4
+12-29 21:52:29.657 I/DiziTV  ( 2949): Messung 555 ms  (+4)  Übergabe an ExoPlayer
+12-29 21:52:29.735 I/DiziTV  ( 2949): Messung 633 ms  (+78)  Seite vollständig geladen
+12-29 21:52:29.928 I/DiziTV  ( 2949): erstes Bild nach 826 ms, Stelle 0
+12-29 21:52:29.929 I/DiziTV  ( 2949): Messung 826 ms  (+193)  Erstes Bild
+12-29 21:52:30.073 I/ActivityManager(  480): Killing 5495:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:18/u0a122i18 (adj 0): isolated not needed
+12-29 21:52:30.076 I/DiziTV  ( 2949): Messung 974 ms  (+148)  Player bereit
+12-29 21:52:30.077 I/DiziTV  ( 2949): bereit nach 974 ms, Laenge 160070
+12-29 21:52:34.117 I/DiziTV  ( 2949): Messung 16 ms  (+16)  Seitenaufruf
+12-29 21:52:34.145 I/ActivityManager(  480): Start proc 5572:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:19/u0i19 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:19}
+12-29 21:52:34.218 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99019. pid: 5572
+12-29 21:52:34.271 I/DiziTV  ( 2949): Messung 170 ms  (+154)  Seite antwortet
+12-29 21:52:34.287 I/DiziTV  ( 2949): Messung 186 ms  (+16)  Seitengerüst fertig
+12-29 21:52:34.294 I/DiziTV  ( 2949): Messung 193 ms  (+7)  Seite vollständig geladen
+12-29 21:52:35.102 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/bau/zweiklick
+12-29 21:52:35.703 I/DiziTV  ( 2949): Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-29 21:52:35.703 I/DiziTV  ( 2949): Folgen fertig: 2
+12-29 21:52:35.742 I/ActivityManager(  480): Killing 5572:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:19/u0a122i19 (adj 0): isolated not needed
+12-29 21:52:36.409 I/ActivityManager(  480): Start proc 5603:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:20/u0i20 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:20}
+12-29 21:52:36.428 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99020. pid: 5603
+12-29 21:52:36.934 I/DiziTV  ( 2949): Seitenwechsel im Hintergrund verhindert: https://example.com/
+12-29 21:52:37.965 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:52:38.570 I/DiziTV  ( 2949): Messung 7 ms  (+7)  Seitenaufruf
+12-29 21:52:38.641 I/DiziTV  ( 2949): Messung 78 ms  (+71)  Seite antwortet
+12-29 21:52:38.690 I/DiziTV  ( 2949): Messung 127 ms  (+49)  Seitengerüst fertig
+12-29 21:52:38.792 I/DiziTV  ( 2949): Messung 229 ms  (+102)  Berührung auf den Player
+12-29 21:52:38.823 I/DiziTV  ( 2949): Messung 260 ms  (+31)  Seite vollständig geladen
+12-29 21:52:38.874 I/DiziTV  ( 2949): Seitenwechsel im Hintergrund verhindert: https://example.com/
+12-29 21:52:39.674 I/DiziTV  ( 2949): Messung 1110 ms  (+850)  Berührung auf den Player
+12-29 21:52:39.723 I/DiziTV  ( 2949): Messung 1160 ms  (+50)  Erster Player: Videoelement
+12-29 21:52:39.723 I/DiziTV  ( 2949): Messung 1160 ms  (+0)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:52:39.777 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:52:39.777 I/DiziTV  ( 2949): Messung 1214 ms  (+54)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:52:39.884 I/DiziTV  ( 2949): Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8001/lang.mp4
+12-29 21:52:40.121 I/DiziTV  ( 2949): Messung 1558 ms  (+344)  Video läuft in der Seite
+12-29 21:52:47.897 I/DiziTV  ( 2949): Test: MP4|1280x720|3 http://10.0.2.2:8001/lang.mp4
+12-29 21:52:47.898 I/DiziTV  ( 2949): Messung 0 ms  (+0)  Übergabe an ExoPlayer
+12-29 21:52:48.179 I/DiziTV  ( 2949): erstes Bild nach 282 ms, Stelle 0
+12-29 21:52:48.204 I/DiziTV  ( 2949): Messung 307 ms  (+307)  Erstes Bild
+12-29 21:52:48.218 I/DiziTV  ( 2949): Messung 321 ms  (+14)  Player bereit
+12-29 21:52:48.219 I/DiziTV  ( 2949): bereit nach 322 ms, Laenge 160070
+--- zweiklick Versuch 1 21:52:49
+12-29 21:52:51.998 I/DiziTV  ( 2949): Quelle gewaehlt: MP4|1280x720|3
+12-29 21:52:52.021 I/ActivityManager(  480): Killing 5603:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:20/u0a122i20 (adj 0): isolated not needed
+12-29 21:52:53.477 I/DiziTV  ( 2949): Messung 23 ms  (+23)  Seitenaufruf
+12-29 21:52:53.529 I/ActivityManager(  480): Start proc 5713:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:21/u0i21 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:21}
+12-29 21:52:53.556 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99021. pid: 5713
+12-29 21:52:53.653 I/DiziTV  ( 2949): Messung 199 ms  (+176)  Seite antwortet
+12-29 21:52:53.679 I/DiziTV  ( 2949): Messung 226 ms  (+27)  Seitengerüst fertig
+12-29 21:52:53.691 I/DiziTV  ( 2949): Messung 238 ms  (+12)  Seite vollständig geladen
+12-29 21:52:53.749 I/DiziTV  ( 2949): Messung 295 ms  (+57)  Berührung auf den Player
+12-29 21:52:54.060 I/DiziTV  ( 2949): Seitenwechsel im Hintergrund verhindert: https://example.com/
+12-29 21:52:54.649 I/DiziTV  ( 2949): Messung 1196 ms  (+901)  Berührung auf den Player
+12-29 21:52:54.957 I/DiziTV  ( 2949): Messung 1504 ms  (+308)  Erster Player: Videoelement
+12-29 21:52:54.958 I/DiziTV  ( 2949): Messung 1505 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:52:55.074 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:52:55.074 I/DiziTV  ( 2949): Messung 1621 ms  (+116)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:52:55.074 I/DiziTV  ( 2949): Messung 1621 ms  (+0)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, 56 Punkte
+12-29 21:52:55.074 I/DiziTV  ( 2949): Folgenquelle: S1 F2 http://10.0.2.2:8001/lang.mp4
+12-29 21:52:55.075 I/DiziTV  ( 2949): Messung 1622 ms  (+1)  Übergabe an ExoPlayer
+12-29 21:52:55.974 I/DiziTV  ( 2949): erstes Bild nach 2521 ms, Stelle 0
+12-29 21:52:55.974 I/DiziTV  ( 2949): Messung 2521 ms  (+899)  Erstes Bild
+12-29 21:52:56.088 I/ActivityManager(  480): Killing 5713:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:21/u0a122i21 (adj 0): isolated not needed
+12-29 21:52:56.093 I/DiziTV  ( 2949): Messung 2640 ms  (+119)  Player bereit
+12-29 21:52:56.094 I/DiziTV  ( 2949): bereit nach 2641 ms, Laenge 160070
+12-29 21:53:00.153 I/DiziTV  ( 2949): Messung 13 ms  (+13)  Seitenaufruf
+12-29 21:53:00.186 I/ActivityManager(  480): Start proc 5798:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:22/u0i22 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:22}
+12-29 21:53:00.208 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99022. pid: 5798
+12-29 21:53:00.294 I/DiziTV  ( 2949): Messung 154 ms  (+141)  Seite antwortet
+12-29 21:53:00.314 I/DiziTV  ( 2949): Messung 174 ms  (+20)  Seitengerüst fertig
+12-29 21:53:00.328 I/DiziTV  ( 2949): Messung 188 ms  (+14)  Seite vollständig geladen
+12-29 21:53:01.140 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/bau/echteklick
+12-29 21:53:01.742 I/DiziTV  ( 2949): Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-29 21:53:01.742 I/DiziTV  ( 2949): Folgen fertig: 2
+12-29 21:53:01.759 I/ActivityManager(  480): Killing 5798:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:22/u0a122i22 (adj 0): isolated not needed
+12-29 21:53:02.473 I/ActivityManager(  480): Start proc 5828:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:23/u0i23 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:23}
+12-29 21:53:02.513 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99023. pid: 5828
+12-29 21:53:03.107 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:53:03.974 I/DiziTV  ( 2949): Bild Cover echteklick: fertig, Standbild bei 10 %
+12-29 21:53:03.985 I/ActivityManager(  480): Killing 5828:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:23/u0a122i23 (adj 0): isolated not needed
+12-29 21:53:04.282 I/DiziTV  ( 2949): Messung 12 ms  (+12)  Seitenaufruf
+12-29 21:53:04.318 I/ActivityManager(  480): Start proc 5874:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:24/u0i24 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:24}
+12-29 21:53:04.369 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99024. pid: 5874
+12-29 21:53:04.428 I/DiziTV  ( 2949): Messung 157 ms  (+145)  Seite antwortet
+12-29 21:53:04.452 I/DiziTV  ( 2949): Messung 182 ms  (+25)  Seitengerüst fertig
+12-29 21:53:04.470 I/DiziTV  ( 2949): Messung 200 ms  (+18)  Seite vollständig geladen
+12-29 21:53:04.557 I/DiziTV  ( 2949): Messung 287 ms  (+87)  Berührung auf den Player
+12-29 21:53:04.865 I/DiziTV  ( 2949): Messung 595 ms  (+308)  Erster Player: Videoelement
+12-29 21:53:04.865 I/DiziTV  ( 2949): Messung 595 ms  (+0)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:53:04.994 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:53:04.994 I/DiziTV  ( 2949): Messung 724 ms  (+129)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:53:05.061 I/DiziTV  ( 2949): Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8001/lang.mp4
+12-29 21:53:05.236 I/DiziTV  ( 2949): Messung 966 ms  (+242)  Video läuft in der Seite
+12-29 21:53:12.607 I/DiziTV  ( 2949): Test: MP4|1280x720|3 http://10.0.2.2:8001/lang.mp4
+12-29 21:53:12.608 I/DiziTV  ( 2949): Messung 2 ms  (+2)  Übergabe an ExoPlayer
+12-29 21:53:12.934 I/DiziTV  ( 2949): erstes Bild nach 328 ms, Stelle 0
+12-29 21:53:12.934 I/DiziTV  ( 2949): Messung 328 ms  (+326)  Erstes Bild
+12-29 21:53:13.160 I/DiziTV  ( 2949): Messung 554 ms  (+226)  Player bereit
+12-29 21:53:13.160 I/DiziTV  ( 2949): bereit nach 554 ms, Laenge 160070
+--- echteklick Versuch 1 21:53:13
+12-29 21:53:16.942 I/DiziTV  ( 2949): Quelle gewaehlt: MP4|1280x720|3
+12-29 21:53:17.181 W/ActivityManager(  480): Exception when unbinding service com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:24
+12-29 21:53:17.181 W/ActivityManager(  480): android.os.DeadObjectException
+12-29 21:53:17.181 W/ActivityManager(  480): 	at android.os.BinderProxy.transactNative(Native Method)
+12-29 21:53:17.181 W/ActivityManager(  480): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-29 21:53:17.181 W/ActivityManager(  480): 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+12-29 21:53:17.181 W/ActivityManager(  480): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+12-29 21:53:17.181 W/ActivityManager(  480): 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:3970)
+12-29 21:53:17.181 W/ActivityManager(  480): 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13446)
+12-29 21:53:17.181 W/ActivityManager(  480): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2907)
+12-29 21:53:17.181 W/ActivityManager(  480): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+12-29 21:53:17.181 W/ActivityManager(  480): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-29 21:53:17.181 W/ActivityManager(  480): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-29 21:53:17.182 I/ActivityManager(  480): Killing 5874:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:24/u0a122i24 (adj 905): isolated not needed
+12-29 21:53:17.183 W/lowmemorykiller(  131): Failed to open /proc/5874/oom_score_adj; errno=2: process 5874 might have been killed
+12-29 21:53:18.390 I/DiziTV  ( 2949): Messung 15 ms  (+15)  Seitenaufruf
+12-29 21:53:18.426 I/ActivityManager(  480): Start proc 5964:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:25/u0i25 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:25}
+12-29 21:53:18.492 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99025. pid: 5964
+12-29 21:53:18.566 I/DiziTV  ( 2949): Messung 192 ms  (+177)  Seite antwortet
+12-29 21:53:18.591 I/DiziTV  ( 2949): Messung 217 ms  (+25)  Seitengerüst fertig
+12-29 21:53:18.606 I/DiziTV  ( 2949): Messung 232 ms  (+15)  Seite vollständig geladen
+12-29 21:53:18.664 I/DiziTV  ( 2949): Messung 290 ms  (+58)  Berührung auf den Player
+12-29 21:53:18.972 I/DiziTV  ( 2949): Messung 598 ms  (+308)  Erster Player: Videoelement
+12-29 21:53:18.973 I/DiziTV  ( 2949): Messung 598 ms  (+0)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:53:19.149 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:53:19.149 I/DiziTV  ( 2949): Messung 775 ms  (+177)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:53:19.150 I/DiziTV  ( 2949): Messung 775 ms  (+0)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, 56 Punkte
+12-29 21:53:19.150 I/DiziTV  ( 2949): Folgenquelle: S1 F2 http://10.0.2.2:8001/lang.mp4
+12-29 21:53:19.151 I/DiziTV  ( 2949): Messung 777 ms  (+2)  Übergabe an ExoPlayer
+12-29 21:53:19.429 I/DiziTV  ( 2949): erstes Bild nach 1055 ms, Stelle 0
+12-29 21:53:19.430 I/DiziTV  ( 2949): Messung 1056 ms  (+279)  Erstes Bild
+12-29 21:53:19.600 I/ActivityManager(  480): Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:25 (pid 5964) has died: cch CACC
+12-29 21:53:19.601 W/ActivityManager(  480): Scheduling restart of crashed service com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:25 in 1000ms for connection
+12-29 21:53:19.613 I/DiziTV  ( 2949): Messung 1236 ms  (+180)  Player bereit
+12-29 21:53:19.616 I/DiziTV  ( 2949): bereit nach 1242 ms, Laenge 160070
+12-29 21:53:23.760 I/DiziTV  ( 2949): Messung 13 ms  (+13)  Seitenaufruf
+12-29 21:53:23.797 I/ActivityManager(  480): Start proc 6043:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:26/u0i26 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:26}
+12-29 21:53:23.820 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99026. pid: 6043
+12-29 21:53:23.905 I/DiziTV  ( 2949): Messung 158 ms  (+145)  Seite antwortet
+12-29 21:53:23.922 I/DiziTV  ( 2949): Messung 175 ms  (+17)  Seitengerüst fertig
+12-29 21:53:23.944 I/DiziTV  ( 2949): Messung 197 ms  (+22)  Seite vollständig geladen
+12-29 21:53:24.748 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/bau/unbekannt
+12-29 21:53:25.349 I/DiziTV  ( 2949): Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-29 21:53:25.349 I/DiziTV  ( 2949): Folgen fertig: 2
+12-29 21:53:25.373 I/ActivityManager(  480): Killing 6043:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:26/u0a122i26 (adj 0): isolated not needed
+12-29 21:53:26.059 I/ActivityManager(  480): Start proc 6074:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:27/u0i27 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:27}
+12-29 21:53:26.073 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99027. pid: 6074
+12-29 21:53:26.699 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:53:27.894 I/DiziTV  ( 2949): Bild Cover unbekannt: fertig, Standbild bei 10 %
+12-29 21:53:27.908 I/ActivityManager(  480): Killing 6074:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:27/u0a122i27 (adj 0): isolated not needed
+12-29 21:53:28.017 I/DiziTV  ( 2949): Messung 43 ms  (+43)  Seitenaufruf
+12-29 21:53:28.057 I/ActivityManager(  480): Start proc 6121:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:28/u0i28 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:28}
+12-29 21:53:28.074 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99028. pid: 6121
+12-29 21:53:28.170 I/DiziTV  ( 2949): Messung 196 ms  (+153)  Seite antwortet
+12-29 21:53:28.202 I/DiziTV  ( 2949): Messung 228 ms  (+32)  Seitengerüst fertig
+12-29 21:53:28.216 I/DiziTV  ( 2949): Messung 242 ms  (+14)  Seite vollständig geladen
+12-29 21:53:28.277 I/DiziTV  ( 2949): Messung 303 ms  (+61)  Berührung auf den Player
+12-29 21:53:28.585 I/DiziTV  ( 2949): Messung 611 ms  (+308)  Erster Player: Videoelement
+12-29 21:53:28.586 I/DiziTV  ( 2949): Messung 612 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:53:28.899 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:53:28.900 I/DiziTV  ( 2949): Messung 926 ms  (+314)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:53:29.113 I/DiziTV  ( 2949): Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8001/lang.mp4
+12-29 21:53:29.287 I/DiziTV  ( 2949): Messung 1313 ms  (+387)  Video läuft in der Seite
+12-29 21:53:36.457 I/DiziTV  ( 2949): Test: MP4|1280x720|3 http://10.0.2.2:8001/lang.mp4
+12-29 21:53:36.459 I/DiziTV  ( 2949): Messung 1 ms  (+1)  Übergabe an ExoPlayer
+12-29 21:53:36.763 I/DiziTV  ( 2949): erstes Bild nach 306 ms, Stelle 0
+12-29 21:53:36.764 I/DiziTV  ( 2949): Messung 306 ms  (+305)  Erstes Bild
+12-29 21:53:36.817 I/DiziTV  ( 2949): Messung 359 ms  (+53)  Player bereit
+12-29 21:53:36.820 I/DiziTV  ( 2949): bereit nach 363 ms, Laenge 160070
+--- unbekannt Versuch 1 21:53:37
+12-29 21:53:40.791 I/DiziTV  ( 2949): Quelle gewaehlt: MP4|1280x720|3
+12-29 21:53:40.842 I/ActivityManager(  480): Killing 6121:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:28/u0a122i28 (adj 0): isolated not needed
+12-29 21:53:42.231 I/DiziTV  ( 2949): Messung 18 ms  (+18)  Seitenaufruf
+12-29 21:53:42.261 I/ActivityManager(  480): Start proc 6213:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:29/u0i29 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:29}
+12-29 21:53:42.341 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99029. pid: 6213
+12-29 21:53:42.412 I/DiziTV  ( 2949): Messung 200 ms  (+182)  Seite antwortet
+12-29 21:53:42.439 I/DiziTV  ( 2949): Messung 227 ms  (+27)  Seitengerüst fertig
+12-29 21:53:42.456 I/DiziTV  ( 2949): Messung 244 ms  (+17)  Seite vollständig geladen
+12-29 21:53:42.513 I/DiziTV  ( 2949): Messung 301 ms  (+57)  Berührung auf den Player
+12-29 21:53:42.822 I/DiziTV  ( 2949): Messung 610 ms  (+309)  Erster Player: Videoelement
+12-29 21:53:42.822 I/DiziTV  ( 2949): Messung 610 ms  (+0)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:53:43.100 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:53:43.100 I/DiziTV  ( 2949): Messung 888 ms  (+278)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:53:43.133 I/DiziTV  ( 2949): Messung 921 ms  (+33)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, 56 Punkte
+12-29 21:53:43.133 I/DiziTV  ( 2949): Folgenquelle: S1 F2 http://10.0.2.2:8001/lang.mp4
+12-29 21:53:43.135 I/DiziTV  ( 2949): Messung 922 ms  (+1)  Übergabe an ExoPlayer
+12-29 21:53:43.461 I/DiziTV  ( 2949): erstes Bild nach 1249 ms, Stelle 0
+12-29 21:53:43.461 I/DiziTV  ( 2949): Messung 1249 ms  (+327)  Erstes Bild
+12-29 21:53:43.526 I/ActivityManager(  480): Killing 6213:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:29/u0a122i29 (adj 0): isolated not needed
+12-29 21:53:43.528 I/DiziTV  ( 2949): Messung 1316 ms  (+67)  Player bereit
+12-29 21:53:43.528 I/DiziTV  ( 2949): bereit nach 1316 ms, Laenge 160070
+12-29 21:53:48.138 I/DiziTV  ( 2949): Messung 13 ms  (+13)  Seitenaufruf
+12-29 21:53:48.181 I/ActivityManager(  480): Start proc 6295:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:30/u0i30 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:30}
+12-29 21:53:48.235 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99030. pid: 6295
+12-29 21:53:48.273 I/DiziTV  ( 2949): Messung 148 ms  (+135)  Seite antwortet
+12-29 21:53:48.290 I/DiziTV  ( 2949): Messung 165 ms  (+17)  Seitengerüst fertig
+12-29 21:53:48.313 I/DiziTV  ( 2949): Messung 188 ms  (+23)  Seite vollständig geladen
+12-29 21:53:49.126 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/bau/langsam
+12-29 21:53:49.727 I/DiziTV  ( 2949): Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-29 21:53:49.727 I/DiziTV  ( 2949): Folgen fertig: 2
+12-29 21:53:49.783 W/ActivityManager(  480): Exception when unbinding service com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:30
+12-29 21:53:49.783 W/ActivityManager(  480): android.os.DeadObjectException
+12-29 21:53:49.783 W/ActivityManager(  480): 	at android.os.BinderProxy.transactNative(Native Method)
+12-29 21:53:49.783 W/ActivityManager(  480): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-29 21:53:49.783 W/ActivityManager(  480): 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+12-29 21:53:49.783 W/ActivityManager(  480): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+12-29 21:53:49.783 W/ActivityManager(  480): 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:3970)
+12-29 21:53:49.783 W/ActivityManager(  480): 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13446)
+12-29 21:53:49.783 W/ActivityManager(  480): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2907)
+12-29 21:53:49.783 W/ActivityManager(  480): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+12-29 21:53:49.783 W/ActivityManager(  480): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-29 21:53:49.783 W/ActivityManager(  480): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-29 21:53:49.783 W/lowmemorykiller(  131): Failed to open /proc/6295/oom_score_adj; errno=2: process 6295 might have been killed
+12-29 21:53:49.783 I/ActivityManager(  480): Killing 6295:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:30/u0a122i30 (adj 905): isolated not needed
+12-29 21:53:50.541 I/ActivityManager(  480): Start proc 6331:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:31/u0i31 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:31}
+12-29 21:53:50.559 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99031. pid: 6331
+12-29 21:53:50.918 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:53:51.719 I/DiziTV  ( 2949): Bild Cover langsam: fertig, Standbild bei 10 %
+12-29 21:53:51.731 I/ActivityManager(  480): Killing 6331:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:31/u0a122i31 (adj 0): isolated not needed
+12-29 21:53:52.277 I/DiziTV  ( 2949): Messung 14 ms  (+14)  Seitenaufruf
+12-29 21:53:52.315 I/ActivityManager(  480): Start proc 6371:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:32/u0i32 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:32}
+12-29 21:53:52.367 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99032. pid: 6371
+12-29 21:53:52.408 I/DiziTV  ( 2949): Messung 145 ms  (+131)  Seite antwortet
+12-29 21:53:52.433 I/DiziTV  ( 2949): Messung 170 ms  (+25)  Seitengerüst fertig
+12-29 21:53:52.451 I/DiziTV  ( 2949): Messung 188 ms  (+18)  Erster Player: Videoelement
+12-29 21:53:52.452 I/DiziTV  ( 2949): Messung 189 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:53:52.735 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:53:52.735 I/DiziTV  ( 2949): Messung 472 ms  (+283)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:53:52.826 I/DiziTV  ( 2949): Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8001/lang.mp4
+12-29 21:53:52.933 I/DiziTV  ( 2949): Messung 670 ms  (+198)  Video läuft in der Seite
+12-29 21:54:00.454 I/DiziTV  ( 2949): Messung 8191 ms  (+7521)  Seite vollständig geladen
+12-29 21:54:00.499 I/DiziTV  ( 2949): Test: MP4|1280x720|3 http://10.0.2.2:8001/lang.mp4
+12-29 21:54:00.499 I/DiziTV  ( 2949): Messung 0 ms  (+0)  Übergabe an ExoPlayer
+12-29 21:54:00.765 I/DiziTV  ( 2949): erstes Bild nach 265 ms, Stelle 0
+12-29 21:54:00.780 I/DiziTV  ( 2949): Messung 281 ms  (+281)  Erstes Bild
+12-29 21:54:00.829 I/DiziTV  ( 2949): Messung 330 ms  (+49)  Player bereit
+12-29 21:54:00.829 I/DiziTV  ( 2949): bereit nach 330 ms, Laenge 160070
+--- langsam Versuch 1 21:54:01
+12-29 21:54:04.789 I/DiziTV  ( 2949): Quelle gewaehlt: MP4|1280x720|3
+12-29 21:54:04.827 I/ActivityManager(  480): Killing 6371:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:32/u0a122i32 (adj 0): isolated not needed
+12-29 21:54:06.148 I/DiziTV  ( 2949): Messung 31 ms  (+31)  Seitenaufruf
+12-29 21:54:06.173 I/ActivityManager(  480): Start proc 6470:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:33/u0i33 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:33}
+12-29 21:54:06.249 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99033. pid: 6470
+12-29 21:54:06.337 I/DiziTV  ( 2949): Messung 220 ms  (+189)  Seite antwortet
+12-29 21:54:06.365 I/DiziTV  ( 2949): Messung 248 ms  (+28)  Seitengerüst fertig
+12-29 21:54:06.388 I/DiziTV  ( 2949): Messung 271 ms  (+23)  Erster Player: Videoelement
+12-29 21:54:06.388 I/DiziTV  ( 2949): Messung 271 ms  (+0)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:54:06.664 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:54:06.665 I/DiziTV  ( 2949): Messung 548 ms  (+277)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:54:06.665 I/DiziTV  ( 2949): Messung 548 ms  (+0)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, 56 Punkte
+12-29 21:54:06.665 I/DiziTV  ( 2949): Folgenquelle: S1 F2 http://10.0.2.2:8001/lang.mp4
+12-29 21:54:06.667 I/DiziTV  ( 2949): Messung 550 ms  (+2)  Übergabe an ExoPlayer
+12-29 21:54:06.917 I/DiziTV  ( 2949): erstes Bild nach 800 ms, Stelle 0
+12-29 21:54:06.917 I/DiziTV  ( 2949): Messung 800 ms  (+250)  Erstes Bild
+12-29 21:54:06.946 I/ActivityManager(  480): Killing 6470:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:33/u0a122i33 (adj 0): isolated not needed
+12-29 21:54:07.025 I/DiziTV  ( 2949): Messung 908 ms  (+108)  Player bereit
+12-29 21:54:07.025 I/DiziTV  ( 2949): bereit nach 908 ms, Laenge 160070
+12-29 21:54:11.230 I/DiziTV  ( 2949): Messung 13 ms  (+13)  Seitenaufruf
+12-29 21:54:11.261 I/ActivityManager(  480): Start proc 6548:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:34/u0i34 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:34}
+12-29 21:54:11.300 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99034. pid: 6548
+12-29 21:54:11.369 I/DiziTV  ( 2949): Messung 152 ms  (+139)  Seite antwortet
+12-29 21:54:11.383 I/DiziTV  ( 2949): Messung 166 ms  (+14)  Seitengerüst fertig
+12-29 21:54:11.405 I/DiziTV  ( 2949): Messung 188 ms  (+22)  Seite vollständig geladen
+12-29 21:54:12.217 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/bau/worker
+12-29 21:54:12.818 I/DiziTV  ( 2949): Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-29 21:54:12.818 I/DiziTV  ( 2949): Folgen fertig: 2
+12-29 21:54:12.839 I/ActivityManager(  480): Killing 6548:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:34/u0a122i34 (adj 0): isolated not needed
+12-29 21:54:13.563 I/ActivityManager(  480): Start proc 6580:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:35/u0i35 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:35}
+12-29 21:54:13.576 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99035. pid: 6580
+12-29 21:54:13.702 I/DiziTV  ( 2949): Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob] blob:http://10.0.2.2:8001/3f9ec0fd-2fe4-4f9c-a152-6267337f2a41
+12-29 21:54:13.704 I/DiziTV  ( 2949): Quelle: WebM [Quelltext]  http://10.0.2.2:8001/mse.webm
+12-29 21:54:15.591 I/DiziTV  ( 2949): Messung 16 ms  (+16)  Seitenaufruf
+12-29 21:54:15.703 I/DiziTV  ( 2949): Messung 128 ms  (+112)  Seite antwortet
+12-29 21:54:15.734 I/DiziTV  ( 2949): Messung 159 ms  (+31)  Seitengerüst fertig
+12-29 21:54:15.752 I/DiziTV  ( 2949): Messung 177 ms  (+18)  Erster Player: Videoelement
+12-29 21:54:15.753 I/DiziTV  ( 2949): Messung 178 ms  (+1)  Erste Medienquelle: Video, Quelltext
+12-29 21:54:15.760 I/DiziTV  ( 2949): Messung 185 ms  (+7)  Quelle geprüft in 7 ms: WebM ok
+12-29 21:54:15.760 I/DiziTV  ( 2949): Quelle: WebM [Quelltext]  http://10.0.2.2:8001/mse.webm
+12-29 21:54:15.760 I/DiziTV  ( 2949): Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob] blob:http://10.0.2.2:8001/b5a63f1c-638b-4fce-9696-0d1f87a2aee7
+12-29 21:54:15.897 I/DiziTV  ( 2949): Messung 322 ms  (+137)  Seite vollständig geladen
+12-29 21:54:15.932 I/DiziTV  ( 2949): Inhalt: WebM 640x360 nur Bild http://10.0.2.2:8001/mse.webm
+12-29 21:54:16.068 I/DiziTV  ( 2949): Messung 492 ms  (+170)  Quelle am Inhalt erkannt
+12-29 21:54:16.068 I/DiziTV  ( 2949): Quelle: HLS [Inhaltsprüfung]  http://10.0.2.2:8001/api/lang?id=6
+12-29 21:54:16.068 I/DiziTV  ( 2949): Messung 493 ms  (+1)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-29 21:54:16.118 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8001/api/lang?id=6
+12-29 21:54:16.368 I/DiziTV  ( 2949): Messung 792 ms  (+299)  Video läuft in der Seite
+12-29 21:54:20.484 I/lowmemorykiller(  131): lmkd data connection established
+12-29 21:54:20.521 I/lowmemorykiller(  131): Using psi monitors for memory pressure detection
+12-29 21:54:20.521 I/lowmemorykiller(  131): Properties reinitilized
+12-29 21:54:20.529 I/lowmemorykiller( 6651): lmkd updated properties successfully
+12-29 21:54:20.532 I/lowmemorykiller(  131): lmkd data connection dropped
+12-29 21:54:20.532 I/lowmemorykiller(  131): closing lmkd data connection
+12-29 21:54:23.698 I/DiziTV  ( 2949): Test: HLS|1280x720|3 http://10.0.2.2:8001/api/lang?id=6
+12-29 21:54:23.699 I/DiziTV  ( 2949): Messung 1 ms  (+1)  Übergabe an ExoPlayer
+12-29 21:54:23.940 I/DiziTV  ( 2949): erstes Bild nach 242 ms, Stelle 0
+12-29 21:54:23.940 I/DiziTV  ( 2949): Messung 242 ms  (+241)  Erstes Bild
+12-29 21:54:23.983 I/DiziTV  ( 2949): Messung 285 ms  (+43)  Player bereit
+12-29 21:54:23.983 I/DiziTV  ( 2949): bereit nach 285 ms, Laenge 160069
+--- worker Versuch 1 21:54:24
+12-29 21:54:27.828 I/DiziTV  ( 2949): Quelle gewaehlt: HLS|1280x720|3
+12-29 21:54:28.026 I/ActivityManager(  480): Killing 6580:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:35/u0a122i35 (adj 0): isolated not needed
+12-29 21:54:29.196 I/DiziTV  ( 2949): Messung 24 ms  (+24)  Seitenaufruf
+12-29 21:54:29.223 I/ActivityManager(  480): Start proc 6711:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:36/u0i36 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:36}
+12-29 21:54:29.301 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99036. pid: 6711
+12-29 21:54:29.362 I/DiziTV  ( 2949): Messung 190 ms  (+166)  Seite antwortet
+12-29 21:54:29.390 I/DiziTV  ( 2949): Messung 218 ms  (+28)  Seitengerüst fertig
+12-29 21:54:29.406 I/DiziTV  ( 2949): Messung 234 ms  (+16)  Erster Player: Videoelement
+12-29 21:54:29.407 I/DiziTV  ( 2949): Messung 235 ms  (+1)  Erste Medienquelle: Video, Quelltext
+12-29 21:54:29.412 I/DiziTV  ( 2949): Messung 240 ms  (+5)  Quelle geprüft in 4 ms: WebM ok
+12-29 21:54:29.412 I/DiziTV  ( 2949): Quelle: WebM [Quelltext]  http://10.0.2.2:8001/mse.webm
+12-29 21:54:29.412 I/DiziTV  ( 2949): Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob] blob:http://10.0.2.2:8001/e494456c-6985-4528-9692-23db47b8f15f
+12-29 21:54:29.443 I/DiziTV  ( 2949): Messung 271 ms  (+31)  Seite vollständig geladen
+12-29 21:54:30.012 I/DiziTV  ( 2949): Messung 840 ms  (+569)  Video läuft in der Seite
+12-29 21:54:30.355 I/DiziTV  ( 2949): Messung 1183 ms  (+343)  Quelle am Inhalt erkannt
+12-29 21:54:30.356 I/DiziTV  ( 2949): Quelle: HLS [Inhaltsprüfung]  http://10.0.2.2:8001/api/lang?id=6
+12-29 21:54:30.356 I/DiziTV  ( 2949): Messung 1184 ms  (+1)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-29 21:54:30.469 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8001/api/lang?id=6
+12-29 21:54:30.510 I/DiziTV  ( 2949): Messung 1338 ms  (+154)  Hauptvideo gewählt: HLS, Inhaltsprüfung, 79 Punkte
+12-29 21:54:30.510 I/DiziTV  ( 2949): Folgenquelle: S1 F2 http://10.0.2.2:8001/api/lang?id=6
+12-29 21:54:30.511 I/DiziTV  ( 2949): Messung 1339 ms  (+1)  Übergabe an ExoPlayer
+12-29 21:54:30.731 I/DiziTV  ( 2949): erstes Bild nach 1559 ms, Stelle 0
+12-29 21:54:30.732 I/DiziTV  ( 2949): Messung 1560 ms  (+221)  Erstes Bild
+12-29 21:54:30.839 I/DiziTV  ( 2949): Messung 1666 ms  (+106)  Player bereit
+12-29 21:54:30.839 I/DiziTV  ( 2949): bereit nach 1667 ms, Laenge 160069
+12-29 21:54:30.843 I/ActivityManager(  480): Killing 6711:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:36/u0a122i36 (adj 0): isolated not needed
+12-29 21:54:35.291 I/DiziTV  ( 2949): Messung 14 ms  (+14)  Seitenaufruf
+12-29 21:54:35.333 I/ActivityManager(  480): Start proc 6801:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:37/u0i37 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:37}
+12-29 21:54:35.385 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99037. pid: 6801
+12-29 21:54:35.437 I/DiziTV  ( 2949): Messung 160 ms  (+146)  Seite antwortet
+12-29 21:54:35.449 I/DiziTV  ( 2949): Messung 172 ms  (+12)  Seitengerüst fertig
+12-29 21:54:35.472 I/DiziTV  ( 2949): Messung 195 ms  (+23)  Seite vollständig geladen
+12-29 21:54:36.278 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/bau/mime
+12-29 21:54:36.879 I/DiziTV  ( 2949): Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-29 21:54:36.879 I/DiziTV  ( 2949): Folgen fertig: 2
+12-29 21:54:36.972 I/ActivityManager(  480): Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:37 (pid 6801) has died: cch CACC
+12-29 21:54:36.973 W/ActivityManager(  480): Scheduling restart of crashed service com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:37 in 1000ms for connection
+12-29 21:54:37.597 I/ActivityManager(  480): Start proc 6832:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:38/u0i38 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:38}
+12-29 21:54:37.613 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99038. pid: 6832
+12-29 21:54:38.103 I/DiziTV  ( 2949): Quelle: HLS [Netzwerk]  http://10.0.2.2:8001/api/lang?id=5
+12-29 21:54:38.666 I/DiziTV  ( 2949): Bild Cover mime: fertig, Standbild bei 10 %
+12-29 21:54:38.672 I/ActivityManager(  480): Killing 6832:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:38/u0a122i38 (adj 0): isolated not needed
+12-29 21:54:39.338 I/ActivityManager(  480): Start proc 6863:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:39/u0i39 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:39}
+12-29 21:54:39.357 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99039. pid: 6863
+12-29 21:54:39.464 I/DiziTV  ( 2949): Messung 6 ms  (+6)  Seitenaufruf
+12-29 21:54:39.577 I/DiziTV  ( 2949): Messung 119 ms  (+113)  Seite antwortet
+12-29 21:54:39.621 I/DiziTV  ( 2949): Messung 163 ms  (+44)  Seitengerüst fertig
+12-29 21:54:39.642 I/DiziTV  ( 2949): Messung 184 ms  (+21)  Seite vollständig geladen
+12-29 21:54:39.728 I/DiziTV  ( 2949): Messung 270 ms  (+86)  Berührung auf den Player
+12-29 21:54:39.863 I/DiziTV  ( 2949): Messung 405 ms  (+135)  Erste Medienquelle: HLS, Netzwerk
+12-29 21:54:39.864 I/DiziTV  ( 2949): Quelle: HLS [Netzwerk]  http://10.0.2.2:8001/api/lang?id=5
+12-29 21:54:39.864 I/DiziTV  ( 2949): Messung 406 ms  (+1)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-29 21:54:39.909 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8001/api/lang?id=5
+12-29 21:54:40.597 I/DiziTV  ( 2949): Messung 1139 ms  (+733)  Berührung auf den Player
+12-29 21:54:41.898 I/DiziTV  ( 2949): Messung 2440 ms  (+1301)  Berührung auf den Player
+12-29 21:54:44.099 I/DiziTV  ( 2949): Messung 4641 ms  (+2201)  Berührung auf den Player
+12-29 21:54:47.529 I/DiziTV  ( 2949): Test: HLS|1280x720|3 http://10.0.2.2:8001/api/lang?id=5
+12-29 21:54:47.530 I/DiziTV  ( 2949): Messung 1 ms  (+1)  Übergabe an ExoPlayer
+12-29 21:54:47.788 I/DiziTV  ( 2949): erstes Bild nach 259 ms, Stelle 0
+12-29 21:54:47.789 I/DiziTV  ( 2949): Messung 259 ms  (+258)  Erstes Bild
+12-29 21:54:47.798 I/DiziTV  ( 2949): Messung 269 ms  (+10)  Player bereit
+12-29 21:54:47.798 I/DiziTV  ( 2949): bereit nach 269 ms, Laenge 160069
+--- mime Versuch 1 21:54:48
+12-29 21:54:51.589 I/DiziTV  ( 2949): Quelle gewaehlt: HLS|1280x720|3
+12-29 21:54:51.702 W/ActivityManager(  480): Exception when unbinding service com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:39
+12-29 21:54:51.702 W/ActivityManager(  480): android.os.DeadObjectException
+12-29 21:54:51.702 W/ActivityManager(  480): 	at android.os.BinderProxy.transactNative(Native Method)
+12-29 21:54:51.702 W/ActivityManager(  480): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-29 21:54:51.702 W/ActivityManager(  480): 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+12-29 21:54:51.702 W/ActivityManager(  480): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+12-29 21:54:51.702 W/ActivityManager(  480): 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:3970)
+12-29 21:54:51.702 W/ActivityManager(  480): 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13446)
+12-29 21:54:51.702 W/ActivityManager(  480): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2907)
+12-29 21:54:51.702 W/ActivityManager(  480): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+12-29 21:54:51.702 W/ActivityManager(  480): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-29 21:54:51.702 W/ActivityManager(  480): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-29 21:54:51.703 W/lowmemorykiller(  131): Failed to open /proc/6863/oom_score_adj; errno=2: process 6863 might have been killed
+12-29 21:54:51.703 I/ActivityManager(  480): Killing 6863:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:39/u0a122i39 (adj 905): isolated not needed
+12-29 21:54:53.062 I/DiziTV  ( 2949): Messung 16 ms  (+16)  Seitenaufruf
+12-29 21:54:53.094 I/ActivityManager(  480): Start proc 6960:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:40/u0i40 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:40}
+12-29 21:54:53.131 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99040. pid: 6960
+12-29 21:54:53.203 I/DiziTV  ( 2949): Messung 156 ms  (+140)  Seite antwortet
+12-29 21:54:53.236 I/DiziTV  ( 2949): Messung 190 ms  (+34)  Seitengerüst fertig
+12-29 21:54:53.255 I/DiziTV  ( 2949): Messung 209 ms  (+19)  Seite vollständig geladen
+12-29 21:54:53.313 I/DiziTV  ( 2949): Messung 267 ms  (+58)  Berührung auf den Player
+12-29 21:54:53.623 I/DiziTV  ( 2949): Messung 577 ms  (+310)  Erste Medienquelle: HLS, Netzwerk
+12-29 21:54:53.623 I/DiziTV  ( 2949): Quelle: HLS [Netzwerk]  http://10.0.2.2:8001/api/lang?id=5
+12-29 21:54:53.623 I/DiziTV  ( 2949): Messung 577 ms  (+0)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-29 21:54:53.673 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8001/api/lang?id=5
+12-29 21:54:53.673 I/DiziTV  ( 2949): Messung 627 ms  (+50)  Hauptvideo gewählt: HLS, Netzwerk, 31 Punkte
+12-29 21:54:53.673 I/DiziTV  ( 2949): Folgenquelle: S1 F2 http://10.0.2.2:8001/api/lang?id=5
+12-29 21:54:53.674 I/DiziTV  ( 2949): Messung 628 ms  (+1)  Übergabe an ExoPlayer
+12-29 21:54:53.979 I/DiziTV  ( 2949): erstes Bild nach 933 ms, Stelle 0
+12-29 21:54:54.020 I/DiziTV  ( 2949): Messung 973 ms  (+345)  Erstes Bild
+12-29 21:54:54.073 I/ActivityManager(  480): Killing 6960:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:40/u0a122i40 (adj 0): isolated not needed
+12-29 21:54:54.223 I/DiziTV  ( 2949): Messung 1177 ms  (+204)  Player bereit
+12-29 21:54:54.265 I/DiziTV  ( 2949): bereit nach 1219 ms, Laenge 160069
+12-29 21:54:58.085 I/DiziTV  ( 2949): Messung 15 ms  (+15)  Seitenaufruf
+12-29 21:54:58.113 I/ActivityManager(  480): Start proc 7042:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:41/u0i41 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:41}
+12-29 21:54:58.151 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99041. pid: 7042
+12-29 21:54:58.227 I/DiziTV  ( 2949): Messung 156 ms  (+141)  Seite antwortet
+12-29 21:54:58.238 I/DiziTV  ( 2949): Messung 167 ms  (+11)  Seitengerüst fertig
+12-29 21:54:58.261 I/DiziTV  ( 2949): Messung 191 ms  (+24)  Seite vollständig geladen
+12-29 21:54:59.071 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/bau/schatten
+12-29 21:54:59.673 I/DiziTV  ( 2949): Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-29 21:54:59.673 I/DiziTV  ( 2949): Folgen fertig: 2
+12-29 21:54:59.691 I/ActivityManager(  480): Killing 7042:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:41/u0a122i41 (adj 0): isolated not needed
+12-29 21:55:00.429 I/ActivityManager(  480): Start proc 7073:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:42/u0i42 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:42}
+12-29 21:55:00.490 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99042. pid: 7073
+12-29 21:55:01.307 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:55:02.240 I/DiziTV  ( 2949): Bild Cover schatten: fertig, Standbild bei 10 %
+12-29 21:55:02.253 I/ActivityManager(  480): Killing 7073:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:42/u0a122i42 (adj 0): isolated not needed
+12-29 21:55:02.289 I/DiziTV  ( 2949): Messung 24 ms  (+24)  Seitenaufruf
+12-29 21:55:02.330 I/ActivityManager(  480): Start proc 7119:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:43/u0i43 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:43}
+12-29 21:55:02.349 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99043. pid: 7119
+12-29 21:55:02.434 I/DiziTV  ( 2949): Messung 169 ms  (+145)  Seite antwortet
+12-29 21:55:02.462 I/DiziTV  ( 2949): Messung 196 ms  (+27)  Seitengerüst fertig
+12-29 21:55:02.477 I/DiziTV  ( 2949): Messung 212 ms  (+16)  Seite vollständig geladen
+12-29 21:55:02.979 I/DiziTV  ( 2949): Messung 714 ms  (+502)  Erster Player: Videoelement
+12-29 21:55:02.980 I/DiziTV  ( 2949): Messung 715 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:55:03.175 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:55:03.175 I/DiziTV  ( 2949): Messung 910 ms  (+195)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:55:03.273 I/DiziTV  ( 2949): Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8001/lang.mp4
+12-29 21:55:03.511 I/DiziTV  ( 2949): Messung 1245 ms  (+335)  Video läuft in der Seite
+12-29 21:55:10.653 I/DiziTV  ( 2949): Test: MP4|1280x720|3 http://10.0.2.2:8001/lang.mp4
+12-29 21:55:10.654 I/DiziTV  ( 2949): Messung 1 ms  (+1)  Übergabe an ExoPlayer
+12-29 21:55:10.914 I/DiziTV  ( 2949): erstes Bild nach 261 ms, Stelle 0
+12-29 21:55:10.914 I/DiziTV  ( 2949): Messung 261 ms  (+260)  Erstes Bild
+12-29 21:55:10.961 I/DiziTV  ( 2949): Messung 308 ms  (+47)  Player bereit
+12-29 21:55:10.965 I/DiziTV  ( 2949): bereit nach 312 ms, Laenge 160070
+--- schatten Versuch 1 21:55:11
+12-29 21:55:14.836 I/DiziTV  ( 2949): Quelle gewaehlt: MP4|1280x720|3
+12-29 21:55:14.896 I/ActivityManager(  480): Killing 7119:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:43/u0a122i43 (adj 0): isolated not needed
+12-29 21:55:16.219 I/DiziTV  ( 2949): Messung 26 ms  (+26)  Seitenaufruf
+12-29 21:55:16.261 I/ActivityManager(  480): Start proc 7209:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:44/u0i44 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:44}
+12-29 21:55:16.342 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99044. pid: 7209
+12-29 21:55:16.395 I/DiziTV  ( 2949): Messung 202 ms  (+176)  Seite antwortet
+12-29 21:55:16.426 I/DiziTV  ( 2949): Messung 232 ms  (+30)  Seitengerüst fertig
+12-29 21:55:16.435 I/DiziTV  ( 2949): Messung 242 ms  (+10)  Seite vollständig geladen
+12-29 21:55:16.937 I/DiziTV  ( 2949): Messung 744 ms  (+502)  Erster Player: Videoelement
+12-29 21:55:16.938 I/DiziTV  ( 2949): Messung 745 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:55:17.117 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:55:17.118 I/DiziTV  ( 2949): Messung 924 ms  (+179)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:55:17.118 I/DiziTV  ( 2949): Messung 925 ms  (+1)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, 56 Punkte
+12-29 21:55:17.118 I/DiziTV  ( 2949): Folgenquelle: S1 F2 http://10.0.2.2:8001/lang.mp4
+12-29 21:55:17.120 I/DiziTV  ( 2949): Messung 927 ms  (+2)  Übergabe an ExoPlayer
+12-29 21:55:17.372 I/DiziTV  ( 2949): erstes Bild nach 1179 ms, Stelle 0
+12-29 21:55:17.372 I/DiziTV  ( 2949): Messung 1179 ms  (+252)  Erstes Bild
+12-29 21:55:17.470 I/ActivityManager(  480): Killing 7209:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:44/u0a122i44 (adj 0): isolated not needed
+12-29 21:55:17.574 I/DiziTV  ( 2949): Messung 1381 ms  (+202)  Player bereit
+12-29 21:55:17.574 I/DiziTV  ( 2949): bereit nach 1381 ms, Laenge 160070
+12-29 21:55:21.897 I/DiziTV  ( 2949): Messung 24 ms  (+24)  Seitenaufruf
+12-29 21:55:21.920 I/ActivityManager(  480): Start proc 7293:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:45/u0i45 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:45}
+12-29 21:55:21.998 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99045. pid: 7293
+12-29 21:55:22.055 I/DiziTV  ( 2949): Messung 183 ms  (+159)  Seite antwortet
+12-29 21:55:22.082 I/DiziTV  ( 2949): Messung 210 ms  (+27)  Seitengerüst fertig
+12-29 21:55:22.095 I/DiziTV  ( 2949): Messung 222 ms  (+12)  Seite vollständig geladen
+12-29 21:55:22.872 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/bau/vorspann
+12-29 21:55:23.473 I/DiziTV  ( 2949): Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-29 21:55:23.473 I/DiziTV  ( 2949): Folgen fertig: 2
+12-29 21:55:23.522 W/ActivityManager(  480): Exception when unbinding service com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:45
+12-29 21:55:23.522 W/ActivityManager(  480): android.os.DeadObjectException
+12-29 21:55:23.522 W/ActivityManager(  480): 	at android.os.BinderProxy.transactNative(Native Method)
+12-29 21:55:23.522 W/ActivityManager(  480): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-29 21:55:23.522 W/ActivityManager(  480): 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+12-29 21:55:23.522 W/ActivityManager(  480): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+12-29 21:55:23.522 W/ActivityManager(  480): 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:3970)
+12-29 21:55:23.522 W/ActivityManager(  480): 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13446)
+12-29 21:55:23.522 W/ActivityManager(  480): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2907)
+12-29 21:55:23.522 W/ActivityManager(  480): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+12-29 21:55:23.522 W/ActivityManager(  480): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-29 21:55:23.522 W/ActivityManager(  480): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-29 21:55:23.522 I/ActivityManager(  480): Killing 7293:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:45/u0a122i45 (adj 905): isolated not needed
+12-29 21:55:24.197 I/ActivityManager(  480): Start proc 7323:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:46/u0i46 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:46}
+12-29 21:55:24.207 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99046. pid: 7323
+12-29 21:55:24.558 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 320x240 http://10.0.2.2:8001/kurz.mp4
+12-29 21:55:26.237 I/DiziTV  ( 2949): Messung 7 ms  (+7)  Seitenaufruf
+12-29 21:55:26.327 I/DiziTV  ( 2949): Messung 97 ms  (+90)  Seite antwortet
+12-29 21:55:26.428 I/DiziTV  ( 2949): Messung 198 ms  (+101)  Seitengerüst fertig
+12-29 21:55:26.445 I/DiziTV  ( 2949): Messung 214 ms  (+16)  Erster Player: Videoelement
+12-29 21:55:26.445 I/DiziTV  ( 2949): Messung 215 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:55:26.455 I/DiziTV  ( 2949): Messung 225 ms  (+10)  Seite vollständig geladen
+12-29 21:55:26.541 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 320x240 http://10.0.2.2:8001/kurz.mp4
+12-29 21:55:26.542 I/DiziTV  ( 2949): Messung 311 ms  (+86)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:55:26.685 I/DiziTV  ( 2949): Inhalt: MP4 320x240 Bild und Ton http://10.0.2.2:8001/kurz.mp4
+12-29 21:55:26.796 I/DiziTV  ( 2949): Messung 565 ms  (+254)  Video läuft in der Seite
+12-29 21:55:27.980 I/DiziTV  ( 2949): Messung 1750 ms  (+1185)  Seite wird durchsucht
+12-29 21:55:30.297 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:55:30.357 I/DiziTV  ( 2949): Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8001/lang.mp4
+12-29 21:55:34.388 I/DiziTV  ( 2949): Test: MP4|1280x720|3 http://10.0.2.2:8001/lang.mp4
+12-29 21:55:34.428 I/DiziTV  ( 2949): Messung 40 ms  (+40)  Übergabe an ExoPlayer
+12-29 21:55:34.713 I/DiziTV  ( 2949): erstes Bild nach 325 ms, Stelle 0
+12-29 21:55:34.713 I/DiziTV  ( 2949): Messung 325 ms  (+285)  Erstes Bild
+12-29 21:55:34.714 I/DiziTV  ( 2949): Messung 325 ms  (+0)  Player bereit
+12-29 21:55:34.714 I/DiziTV  ( 2949): bereit nach 326 ms, Laenge 160070
+--- vorspann Versuch 1 21:55:35
+12-29 21:55:38.791 I/DiziTV  ( 2949): Quelle gewaehlt: MP4|1280x720|3
+12-29 21:55:38.845 I/ActivityManager(  480): Killing 7323:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:46/u0a122i46 (adj 0): isolated not needed
+12-29 21:55:40.180 I/DiziTV  ( 2949): Messung 31 ms  (+31)  Seitenaufruf
+12-29 21:55:40.209 I/ActivityManager(  480): Start proc 7435:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:47/u0i47 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:47}
+12-29 21:55:40.285 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99047. pid: 7435
+12-29 21:55:40.353 I/DiziTV  ( 2949): Messung 203 ms  (+172)  Seite antwortet
+12-29 21:55:40.383 I/DiziTV  ( 2949): Messung 234 ms  (+31)  Seitengerüst fertig
+12-29 21:55:40.395 I/DiziTV  ( 2949): Messung 246 ms  (+12)  Erster Player: Videoelement
+12-29 21:55:40.396 I/DiziTV  ( 2949): Messung 246 ms  (+0)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:55:40.445 I/DiziTV  ( 2949): Messung 296 ms  (+50)  Seite vollständig geladen
+12-29 21:55:40.490 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 320x240 http://10.0.2.2:8001/kurz.mp4
+12-29 21:55:40.490 I/DiziTV  ( 2949): Messung 341 ms  (+45)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:55:40.820 I/DiziTV  ( 2949): Messung 671 ms  (+330)  Video läuft in der Seite
+12-29 21:55:41.942 I/DiziTV  ( 2949): Messung 1793 ms  (+1122)  Seite wird durchsucht
+12-29 21:55:44.334 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:55:44.335 I/DiziTV  ( 2949): Messung 4186 ms  (+2393)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, 56 Punkte
+12-29 21:55:44.335 I/DiziTV  ( 2949): Folgenquelle: S1 F2 http://10.0.2.2:8001/lang.mp4
+12-29 21:55:44.336 I/DiziTV  ( 2949): Messung 4187 ms  (+1)  Übergabe an ExoPlayer
+12-29 21:55:44.671 I/DiziTV  ( 2949): erstes Bild nach 4521 ms, Stelle 0
+12-29 21:55:44.671 I/DiziTV  ( 2949): Messung 4522 ms  (+335)  Erstes Bild
+12-29 21:55:44.733 I/ActivityManager(  480): Killing 7435:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:47/u0a122i47 (adj 0): isolated not needed
+12-29 21:55:44.738 I/DiziTV  ( 2949): Messung 4589 ms  (+67)  Player bereit
+12-29 21:55:44.738 I/DiziTV  ( 2949): bereit nach 4589 ms, Laenge 160070
+12-29 21:55:49.348 I/DiziTV  ( 2949): Messung 22 ms  (+22)  Seitenaufruf
+12-29 21:55:49.386 I/ActivityManager(  480): Start proc 7535:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:48/u0i48 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:48}
+12-29 21:55:49.423 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99048. pid: 7535
+12-29 21:55:49.495 I/DiziTV  ( 2949): Messung 170 ms  (+148)  Seite antwortet
+12-29 21:55:49.510 I/DiziTV  ( 2949): Messung 185 ms  (+15)  Seitengerüst fertig
+12-29 21:55:49.533 I/DiziTV  ( 2949): Messung 208 ms  (+23)  Seite vollständig geladen
+12-29 21:55:50.326 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/bau/hintergrund
+12-29 21:55:50.927 I/DiziTV  ( 2949): Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-29 21:55:50.927 I/DiziTV  ( 2949): Folgen fertig: 2
+12-29 21:55:50.945 I/ActivityManager(  480): Killing 7535:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:48/u0a122i48 (adj 0): isolated not needed
+12-29 21:55:51.753 I/ActivityManager(  480): Start proc 7565:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:49/u0i49 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:49}
+12-29 21:55:51.773 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99049. pid: 7565
+12-29 21:55:51.930 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 320x240 http://10.0.2.2:8001/kurz.mp4
+12-29 21:55:53.555 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:55:53.686 I/DiziTV  ( 2949): Messung 48 ms  (+48)  Seitenaufruf
+12-29 21:55:53.822 I/DiziTV  ( 2949): Messung 183 ms  (+135)  Seite antwortet
+12-29 21:55:53.833 I/DiziTV  ( 2949): Messung 195 ms  (+12)  Seitengerüst fertig
+12-29 21:55:53.844 I/DiziTV  ( 2949): Messung 206 ms  (+11)  Erster Player: Videoelement
+12-29 21:55:53.845 I/DiziTV  ( 2949): Messung 207 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:55:53.858 I/DiziTV  ( 2949): Messung 220 ms  (+13)  Seite vollständig geladen
+12-29 21:55:53.863 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 320x240 http://10.0.2.2:8001/kurz.mp4
+12-29 21:55:53.863 I/DiziTV  ( 2949): Messung 225 ms  (+5)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:55:53.869 I/DiziTV  ( 2949): Inhalt: MP4 320x240 Bild und Ton http://10.0.2.2:8001/kurz.mp4
+12-29 21:55:54.053 I/DiziTV  ( 2949): Messung 415 ms  (+190)  Video läuft in der Seite
+12-29 21:55:55.367 I/DiziTV  ( 2949): Messung 1729 ms  (+1314)  Seite wird durchsucht
+12-29 21:55:55.454 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:55:55.578 I/DiziTV  ( 2949): Inhalt: MP4 1280x720 Bild und Ton http://10.0.2.2:8001/lang.mp4
+12-29 21:56:01.796 I/DiziTV  ( 2949): Test: MP4|1280x720|3 http://10.0.2.2:8001/lang.mp4
+12-29 21:56:01.798 I/DiziTV  ( 2949): Messung 2 ms  (+2)  Übergabe an ExoPlayer
+12-29 21:56:02.073 I/DiziTV  ( 2949): erstes Bild nach 277 ms, Stelle 0
+12-29 21:56:02.090 I/DiziTV  ( 2949): Messung 294 ms  (+292)  Erstes Bild
+12-29 21:56:02.239 I/DiziTV  ( 2949): Messung 443 ms  (+149)  Player bereit
+12-29 21:56:02.285 I/DiziTV  ( 2949): bereit nach 489 ms, Laenge 160070
+--- hintergrund Versuch 1 21:56:02
+12-29 21:56:05.962 I/DiziTV  ( 2949): Quelle gewaehlt: MP4|1280x720|3
+12-29 21:56:06.000 I/ActivityManager(  480): Killing 7565:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:49/u0a122i49 (adj 0): isolated not needed
+12-29 21:56:07.309 I/DiziTV  ( 2949): Messung 16 ms  (+16)  Seitenaufruf
+12-29 21:56:07.348 I/ActivityManager(  480): Start proc 7692:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:50/u0i50 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:50}
+12-29 21:56:07.368 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99050. pid: 7692
+12-29 21:56:07.422 I/DiziTV  ( 2949): Messung 129 ms  (+113)  Seite antwortet
+12-29 21:56:07.448 I/DiziTV  ( 2949): Messung 154 ms  (+25)  Seitengerüst fertig
+12-29 21:56:07.476 I/DiziTV  ( 2949): Messung 183 ms  (+29)  Erster Player: Videoelement
+12-29 21:56:07.477 I/DiziTV  ( 2949): Messung 183 ms  (+0)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:56:07.593 I/DiziTV  ( 2949): Messung 300 ms  (+117)  Seite vollständig geladen
+12-29 21:56:07.685 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 320x240 http://10.0.2.2:8001/kurz.mp4
+12-29 21:56:07.686 I/DiziTV  ( 2949): Messung 392 ms  (+92)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:56:07.954 I/DiziTV  ( 2949): Messung 661 ms  (+269)  Video läuft in der Seite
+12-29 21:56:08.997 I/DiziTV  ( 2949): Messung 1704 ms  (+1043)  Seite wird durchsucht
+12-29 21:56:09.137 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 1280x720 http://10.0.2.2:8001/lang.mp4
+12-29 21:56:09.194 I/DiziTV  ( 2949): Messung 1901 ms  (+197)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, 56 Punkte
+12-29 21:56:09.195 I/DiziTV  ( 2949): Folgenquelle: S1 F2 http://10.0.2.2:8001/lang.mp4
+12-29 21:56:09.202 I/DiziTV  ( 2949): Messung 1909 ms  (+8)  Übergabe an ExoPlayer
+12-29 21:56:09.456 I/DiziTV  ( 2949): erstes Bild nach 2163 ms, Stelle 0
+12-29 21:56:09.456 I/DiziTV  ( 2949): Messung 2163 ms  (+254)  Erstes Bild
+12-29 21:56:09.599 I/ActivityManager(  480): Killing 7692:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:50/u0a122i50 (adj 0): isolated not needed
+12-29 21:56:09.619 I/DiziTV  ( 2949): Messung 2326 ms  (+163)  Player bereit
+12-29 21:56:09.655 I/DiziTV  ( 2949): bereit nach 2362 ms, Laenge 160070
+12-29 21:56:14.298 I/DiziTV  ( 2949): Messung 15 ms  (+15)  Seitenaufruf
+12-29 21:56:14.342 I/ActivityManager(  480): Start proc 7781:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:51/u0i51 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:51}
+12-29 21:56:14.394 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99051. pid: 7781
+12-29 21:56:14.443 I/DiziTV  ( 2949): Messung 160 ms  (+145)  Seite antwortet
+12-29 21:56:14.455 I/DiziTV  ( 2949): Messung 172 ms  (+12)  Seitengerüst fertig
+12-29 21:56:14.475 I/DiziTV  ( 2949): Messung 192 ms  (+20)  Seite vollständig geladen
+12-29 21:56:15.284 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/bau/origin
+12-29 21:56:15.885 I/DiziTV  ( 2949): Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-29 21:56:15.886 I/DiziTV  ( 2949): Folgen fertig: 2
+12-29 21:56:15.904 I/ActivityManager(  480): Killing 7781:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:51/u0a122i51 (adj 0): isolated not needed
+12-29 21:56:16.605 I/ActivityManager(  480): Start proc 7811:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:52/u0i52 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:52}
+12-29 21:56:16.623 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99052. pid: 7811
+12-29 21:56:16.756 I/DiziTV  ( 2949): Quelle: HLS [Netzwerk]  http://10.0.2.2:8000/nurmitorigin/strom
+12-29 21:56:17.495 I/DiziTV  ( 2949): Bild Cover origin: fertig, Standbild bei 10 %
+12-29 21:56:17.501 I/ActivityManager(  480): Killing 7811:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:52/u0a122i52 (adj 0): isolated not needed
+12-29 21:56:18.153 I/ActivityManager(  480): Start proc 7842:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:53/u0i53 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:53}
+12-29 21:56:18.194 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99053. pid: 7842
+12-29 21:56:18.317 I/DiziTV  ( 2949): Quelle: HLS [Netzwerk]  http://10.0.2.2:8000/nurmitorigin/strom
+12-29 21:56:18.498 I/DiziTV  ( 2949): Messung 11 ms  (+11)  Seitenaufruf
+12-29 21:56:18.587 I/DiziTV  ( 2949): Messung 99 ms  (+88)  Seite antwortet
+12-29 21:56:18.630 I/DiziTV  ( 2949): Messung 142 ms  (+43)  Seitengerüst fertig
+12-29 21:56:18.737 I/DiziTV  ( 2949): Messung 250 ms  (+108)  Erste Medienquelle: HLS, Netzwerk
+12-29 21:56:18.738 I/DiziTV  ( 2949): Quelle: HLS [Netzwerk]  http://10.0.2.2:8000/nurmitorigin/strom
+12-29 21:56:18.738 I/DiziTV  ( 2949): Messung 251 ms  (+1)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-29 21:56:18.760 I/DiziTV  ( 2949): Messung 272 ms  (+21)  Seite vollständig geladen
+12-29 21:56:18.800 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8000/nurmitorigin/strom
+12-29 21:56:26.573 I/DiziTV  ( 2949): Test: HLS|1280x720|3 http://10.0.2.2:8000/nurmitorigin/strom
+12-29 21:56:26.574 I/DiziTV  ( 2949): Messung 1 ms  (+1)  Übergabe an ExoPlayer
+12-29 21:56:26.800 I/DiziTV  ( 2949): erstes Bild nach 227 ms, Stelle 0
+12-29 21:56:26.803 I/DiziTV  ( 2949): Messung 230 ms  (+229)  Erstes Bild
+12-29 21:56:26.845 I/DiziTV  ( 2949): Messung 272 ms  (+42)  Player bereit
+12-29 21:56:26.845 I/DiziTV  ( 2949): bereit nach 272 ms, Laenge 160069
+--- origin Versuch 1 21:56:27
+12-29 21:56:30.811 I/DiziTV  ( 2949): Quelle gewaehlt: HLS|1280x720|3
+12-29 21:56:30.861 I/ActivityManager(  480): Killing 7842:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:53/u0a122i53 (adj 0): isolated not needed
+12-29 21:56:32.170 I/DiziTV  ( 2949): Messung 11 ms  (+11)  Seitenaufruf
+12-29 21:56:32.197 I/ActivityManager(  480): Start proc 7943:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:54/u0i54 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:54}
+12-29 21:56:32.267 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99054. pid: 7943
+12-29 21:56:32.331 I/DiziTV  ( 2949): Messung 171 ms  (+160)  Seite antwortet
+12-29 21:56:32.352 I/DiziTV  ( 2949): Messung 192 ms  (+21)  Seitengerüst fertig
+12-29 21:56:32.376 I/DiziTV  ( 2949): Messung 217 ms  (+25)  Seite vollständig geladen
+12-29 21:56:32.380 I/DiziTV  ( 2949): Messung 221 ms  (+4)  Erste Medienquelle: HLS, Netzwerk
+12-29 21:56:32.380 I/DiziTV  ( 2949): Quelle: HLS [Netzwerk]  http://10.0.2.2:8000/nurmitorigin/strom
+12-29 21:56:32.380 I/DiziTV  ( 2949): Messung 221 ms  (+0)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-29 21:56:32.434 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8000/nurmitorigin/strom
+12-29 21:56:32.434 I/DiziTV  ( 2949): Messung 275 ms  (+54)  Hauptvideo gewählt: HLS, Netzwerk, 31 Punkte
+12-29 21:56:32.434 I/DiziTV  ( 2949): Folgenquelle: S1 F2 http://10.0.2.2:8000/nurmitorigin/strom
+12-29 21:56:32.435 I/DiziTV  ( 2949): Messung 276 ms  (+1)  Übergabe an ExoPlayer
+12-29 21:56:32.646 I/DiziTV  ( 2949): erstes Bild nach 487 ms, Stelle 0
+12-29 21:56:32.646 I/DiziTV  ( 2949): Messung 487 ms  (+211)  Erstes Bild
+12-29 21:56:32.773 I/DiziTV  ( 2949): Messung 614 ms  (+127)  Player bereit
+12-29 21:56:32.773 I/DiziTV  ( 2949): bereit nach 614 ms, Laenge 160069
+12-29 21:56:32.812 W/ActivityManager(  480): Exception when unbinding service com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:54
+12-29 21:56:32.812 W/ActivityManager(  480): android.os.DeadObjectException
+12-29 21:56:32.812 W/ActivityManager(  480): 	at android.os.BinderProxy.transactNative(Native Method)
+12-29 21:56:32.812 W/ActivityManager(  480): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-29 21:56:32.812 W/ActivityManager(  480): 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+12-29 21:56:32.812 W/ActivityManager(  480): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+12-29 21:56:32.812 W/ActivityManager(  480): 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:3970)
+12-29 21:56:32.812 W/ActivityManager(  480): 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13446)
+12-29 21:56:32.812 W/ActivityManager(  480): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2907)
+12-29 21:56:32.812 W/ActivityManager(  480): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+12-29 21:56:32.812 W/ActivityManager(  480): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-29 21:56:32.812 W/ActivityManager(  480): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-29 21:56:32.817 W/lowmemorykiller(  131): Failed to open /proc/7943/oom_score_adj; errno=2: process 7943 might have been killed
+12-29 21:56:32.859 I/ActivityManager(  480): Killing 7943:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:54/u0a122i54 (adj 905): isolated not needed
+12-29 21:56:37.197 I/DiziTV  ( 2949): Messung 20 ms  (+20)  Seitenaufruf
+12-29 21:56:37.222 I/ActivityManager(  480): Start proc 8023:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:55/u0i55 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:55}
+12-29 21:56:37.299 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99055. pid: 8023
+12-29 21:56:37.350 I/DiziTV  ( 2949): Messung 173 ms  (+153)  Seite antwortet
+12-29 21:56:37.361 I/DiziTV  ( 2949): Messung 184 ms  (+11)  Seitengerüst fertig
+12-29 21:56:37.404 I/DiziTV  ( 2949): Messung 227 ms  (+43)  Seite vollständig geladen
+12-29 21:56:38.178 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/bau/referer
+12-29 21:56:38.779 I/DiziTV  ( 2949): Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-29 21:56:38.779 I/DiziTV  ( 2949): Folgen fertig: 2
+12-29 21:56:38.791 I/ActivityManager(  480): Killing 8023:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:55/u0a122i55 (adj 0): isolated not needed
+12-29 21:56:39.525 I/ActivityManager(  480): Start proc 8054:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:56/u0i56 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:56}
+12-29 21:56:39.574 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99056. pid: 8054
+12-29 21:56:39.676 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8001/refliste/x.m3u8
+12-29 21:56:40.328 I/DiziTV  ( 2949): Bild Cover referer: fertig, Standbild bei 10 %
+12-29 21:56:40.341 I/ActivityManager(  480): Killing 8054:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:56/u0a122i56 (adj 0): isolated not needed
+12-29 21:56:40.993 I/ActivityManager(  480): Start proc 8085:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:57/u0i57 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:57}
+12-29 21:56:41.007 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99057. pid: 8085
+12-29 21:56:41.173 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8001/refliste/x.m3u8
+12-29 21:56:41.406 I/DiziTV  ( 2949): Messung 14 ms  (+14)  Seitenaufruf
+12-29 21:56:41.534 I/DiziTV  ( 2949): Messung 143 ms  (+129)  Seite antwortet
+12-29 21:56:41.548 I/DiziTV  ( 2949): Messung 157 ms  (+14)  Seitengerüst fertig
+12-29 21:56:41.552 I/DiziTV  ( 2949): Messung 161 ms  (+4)  Erste Medienquelle: HLS, Quelltext
+12-29 21:56:41.555 I/DiziTV  ( 2949): Messung 164 ms  (+3)  Seite vollständig geladen
+12-29 21:56:41.639 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8001/refliste/x.m3u8
+12-29 21:56:41.639 I/DiziTV  ( 2949): Messung 248 ms  (+84)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-29 21:56:41.662 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8001/refliste/x.m3u8
+12-29 21:56:49.474 I/DiziTV  ( 2949): Test: HLS|1280x720|3 http://10.0.2.2:8001/refliste/x.m3u8
+12-29 21:56:49.474 I/DiziTV  ( 2949): Messung 0 ms  (+0)  Übergabe an ExoPlayer
+12-29 21:56:49.677 I/DiziTV  ( 2949): erstes Bild nach 203 ms, Stelle 0
+12-29 21:56:49.678 I/DiziTV  ( 2949): Messung 203 ms  (+203)  Erstes Bild
+12-29 21:56:49.732 I/DiziTV  ( 2949): Messung 258 ms  (+55)  Player bereit
+12-29 21:56:49.769 I/DiziTV  ( 2949): bereit nach 295 ms, Laenge 160069
+--- referer Versuch 1 21:56:50
+12-29 21:56:53.604 I/DiziTV  ( 2949): Quelle gewaehlt: HLS|1280x720|3
+12-29 21:56:53.634 I/ActivityManager(  480): Killing 8085:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:57/u0a122i57 (adj 0): isolated not needed
+12-29 21:56:54.924 I/DiziTV  ( 2949): Messung 16 ms  (+16)  Seitenaufruf
+12-29 21:56:54.957 I/ActivityManager(  480): Start proc 8186:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:58/u0i58 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:58}
+12-29 21:56:55.024 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99058. pid: 8186
+12-29 21:56:55.088 I/DiziTV  ( 2949): Messung 180 ms  (+164)  Seite antwortet
+12-29 21:56:55.114 I/DiziTV  ( 2949): Messung 206 ms  (+26)  Seitengerüst fertig
+12-29 21:56:55.123 I/DiziTV  ( 2949): Messung 215 ms  (+9)  Erste Medienquelle: HLS, Quelltext
+12-29 21:56:55.130 I/DiziTV  ( 2949): Messung 221 ms  (+6)  Seite vollständig geladen
+12-29 21:56:55.167 I/DiziTV  ( 2949): Messung 259 ms  (+38)  Quelle geprüft in 41 ms: HLS ok
+12-29 21:56:55.167 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8001/refliste/x.m3u8
+12-29 21:56:55.217 I/DiziTV  ( 2949): Inhalt: HLS 1280x720 Bild und Ton http://10.0.2.2:8001/refliste/x.m3u8
+12-29 21:56:55.217 I/DiziTV  ( 2949): Messung 309 ms  (+50)  Hauptvideo gewählt: HLS, Quelltext, Netzwerk, 26 Punkte
+12-29 21:56:55.218 I/DiziTV  ( 2949): Folgenquelle: S1 F2 http://10.0.2.2:8001/refliste/x.m3u8
+12-29 21:56:55.219 I/DiziTV  ( 2949): Messung 311 ms  (+2)  Übergabe an ExoPlayer
+12-29 21:56:55.403 I/DiziTV  ( 2949): erstes Bild nach 494 ms, Stelle 0
+12-29 21:56:55.403 I/DiziTV  ( 2949): Messung 495 ms  (+184)  Erstes Bild
+12-29 21:56:55.500 I/ActivityManager(  480): Killing 8186:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:58/u0a122i58 (adj 0): isolated not needed
+12-29 21:56:55.734 I/DiziTV  ( 2949): Messung 826 ms  (+331)  Player bereit
+12-29 21:56:55.751 I/DiziTV  ( 2949): bereit nach 843 ms, Laenge 160069
+12-29 21:56:59.801 I/DiziTV  ( 2949): Messung 22 ms  (+22)  Seitenaufruf
+12-29 21:56:59.824 I/ActivityManager(  480): Start proc 8267:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:59/u0i59 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:59}
+12-29 21:56:59.856 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99059. pid: 8267
+12-29 21:56:59.934 I/DiziTV  ( 2949): Messung 155 ms  (+133)  Seite antwortet
+12-29 21:56:59.953 I/DiziTV  ( 2949): Messung 174 ms  (+19)  Seitengerüst fertig
+12-29 21:56:59.982 I/DiziTV  ( 2949): Messung 202 ms  (+28)  Seite vollständig geladen
+12-29 21:57:00.779 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/bau/nurseite
+12-29 21:57:01.380 I/DiziTV  ( 2949): Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-29 21:57:01.380 I/DiziTV  ( 2949): Folgen fertig: 2
+12-29 21:57:01.461 W/ActivityManager(  480): Exception when unbinding service com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:59
+12-29 21:57:01.461 W/ActivityManager(  480): android.os.DeadObjectException
+12-29 21:57:01.461 W/ActivityManager(  480): 	at android.os.BinderProxy.transactNative(Native Method)
+12-29 21:57:01.461 W/ActivityManager(  480): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-29 21:57:01.461 W/ActivityManager(  480): 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+12-29 21:57:01.461 W/ActivityManager(  480): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+12-29 21:57:01.461 W/ActivityManager(  480): 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:3970)
+12-29 21:57:01.461 W/ActivityManager(  480): 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13446)
+12-29 21:57:01.461 W/ActivityManager(  480): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2907)
+12-29 21:57:01.461 W/ActivityManager(  480): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+12-29 21:57:01.461 W/ActivityManager(  480): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-29 21:57:01.461 W/ActivityManager(  480): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-29 21:57:01.461 W/lowmemorykiller(  131): Failed to open /proc/8267/oom_score_adj; errno=2: process 8267 might have been killed
+12-29 21:57:01.462 I/ActivityManager(  480): Killing 8267:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:59/u0a122i59 (adj 905): isolated not needed
+12-29 21:57:02.125 I/ActivityManager(  480): Start proc 8297:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:60/u0i60 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:60}
+12-29 21:57:02.144 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99060. pid: 8297
+12-29 21:57:02.263 I/DiziTV  ( 2949): Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob] blob:http://10.0.2.2:8001/04de0e20-be90-4e96-b5df-94c62a2276df
+12-29 21:57:04.173 I/DiziTV  ( 2949): Messung 19 ms  (+19)  Seitenaufruf
+12-29 21:57:04.332 I/DiziTV  ( 2949): Messung 178 ms  (+159)  Seite antwortet
+12-29 21:57:04.342 I/DiziTV  ( 2949): Messung 188 ms  (+10)  Seitengerüst fertig
+12-29 21:57:04.359 I/DiziTV  ( 2949): Messung 204 ms  (+16)  Erster Player: Videoelement
+12-29 21:57:04.363 I/DiziTV  ( 2949): Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob] blob:http://10.0.2.2:8001/73656695-6922-4f31-9cc4-5f2ea1173c4a
+12-29 21:57:04.497 I/DiziTV  ( 2949): Messung 343 ms  (+139)  Seite vollständig geladen
+12-29 21:57:04.868 I/DiziTV  ( 2949): Messung 714 ms  (+371)  Video läuft in der Seite
+12-29 21:57:05.019 I/DiziTV  ( 2949): Messung 865 ms  (+151)  Berührung auf den Player
+12-29 21:57:05.476 I/DiziTV  ( 2949): Messung 1322 ms  (+457)  Berührung auf den Player
+12-29 21:57:06.944 I/DiziTV  ( 2949): Messung 2790 ms  (+1468)  Berührung auf den Player
+12-29 21:57:44.956 I/DiziTV  ( 2949): Messung 40802 ms  (+38012)  Berührung auf den Player
+12-29 21:57:54.367 I/DiziTV  ( 2949): Test: Webseiten-Player||3 seite:
+12-29 21:57:54.432 I/DiziTV  ( 2949): Messung 65 ms  (+65)  Player bereit
+12-29 21:57:54.432 I/DiziTV  ( 2949): bereit nach 65 ms, Laenge 40007
+12-29 21:57:54.432 I/DiziTV  ( 2949): erstes Bild nach 65 ms, Stelle 9416
+12-29 21:57:54.432 I/DiziTV  ( 2949): Messung 65 ms  (+0)  Erstes Bild
+--- nurseite Versuch 1 21:57:55
+12-29 21:57:58.959 I/DiziTV  ( 2949): Quelle gewaehlt: Webseiten-Player||3
+12-29 21:58:00.335 I/DiziTV  ( 2949): Messung 22 ms  (+22)  Seitenaufruf
+12-29 21:58:00.495 I/DiziTV  ( 2949): Messung 183 ms  (+161)  Seite antwortet
+12-29 21:58:00.522 I/DiziTV  ( 2949): Messung 210 ms  (+27)  Seitengerüst fertig
+12-29 21:58:00.614 I/DiziTV  ( 2949): Messung 302 ms  (+92)  Erster Player: Videoelement
+12-29 21:58:00.656 I/DiziTV  ( 2949): Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/04a8b46d-671a-4cde-84bd-fe4cd7a17fbf
+12-29 21:58:00.658 I/DiziTV  ( 2949): Messung 346 ms  (+44)  Seite vollständig geladen
+12-29 21:58:01.165 I/DiziTV  ( 2949): Messung 853 ms  (+507)  Berührung auf den Player
+12-29 21:58:01.215 I/DiziTV  ( 2949): Messung 902 ms  (+49)  Video läuft in der Seite
+12-29 21:58:01.215 I/DiziTV  ( 2949): Messung 903 ms  (+1)  Player der Webseite übernimmt
+12-29 21:58:01.215 I/DiziTV  ( 2949): Webseiten-Player: S1 F2
+12-29 21:58:01.242 I/DiziTV  ( 2949): Messung 929 ms  (+26)  Player bereit
+12-29 21:58:01.242 I/DiziTV  ( 2949): bereit nach 930 ms, Laenge 40007
+12-29 21:58:01.243 I/DiziTV  ( 2949): erstes Bild nach 931 ms, Stelle 24
+12-29 21:58:01.243 I/DiziTV  ( 2949): Messung 931 ms  (+2)  Erstes Bild
+12-29 21:58:03.078 I/ActivityManager(  480): Killing 8297:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:60/u0a122i60 (adj 0): isolated not needed
+12-29 21:58:05.122 I/DiziTV  ( 2949): Messung 26 ms  (+26)  Seitenaufruf
+12-29 21:58:05.145 I/ActivityManager(  480): Start proc 8555:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:61/u0i61 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:61}
+12-29 21:58:05.184 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99061. pid: 8555
+12-29 21:58:05.297 I/DiziTV  ( 2949): Messung 201 ms  (+175)  Seite antwortet
+12-29 21:58:05.310 I/DiziTV  ( 2949): Messung 213 ms  (+12)  Seitengerüst fertig
+12-29 21:58:05.336 I/DiziTV  ( 2949): Messung 240 ms  (+27)  Seite vollständig geladen
+12-29 21:58:06.097 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/bau/einmal
+12-29 21:58:06.698 I/DiziTV  ( 2949): Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-29 21:58:06.698 I/DiziTV  ( 2949): Folgen fertig: 2
+12-29 21:58:06.754 W/ActivityManager(  480): Exception when unbinding service com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:61
+12-29 21:58:06.754 W/ActivityManager(  480): android.os.DeadObjectException
+12-29 21:58:06.754 W/ActivityManager(  480): 	at android.os.BinderProxy.transactNative(Native Method)
+12-29 21:58:06.754 W/ActivityManager(  480): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-29 21:58:06.754 W/ActivityManager(  480): 	at android.app.IApplicationThread$Stub$Proxy.scheduleUnbindService(IApplicationThread.java:1419)
+12-29 21:58:06.754 W/ActivityManager(  480): 	at com.android.server.am.ActiveServices.removeConnectionLocked(ActiveServices.java:5896)
+12-29 21:58:06.754 W/ActivityManager(  480): 	at com.android.server.am.ActiveServices.unbindServiceLocked(ActiveServices.java:3970)
+12-29 21:58:06.754 W/ActivityManager(  480): 	at com.android.server.am.ActivityManagerService.unbindService(ActivityManagerService.java:13446)
+12-29 21:58:06.754 W/ActivityManager(  480): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2907)
+12-29 21:58:06.754 W/ActivityManager(  480): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2720)
+12-29 21:58:06.754 W/ActivityManager(  480): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-29 21:58:06.754 W/ActivityManager(  480): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-29 21:58:06.755 W/lowmemorykiller(  131): Failed to open /proc/8555/oom_score_adj; errno=2: process 8555 might have been killed
+12-29 21:58:06.755 I/ActivityManager(  480): Killing 8555:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:61/u0a122i61 (adj 905): isolated not needed
+12-29 21:58:07.457 I/ActivityManager(  480): Start proc 8586:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:62/u0i62 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:62}
+12-29 21:58:07.480 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99062. pid: 8586
+12-29 21:58:07.587 I/DiziTV  ( 2949): Quelle nicht nutzbar: Nicht mehr vorhanden (HTTP 404) [Quelltext] http://10.0.2.2:8001/x.m3u8
+12-29 21:58:07.642 I/DiziTV  ( 2949): Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob] blob:http://10.0.2.2:8001/fd3e1b28-4a06-422b-b38f-fc8b11c88d46
+12-29 21:58:07.652 I/DiziTV  ( 2949): Quelle: HLS [Netzwerk]  http://10.0.2.2:8001/einmal/0.41401518828137607/x.m3u8
+12-29 21:58:09.430 I/DiziTV  ( 2949): Messung 10 ms  (+10)  Seitenaufruf
+12-29 21:58:09.538 I/DiziTV  ( 2949): Messung 118 ms  (+108)  Seite antwortet
+12-29 21:58:09.568 I/DiziTV  ( 2949): Messung 148 ms  (+30)  Seitengerüst fertig
+12-29 21:58:09.573 I/DiziTV  ( 2949): Messung 153 ms  (+5)  Erste Medienquelle: HLS, Quelltext
+12-29 21:58:09.575 I/DiziTV  ( 2949): Messung 155 ms  (+2)  Quelle geprüft in 1 ms: Nicht mehr vorhanden (HTTP 404)
+12-29 21:58:09.576 I/DiziTV  ( 2949): Quelle nicht nutzbar: Nicht mehr vorhanden (HTTP 404) [Quelltext] http://10.0.2.2:8001/x.m3u8
+12-29 21:58:09.670 I/DiziTV  ( 2949): Messung 250 ms  (+95)  Erster Player: Videoelement
+12-29 21:58:09.671 I/DiziTV  ( 2949): Quelle: HLS [Netzwerk]  http://10.0.2.2:8001/einmal/0.0013488117812352485/x.m3u8
+12-29 21:58:09.671 I/DiziTV  ( 2949): Messung 250 ms  (+0)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-29 21:58:09.706 I/DiziTV  ( 2949): Messung 286 ms  (+36)  Seite vollständig geladen
+12-29 21:58:09.707 I/DiziTV  ( 2949): Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/d91af94c-463d-465a-8553-d36d15eb4371
+12-29 21:58:10.194 I/DiziTV  ( 2949): Messung 774 ms  (+488)  Video läuft in der Seite
+12-29 21:58:17.630 I/DiziTV  ( 2949): Test: HLS||0 http://10.0.2.2:8001/einmal/0.0013488117812352485/x.m3u8
+12-29 21:58:17.635 I/DiziTV  ( 2949): Messung 5 ms  (+5)  Übergabe an ExoPlayer
+12-29 21:58:17.735 W/DiziTV  ( 2949): Player: ERROR_CODE_IO_BAD_HTTP_STATUS
+12-29 21:58:17.735 W/DiziTV  ( 2949): androidx.media3.exoplayer.ExoPlaybackException: Source error
+12-29 21:58:17.735 W/DiziTV  ( 2949): 	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleIoException(SourceFile:55)
+12-29 21:58:17.735 W/DiziTV  ( 2949): 	at androidx.media3.exoplayer.ExoPlayerImplInternal.handleMessage(SourceFile:342)
+12-29 21:58:17.735 W/DiziTV  ( 2949): 	at android.os.Handler.dispatchMessage(Handler.java:102)
+12-29 21:58:17.735 W/DiziTV  ( 2949): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-29 21:58:17.735 W/DiziTV  ( 2949): 	at android.os.Looper.loop(Looper.java:294)
+12-29 21:58:17.735 W/DiziTV  ( 2949): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-29 21:58:17.735 W/DiziTV  ( 2949): Caused by: androidx.media3.datasource.HttpDataSource$InvalidResponseCodeException: Response code: 403
+12-29 21:58:17.735 W/DiziTV  ( 2949): 	at androidx.media3.datasource.DefaultHttpDataSource.open(SourceFile:469)
+12-29 21:58:17.735 W/DiziTV  ( 2949): 	at androidx.media3.datasource.DefaultDataSource.open(SourceFile:312)
+12-29 21:58:17.735 W/DiziTV  ( 2949): 	at androidx.media3.datasource.ResolvingDataSource.open(SourceFile:70)
+12-29 21:58:17.735 W/DiziTV  ( 2949): 	at androidx.media3.datasource.StatsDataSource.open(SourceFile:10)
+12-29 21:58:17.735 W/DiziTV  ( 2949): 	at androidx.media3.exoplayer.upstream.ParsingLoadable.load(SourceFile:20)
+12-29 21:58:17.735 W/DiziTV  ( 2949): 	at androidx.media3.exoplayer.upstream.Loader$LoadTask.run(SourceFile:35)
+12-29 21:58:17.735 W/DiziTV  ( 2949): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-29 21:58:17.735 W/DiziTV  ( 2949): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-29 21:58:17.735 W/DiziTV  ( 2949): 	at java.lang.Thread.run(Thread.java:1012)
+12-29 21:58:17.735 W/DiziTV  ( 2949): Player-Fehler Der Server gibt das Video nicht (mehr) frei.
+12-29 21:58:17.735 W/DiziTV  ( 2949): Technisch: IO_BAD_HTTP_STATUS HTTP 403
+12-29 21:58:17.735 I/DiziTV  ( 2949): Messung 106 ms  (+101)  Fehler: Der Server gibt das Video nicht (mehr) frei. Technisch: IO_BAD_HTTP_STATUS HTTP 403
+12-29 21:58:17.735 I/DiziTV  ( 2949): Test fehlgeschlagen: Der Server gibt das Video nicht (mehr) frei. Technisch: IO_BAD_HTTP_STATUS HTTP 403
+12-29 21:58:17.735 I/DiziTV  ( 2949): Messung 106 ms  (+0)  Test fehlgeschlagen: Der Server gibt das Video nicht (mehr) frei. Technisch: IO_BAD_HTTP_STATUS HTTP 403
+--- einmal Versuch 1 21:58:18
+12-29 21:58:19.759 I/DiziTV  ( 2949): Test: Webseiten-Player||3 seite:
+12-29 21:58:19.782 I/DiziTV  ( 2949): Messung 23 ms  (+23)  Player bereit
+12-29 21:58:19.782 I/DiziTV  ( 2949): bereit nach 24 ms, Laenge 40007
+12-29 21:58:19.783 I/DiziTV  ( 2949): erstes Bild nach 24 ms, Stelle 7486
+12-29 21:58:19.783 I/DiziTV  ( 2949): Messung 25 ms  (+2)  Erstes Bild
+--- einmal Versuch 2 21:58:20
+12-29 21:58:25.590 I/DiziTV  ( 2949): Quelle gewaehlt: Webseiten-Player||3
+12-29 21:58:27.137 I/DiziTV  ( 2949): Messung 50 ms  (+50)  Seitenaufruf
+12-29 21:58:27.267 I/DiziTV  ( 2949): Messung 180 ms  (+130)  Seite antwortet
+12-29 21:58:27.281 I/DiziTV  ( 2949): Messung 194 ms  (+14)  Seitengerüst fertig
+12-29 21:58:27.300 I/DiziTV  ( 2949): Messung 213 ms  (+19)  Erste Medienquelle: HLS, Quelltext
+12-29 21:58:27.312 I/DiziTV  ( 2949): Messung 225 ms  (+12)  Quelle geprüft in 3 ms: Nicht mehr vorhanden (HTTP 404)
+12-29 21:58:27.312 I/DiziTV  ( 2949): Quelle nicht nutzbar: Nicht mehr vorhanden (HTTP 404) [Quelltext] http://10.0.2.2:8001/x.m3u8
+12-29 21:58:27.390 I/DiziTV  ( 2949): Messung 303 ms  (+78)  Erster Player: Videoelement
+12-29 21:58:27.390 I/DiziTV  ( 2949): Quelle: HLS [Netzwerk]  http://10.0.2.2:8001/einmal/0.34301119982007444/x.m3u8
+12-29 21:58:27.390 I/DiziTV  ( 2949): Messung 303 ms  (+0)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-29 21:58:27.400 I/DiziTV  ( 2949): Messung 313 ms  (+10)  Seite vollständig geladen
+12-29 21:58:27.401 I/DiziTV  ( 2949): Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/2c0a0721-066b-49ec-b6c6-928017f4e976
+12-29 21:58:27.832 I/DiziTV  ( 2949): Messung 744 ms  (+431)  Video läuft in der Seite
+12-29 21:58:27.832 I/DiziTV  ( 2949): Messung 745 ms  (+1)  Player der Webseite übernimmt
+12-29 21:58:27.832 I/DiziTV  ( 2949): Webseiten-Player: S1 F2
+12-29 21:58:27.952 I/DiziTV  ( 2949): Messung 865 ms  (+120)  Player bereit
+12-29 21:58:27.952 I/DiziTV  ( 2949): bereit nach 865 ms, Laenge 40007
+12-29 21:58:27.953 I/DiziTV  ( 2949): erstes Bild nach 866 ms, Stelle 51
+12-29 21:58:27.953 I/DiziTV  ( 2949): Messung 866 ms  (+1)  Erstes Bild
+12-29 21:58:29.916 I/ActivityManager(  480): Killing 8586:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:62/u0a122i62 (adj 0): isolated not needed
+12-29 21:58:31.977 I/DiziTV  ( 2949): Messung 18 ms  (+18)  Seitenaufruf
+12-29 21:58:32.009 I/ActivityManager(  480): Start proc 8739:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:63/u0i63 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:63}
+12-29 21:58:32.044 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99063. pid: 8739
+12-29 21:58:32.131 I/DiziTV  ( 2949): Messung 172 ms  (+154)  Seite antwortet
+12-29 21:58:32.154 I/DiziTV  ( 2949): Messung 194 ms  (+22)  Seitengerüst fertig
+12-29 21:58:32.169 I/DiziTV  ( 2949): Messung 210 ms  (+16)  Seite vollständig geladen
+12-29 21:58:32.960 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/bau/stumm
+12-29 21:58:33.561 I/DiziTV  ( 2949): Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-29 21:58:33.561 I/DiziTV  ( 2949): Folgen fertig: 2
+12-29 21:58:33.586 I/ActivityManager(  480): Killing 8739:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:63/u0a122i63 (adj 0): isolated not needed
+12-29 21:58:34.281 I/ActivityManager(  480): Start proc 8770:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:64/u0i64 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:64}
+12-29 21:58:34.305 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99064. pid: 8770
+12-29 21:58:34.445 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8001/stummliste/x.m3u8
+12-29 21:58:34.502 I/DiziTV  ( 2949): Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/fff4fcf9-4ca4-4629-8b86-3ef9a5701b43
+12-29 21:58:36.328 I/DiziTV  ( 2949): Messung 19 ms  (+19)  Seitenaufruf
+12-29 21:58:36.420 I/DiziTV  ( 2949): Messung 110 ms  (+91)  Seite antwortet
+12-29 21:58:36.511 I/DiziTV  ( 2949): Messung 202 ms  (+92)  Seitengerüst fertig
+12-29 21:58:36.524 I/DiziTV  ( 2949): Messung 215 ms  (+13)  Erste Medienquelle: HLS, Quelltext
+12-29 21:58:36.615 I/DiziTV  ( 2949): Messung 306 ms  (+91)  Quelle geprüft in 91 ms: HLS ok
+12-29 21:58:36.616 I/DiziTV  ( 2949): Quelle: HLS [Quelltext]  http://10.0.2.2:8001/stummliste/x.m3u8
+12-29 21:58:36.653 I/DiziTV  ( 2949): Messung 344 ms  (+38)  Erster Player: Videoelement
+12-29 21:58:36.660 I/DiziTV  ( 2949): Messung 351 ms  (+7)  Seite vollständig geladen
+12-29 21:58:36.665 I/DiziTV  ( 2949): Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/d02092d6-f54b-4862-b33f-ef60608fdb68
+12-29 21:58:37.272 I/DiziTV  ( 2949): Messung 963 ms  (+612)  Video läuft in der Seite
+12-29 21:58:44.443 I/DiziTV  ( 2949): Test: HLS||0 http://10.0.2.2:8001/stummliste/x.m3u8
+12-29 21:58:44.444 I/DiziTV  ( 2949): Messung 1 ms  (+1)  Übergabe an ExoPlayer
+--- stumm Versuch 1 21:58:45
+12-29 21:58:50.970 I/DiziTV  ( 2949): Messung 6527 ms  (+6526)  Server schickt der App seit 6 s keine Daten
+12-29 21:58:50.970 I/DiziTV  ( 2949): Test fehlgeschlagen: Der Server schickt der App keine Daten.
+12-29 21:58:50.970 I/DiziTV  ( 2949): Messung 6527 ms  (+0)  Test fehlgeschlagen: Der Server schickt der App keine Daten.
+12-29 21:58:52.700 I/DiziTV  ( 2949): Test: Webseiten-Player||3 seite:
+12-29 21:58:52.709 I/DiziTV  ( 2949): Messung 9 ms  (+9)  Player bereit
+12-29 21:58:52.710 I/DiziTV  ( 2949): bereit nach 10 ms, Laenge 40007
+12-29 21:58:52.720 I/DiziTV  ( 2949): erstes Bild nach 20 ms, Stelle 7186
+12-29 21:58:52.721 I/DiziTV  ( 2949): Messung 21 ms  (+12)  Erstes Bild
+--- stumm Versuch 2 21:58:53
+12-29 21:58:58.270 I/DiziTV  ( 2949): Quelle gewaehlt: Webseiten-Player||3
+12-29 21:58:59.727 I/DiziTV  ( 2949): Messung 15 ms  (+15)  Seitenaufruf
+12-29 21:58:59.869 I/DiziTV  ( 2949): Messung 158 ms  (+143)  Seite antwortet
+12-29 21:58:59.889 I/DiziTV  ( 2949): Messung 178 ms  (+20)  Seitengerüst fertig
+12-29 21:58:59.925 I/DiziTV  ( 2949): Messung 214 ms  (+36)  Erste Medienquelle: HLS, Quelltext
+12-29 21:59:00.030 I/DiziTV  ( 2949): Messung 319 ms  (+105)  Erster Player: Videoelement
+12-29 21:59:00.031 I/DiziTV  ( 2949): Quelle: HLS [Quelltext, Netzwerk]  http://10.0.2.2:8001/stummliste/x.m3u8
+12-29 21:59:00.032 I/DiziTV  ( 2949): Messung 321 ms  (+2)  Quelle abspielbar ohne eigene Anfrage: HLS
+12-29 21:59:00.043 I/DiziTV  ( 2949): Messung 332 ms  (+11)  Seite vollständig geladen
+12-29 21:59:00.046 I/DiziTV  ( 2949): Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/7af5c22c-66e2-4387-b4af-72f55f865293
+12-29 21:59:00.484 I/DiziTV  ( 2949): Messung 773 ms  (+441)  Video läuft in der Seite
+12-29 21:59:00.521 I/DiziTV  ( 2949): Messung 810 ms  (+37)  Player der Webseite übernimmt
+12-29 21:59:00.522 I/DiziTV  ( 2949): Webseiten-Player: S1 F2
+12-29 21:59:00.660 I/DiziTV  ( 2949): Messung 948 ms  (+138)  Player bereit
+12-29 21:59:00.661 I/DiziTV  ( 2949): bereit nach 950 ms, Laenge 40007
+12-29 21:59:00.662 I/DiziTV  ( 2949): erstes Bild nach 951 ms, Stelle 77
+12-29 21:59:00.662 I/DiziTV  ( 2949): Messung 951 ms  (+3)  Erstes Bild
+12-29 21:59:02.442 I/ActivityManager(  480): Killing 8770:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:64/u0a122i64 (adj 0): isolated not needed
+12-29 21:59:04.525 I/DiziTV  ( 2949): Messung 14 ms  (+14)  Seitenaufruf
+12-29 21:59:04.573 I/ActivityManager(  480): Start proc 8943:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:65/u0i65 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:65}
+12-29 21:59:04.631 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99065. pid: 8943
+12-29 21:59:04.695 I/DiziTV  ( 2949): Messung 184 ms  (+170)  Seite antwortet
+12-29 21:59:04.714 I/DiziTV  ( 2949): Messung 203 ms  (+19)  Seitengerüst fertig
+12-29 21:59:04.737 I/DiziTV  ( 2949): Messung 226 ms  (+23)  Seite vollständig geladen
+12-29 21:59:05.512 I/DiziTV  ( 2949): Folgen einlesen: http://10.0.2.2:8000/bau/werbungdann
+12-29 21:59:06.113 I/DiziTV  ( 2949): Uebersicht: 2 neue Folgen, gesamt 2, offen 0 Seiten, 0 Staffeln
+12-29 21:59:06.113 I/DiziTV  ( 2949): Folgen fertig: 2
+12-29 21:59:06.142 I/ActivityManager(  480): Killing 8943:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:65/u0a122i65 (adj 0): isolated not needed
+12-29 21:59:06.837 I/ActivityManager(  480): Start proc 8973:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:66/u0i66 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:66}
+12-29 21:59:06.854 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99066. pid: 8973
+12-29 21:59:07.235 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 640x360 http://10.0.2.2:8001/zehn.mp4
+12-29 21:59:08.895 I/DiziTV  ( 2949): Messung 38 ms  (+38)  Seitenaufruf
+12-29 21:59:09.010 I/DiziTV  ( 2949): Messung 153 ms  (+115)  Seite antwortet
+12-29 21:59:09.048 I/DiziTV  ( 2949): Messung 191 ms  (+38)  Seitengerüst fertig
+12-29 21:59:09.092 I/DiziTV  ( 2949): Messung 235 ms  (+44)  Erster Player: Videoelement
+12-29 21:59:09.092 I/DiziTV  ( 2949): Messung 235 ms  (+0)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:59:09.211 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 640x360 http://10.0.2.2:8001/zehn.mp4
+12-29 21:59:09.211 I/DiziTV  ( 2949): Messung 354 ms  (+119)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:59:09.219 I/DiziTV  ( 2949): Messung 361 ms  (+7)  Seite vollständig geladen
+12-29 21:59:09.394 I/DiziTV  ( 2949): Messung 537 ms  (+176)  Video läuft in der Seite
+12-29 21:59:09.448 I/DiziTV  ( 2949): Inhalt: MP4 640x360 Bild und Ton http://10.0.2.2:8001/zehn.mp4
+12-29 21:59:10.608 I/DiziTV  ( 2949): Messung 1751 ms  (+1214)  Seite wird durchsucht
+12-29 21:59:13.652 I/ActivityManager(  480): Killing 1320:com.android.keychain/1000 (adj 985): empty #17
+12-29 21:59:13.663 I/ActivityManager(  480): Killing 2263:com.google.android.configupdater/u0a77 (adj 985): empty #18
+12-29 21:59:13.663 I/ActivityManager(  480): Killing 1708:android.process.media/u0a57 (adj 995): empty #19
+12-29 21:59:13.670 I/ActivityManager(  480): Killing 2306:com.google.android.packageinstaller/u0a64 (adj 995): empty #20
+12-29 21:59:13.671 I/ActivityManager(  480): Killing 1500:com.android.providers.calendar/u0a53 (adj 999): empty #21
+12-29 21:59:13.671 I/ActivityManager(  480): Killing 1191:com.google.android.devicelockcontroller/u0a117 (adj 999): empty #22
+12-29 21:59:13.671 I/ActivityManager(  480): Killing 2187:com.android.dynsystem:dynsystem/1000 (adj 999): empty #23
+12-29 21:59:13.671 I/ActivityManager(  480): Killing 2232:com.android.shell/2000 (adj 999): empty #24
+12-29 21:59:13.671 I/ActivityManager(  480): Killing 1405:com.android.managedprovisioning/u0a56 (adj 999): empty #25
+12-29 21:59:13.671 I/ActivityManager(  480): Killing 2138:com.android.dynsystem/1000 (adj 999): empty #26
+12-29 21:59:13.671 I/ActivityManager(  480): Killing 1978:com.android.localtransport/1000 (adj 999): empty #27
+12-29 21:59:13.671 I/ActivityManager(  480): Killing 950:com.android.tv.settings/1000 (adj 999): empty #28
+12-29 21:59:13.671 I/ActivityManager(  480): Killing 1315:com.android.tv.provision/u0a76 (adj 999): empty #29
+12-29 21:59:13.671 I/ActivityManager(  480): Killing 1901:com.android.externalstorage/u0a59 (adj 999): empty #30
+12-29 21:59:13.798 W/ActivityManager(  480): setHasOverlayUi called on unknown pid: 950
+12-29 21:59:15.947 I/ActivityManager(  480): Process com.google.android.katniss:interactor (pid 1258) has died: vis BFGS
+12-29 21:59:15.949 W/ActivityManager(  480): Scheduling restart of crashed service com.google.android.katniss/.search.serviceapi.KatnissVoiceInteractionService in 1000ms for connection
+12-29 21:59:15.957 I/ActivityManager(  480): Process com.google.android.katniss:search (pid 1639) has died: cch+25 CEM 
+12-29 21:59:16.962 I/ActivityManager(  480): Start proc 9023:com.google.android.katniss:interactor/u0a83 for service {com.google.android.katniss/com.google.android.katniss.search.serviceapi.KatnissVoiceInteractionService}
+12-29 21:59:17.201 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10083. pid: 9023
+12-29 21:59:18.148 I/ActivityManager(  480): Process com.google.android.tvlauncher (pid 1509) has died: home HOME
+12-29 21:59:18.155 W/ActivityManager(  480): setHasOverlayUi called on unknown pid: 1509
+12-29 21:59:19.834 I/DiziTV  ( 2949): Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/f5dcadd3-0901-4911-9660-bd14de285d7f
+12-29 21:59:26.038 I/DiziTV  ( 2949): Test: MP4|640x360|3 http://10.0.2.2:8001/zehn.mp4
+12-29 21:59:26.041 I/DiziTV  ( 2949): Messung 3 ms  (+3)  Übergabe an ExoPlayer
+12-29 21:59:26.219 I/DiziTV  ( 2949): Messung 181 ms  (+178)  Player bereit
+12-29 21:59:26.219 I/DiziTV  ( 2949): bereit nach 181 ms, Laenge 10000
+12-29 21:59:26.358 I/DiziTV  ( 2949): erstes Bild nach 320 ms, Stelle 0
+12-29 21:59:26.359 I/DiziTV  ( 2949): Messung 321 ms  (+140)  Erstes Bild
+--- werbungdann Versuch 1 21:59:27
+12-29 21:59:27.541 W/ActivityManager(  480): Unable to start service Intent { cmp=com.google.android.apps.mediashell/.LocalGrpcAuthService } U=0: not found
+12-29 21:59:27.712 W/ActivityManager(  480): Unable to start service Intent { cmp=com.google.android.katniss/com.google.android.apps.tvsearch.led.controller.LedHalService } U=0: not found
+12-29 21:59:27.734 I/ActivityManager(  480): Start proc 9180:com.google.android.katniss:search/u0a83 for service {com.google.android.katniss/com.google.android.apps.tvsearch.controller.libas.KatnissSearchProcessService}
+12-29 21:59:27.904 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 10083. pid: 9180
+12-29 21:59:29.931 I/DiziTV  ( 2949): Quelle gewaehlt: MP4|640x360|3
+12-29 21:59:29.970 I/ActivityManager(  480): Killing 8973:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:66/u0a122i66 (adj 0): isolated not needed
+12-29 21:59:31.289 I/DiziTV  ( 2949): Messung 24 ms  (+24)  Seitenaufruf
+12-29 21:59:31.329 I/ActivityManager(  480): Start proc 9282:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:67/u0i67 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:67}
+12-29 21:59:31.413 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99067. pid: 9282
+12-29 21:59:31.476 I/DiziTV  ( 2949): Messung 210 ms  (+186)  Seite antwortet
+12-29 21:59:31.508 I/DiziTV  ( 2949): Messung 243 ms  (+33)  Seitengerüst fertig
+12-29 21:59:31.524 I/DiziTV  ( 2949): Messung 259 ms  (+16)  Erster Player: Videoelement
+12-29 21:59:31.525 I/DiziTV  ( 2949): Messung 260 ms  (+1)  Erste Medienquelle: Video, Videoelement im iFrame
+12-29 21:59:31.578 I/DiziTV  ( 2949): Messung 313 ms  (+53)  Seite vollständig geladen
+12-29 21:59:31.721 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 640x360 http://10.0.2.2:8001/zehn.mp4
+12-29 21:59:31.721 I/DiziTV  ( 2949): Messung 456 ms  (+143)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:59:31.898 I/DiziTV  ( 2949): Messung 633 ms  (+177)  Video läuft in der Seite
+12-29 21:59:42.352 I/DiziTV  ( 2949): Quelle nicht nutzbar: Blob-Adresse: gilt nur innerhalb der Webseite. Abspielbar ist die Quelle dahinter, falls sie in der Liste steht. [Media Source / Blob, Videoelement im iFrame] blob:http://10.0.2.2:8001/2c5448fb-f538-4cc6-857a-1aa5b5febb5b
+12-29 21:59:47.285 I/ActivityManager(  480): Process com.android.vending (pid 3650) has died: cch+5 CEM 
+12-29 21:59:47.318 I/DiziTV  ( 2949): Messung 16053 ms  (+15420)  Hauptvideo gewählt: MP4, Videoelement im iFrame, Netzwerk, -25 Punkte
+12-29 21:59:47.318 I/DiziTV  ( 2949): Folgenquelle: S1 F2 http://10.0.2.2:8001/zehn.mp4
+12-29 21:59:47.322 I/DiziTV  ( 2949): Messung 16057 ms  (+4)  Übergabe an ExoPlayer
+12-29 21:59:47.494 I/DiziTV  ( 2949): erstes Bild nach 16229 ms, Stelle 0
+12-29 21:59:47.494 I/DiziTV  ( 2949): Messung 16229 ms  (+172)  Erstes Bild
+12-29 21:59:47.641 I/ActivityManager(  480): Killing 9282:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:67/u0a122i67 (adj 0): isolated not needed
+12-29 21:59:47.713 I/DiziTV  ( 2949): Messung 16448 ms  (+219)  Player bereit
+12-29 21:59:47.713 I/DiziTV  ( 2949): bereit nach 16448 ms, Laenge 10000
+12-29 21:59:53.437 I/ActivityManager(  480): Start proc 9441:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:68/u0i68 for  {com.kerim.dizitv/org.chromium.content.app.SandboxedProcessService0:68}
+12-29 21:59:53.531 I/ActivityManager(  480): Flag disabled. Ignoring finishAttachApplication from uid: 99068. pid: 9441
+12-29 21:59:53.829 I/DiziTV  ( 2949): Quelle: MP4 [Videoelement im iFrame, Netzwerk] 640x360 http://10.0.2.2:8001/zehn.mp4
