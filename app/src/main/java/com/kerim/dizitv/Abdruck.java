@@ -38,7 +38,7 @@ class Abdruck {
   static int[] weitere(int[] a, int[] b, int[] intro) {
     int[] r = null; for (int teil = 0; teil < 2; teil++) { if (teil == 0 && intro == null) continue; int von = teil == 0 ? Math.max(0, intro[0] - 120 * PRO_S) : 0, bis = Math.min(a.length, teil == 0 ? intro[0] + intro[2] + 60 * PRO_S : 90 * PRO_S), l0 = teil == 0 ? intro[0] - intro[1] - 60 : -60 * PRO_S, l1 = teil == 0 ? intro[0] - intro[1] + 60 : 60 * PRO_S;
       for (int lag = l0; lag <= l1; lag++) { int s = 0, start = von; for (int i = von; i < bis; i++) { int j = i - lag; boolean weg = j < 0 || j >= b.length || intro != null && (i >= intro[0] - 10 && i < intro[0] + intro[2] + 10 || j >= intro[1] - 10 && j < intro[1] + intro[2] + 10) || teil == 1 && j >= 90 * PRO_S; if (weg) { s = 0; start = i + 1; continue; } int x = a[i], y = b[j]; s += x == 0 || y == 0 ? -8 : 8 - Integer.bitCount(x ^ y); if (s <= 0) { s = 0; start = i + 1; } else if (r == null || s > r[3]) r = new int[]{start, start - lag, i + 1 - start, s}; } } }
-    if (r == null || r[2] < KURZ || r[2] > 60 * PRO_S) return null; int f = 0; for (int i = 0; i < r[2]; i++) f += Integer.bitCount(a[r[0] + i] ^ b[r[1] + i]); return f < 0.18f * 32 * r[2] ? new int[]{r[0], r[1], r[2]} : null;
+    if (r == null || r[2] < KURZ || r[2] > 60 * PRO_S) return null; int f = 0; for (int i = 0; i < r[2]; i++) f += Integer.bitCount(a[r[0] + i] ^ b[r[1] + i]); return f < 0.21f * 32 * r[2] ? new int[]{r[0], r[1], r[2]} : null;
   }
 
   /** Sucht das gelernte Intro in den letzten Sekunden des laufenden Tons. */
