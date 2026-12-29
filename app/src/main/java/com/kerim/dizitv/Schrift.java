@@ -8,15 +8,15 @@ class Schrift {
   private Vid vid() { return p.video instanceof Vid && Bildtext.geht((Vid) p.video) ? (Vid) p.video : null; }
   void tick(int t) {
     if (zu || liest || lo >= 0 || fehler > 8 || !p.video.isPlaying() || p.load.getVisibility() == View.VISIBLE) return; Vid v = vid(); if (v == null) return; long jetzt = SystemClock.elapsedRealtime(); boolean k = karte && !kFertig && t < 25000, o = ozet && !oBekannt && (t < GRENZE || live); if (!k && !o || jetzt < naechst) return;
-    liest = true; bt.lies(v, w -> { liest = false; if (zu || lo >= 0 || p.closed || p.video != v) return; long dauer = SystemClock.elapsedRealtime() - jetzt; naechst = SystemClock.elapsedRealtime() + Math.max(k ? 500 : 1500, dauer * 4); if (w < 0) { fehler++; return; } fehler = 0; if (k) karte(w, t); if (o) ozet(w, t); });
+    liest = true; bt.lies(v, w -> { liest = false; if (zu || lo >= 0 || p.closed || p.video != v) return; long dauer = SystemClock.elapsedRealtime() - jetzt; naechst = SystemClock.elapsedRealtime() + (w == Bildtext.OZET && !live ? 600 : Math.min(4000, Math.max(k ? 500 : 1500, dauer * 3))); if (w < 0) { fehler++; return; } fehler = 0; if (k) karte(w, t); if (o) ozet(w, t); });
   }
   private void karte(int w, int t) {
     if (w == Bildtext.KARTE) { boolean neu = kAb < 0; if (neu) kAb = t < 15000 ? 0 : t - 1000; kZuletzt = t; int len = IntroScan.karte(p.act, p.s), b = in.introAb(); int bis = b > t && b < t + 15000 ? b : len > 0 ? kAb + len : kAb + 5500; if (bis < t + 1500) bis = t + 2500; in.teil("Vorspann", kAb, bis); }
     else if (kAb >= 0) { kFertig = true; if (t - kZuletzt < 3000 && t > kZuletzt) IntroScan.merkeKarte(p.act, p.s, (kZuletzt + t) / 2 - kAb); }
   }
   private void ozet(int w, int t) {
-    if (w == Bildtext.OZET) { if (oErst < 0 || t < oErst || t - oZuletzt > 12000) { oErst = t; oTreffer = 0; } oZuletzt = t; if (++oTreffer >= 2 && !live) { live = true; android.util.Log.i("DiziTV", "Ozet laeuft seit " + oErst); in.ozetDa(); } }
-    else if (live && t - oZuletzt > 4000) { live = false; if (t - oZuletzt < 12000) fertig(oErst, oZuletzt + 1000); else { oErst = -1; oTreffer = 0; } }
+    if (w == Bildtext.OZET) { if (oErst < 0 || t < oErst || t - oZuletzt > 20000) { oErst = t; oTreffer = 0; } oZuletzt = t; if (++oTreffer >= 2 && !live) { live = true; android.util.Log.i("DiziTV", "Ozet laeuft seit " + oErst); in.ozetDa(); } }
+    else if (live && t - oZuletzt > 4000) { live = false; if (t - oZuletzt < 20000) fertig(oErst, oZuletzt + 1000); else { oErst = -1; oTreffer = 0; } }
     else if (live && t < oErst - 1000) { live = false; oErst = -1; oTreffer = 0; }
   }
   private void fertig(int a, int b) { if (b - a < 8000) return; oBekannt = true; IntroScan.merkeOzet(p.act, p.s, p.ep(), a, b); in.teil("\u00d6zet", a, b); android.util.Log.i("DiziTV", "Ozet: " + a + " bis " + b); }
