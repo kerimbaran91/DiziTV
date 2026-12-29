@@ -1,34 +1,51 @@
-import json,sys,os
+"""Probe fuer die Intro-Erkennung: Ton-Abdruecke mehrerer Folgen (nur Kennzahlen, kein Ton wird abgelegt)."""
+import os,re,time,subprocess,numpy as np
 from playwright.sync_api import sync_playwright as P
-JS=open('js/kat.js',encoding='utf8').read()
 os.makedirs('uit',exist_ok=True);out=open('uit/result.txt','w')
 def p(*a):
-    s=' '.join(str(x) for x in a);print(s);out.write(s+'\n');out.flush()
+    s=' '.join(str(x) for x in a);print(s,flush=True);out.write(s+'\n');out.flush()
 UA='Mozilla/5.0 (Linux; Android 14; Android TV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36'
-L=[l.strip() for l in open('diag/seiten.txt') if l.strip()]
-GR='''()=>{const M='img,picture,video,[style*="background-image"]';const r={};document.querySelectorAll('a[href]').forEach(a=>{const i=a.querySelector(M);if(!i)return;const b=i.getBoundingClientRect(),c=a.getBoundingClientRect();let k=a.host.replace(/^www./,'')+a.pathname.split('/').slice(0,-1).join('/').replace(/\\d+/g,'#').slice(0,40)+' | '+(a.className||a.parentElement.className||'').toString().slice(0,40);r[k]=r[k]||{n:0,w:Math.round(b.width),h:Math.round(b.height),aw:Math.round(c.width),ah:Math.round(c.height)};r[k].n++;});return Object.entries(r).sort((a,b)=>b[1].n-a[1].n).slice(0,8)}'''
-NIX="window.__dzkv=1;try{HTMLMediaElement.prototype.play=function(){return new Promise(function(){});};}catch(e){}"
-V=[('876 frei',876,0,0),('438 frei',438,0,0),('438 ohne iframe',438,1,0),('438 wie App',438,1,1),('876 wie App',876,1,1),('1280 wie App',1280,1,1),('876 ohne iframe',876,1,0),('876 nur Medien zu',876,0,1)]
-import re
-MED=re.compile(r'\.(m3u8|mpd|mp4|m4v|webm|ts|m4s|mov)([?#]|$)',re.I)
+SR=12000;N=4096;HOP=600
+E=np.geomspace(300,3000,34)
+def abdruck(x):
+    w=np.hanning(N);f=np.fft.rfftfreq(N,1/SR);idx=[np.where((f>=E[i])&(f<E[i+1]))[0] for i in range(33)];n=(len(x)-N)//HOP;en=np.zeros((n,33))
+    for i in range(n):
+        s=np.abs(np.fft.rfft(x[i*HOP:i*HOP+N]*w))**2
+        for b in range(33):en[i,b]=s[idx[b]].sum()
+    d=en[:,:-1]-en[:,1:];d2=np.zeros_like(d);d2[2:]=d[2:]-d[:-2]
+    bits=(d2>0).astype(np.uint32);return (bits<<np.arange(32,dtype=np.uint32)).sum(1).astype(np.uint32),en.sum(1)
+MED=re.compile(r'\.(m3u8|mp4)([?#]|$)',re.I)
 with P() as q:
-    b=q.chromium.launch()
-    for u in ('https://www.dailymotion.com/video/xc5cveu','https://www.ardmediathek.de/video/3sat-filmkultur/fuer-eine-handvoll-dollar-mit-clint-eastwood/3sat/Y3JpZDovL2JyLmRlL2Jyb2FkY2FzdC8wZjMwY2Nm'):
-        for name,w,fr,med in V:
-            c=b.new_context(viewport={'width':w,'height':492},user_agent=UA,locale='de-DE',ignore_https_errors=True);g=c.new_page()
-            def f(r,fr=fr,med=med,g=g):
-                x=r.request
-                try:
-                    if fr and x.resource_type=='document' and x.frame!=g.main_frame:return r.fulfill(body='',content_type='text/plain')
-                    if med and (MED.search(x.url) or x.resource_type=='media'):return r.fulfill(body='',content_type='text/plain')
-                    r.continue_()
-                except Exception:pass
-            g.route('**/*',f)
-            if med:g.add_init_script(NIX)
+    b=q.chromium.launch(args=['--autoplay-policy=no-user-gesture-required']);c=b.new_context(user_agent=UA,locale='tr-TR',viewport={'width':1280,'height':720});t0=time.time()
+    for slug in ('kucuk-aga','arka-sokaklar','poyraz-karayel','yaprak-dokumu','fatmagulun-sucu-ne'):
+        if time.time()-t0>950:break
+        g=c.new_page()
+        try:
+            g.goto('https://www.kanald.com.tr/%s/bolumler'%slug,timeout=40000,wait_until='domcontentloaded');g.wait_for_timeout(2500);h=g.evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.href)")
+        except Exception as e:p(slug,'Fehler',str(e)[:100]);continue
+        l={}
+        for u in h:
+            m=re.search(r'/%s/bolumler/.*?(\d+)-bolum'%slug,u)
+            if m and 'fragman' not in u:l[int(m[1])]=u
+        g.close();k=sorted(l);p('==',slug,'Folgen',k[:60]);wahl=k[:6] if slug!='kucuk-aga' else k[:8]
+        for nr in wahl:
+            if time.time()-t0>1050:break
+            g=c.new_page();f=[]
+            g.on('request',lambda r:f.append(r.url) if MED.search(r.url) else None)
             try:
-                g.goto(u,timeout=40000,wait_until='domcontentloaded');g.wait_for_timeout(3000);g.evaluate('window.__dzq=[];window.__dzkv=1;'+JS);g.wait_for_timeout(700);r=g.evaluate('window.__dzkr');n0=len(r['list']) if r else 0
-                g.evaluate('__dzkat.durch()');g.wait_for_timeout(10500);r=g.evaluate('window.__dzkr');n1=len(r['list']) if r else 0
-                g.evaluate('__dzkat.durch()');g.wait_for_timeout(8000);r=g.evaluate('window.__dzkr');p(u[12:30],name,'sofort',n0,'durch',n1,'nochmal',len(r['list']),'mehr',bool(r['more']),'Hoehe',g.evaluate('document.documentElement.scrollHeight'),'Links',g.evaluate("document.querySelectorAll('a[href*=\"/video/\"]').length"))
-                g.evaluate('scrollTo(0,0)');g.screenshot(path='uit/%s_%s.jpg'%('dm' if 'daily' in u else 'ard',name.replace(' ','_')),type='jpeg',quality=50)
-            except Exception as e:p(u[12:30],name,'AUSNAHME',str(e)[:150])
-            c.close()
+                t=time.time();g.goto(l[nr],timeout=40000,wait_until='domcontentloaded')
+                for i in range(24):
+                    g.wait_for_timeout(500)
+                    if i in(3,9):
+                        for fr in g.frames:
+                            try:fr.evaluate("()=>{[...document.querySelectorAll('button,a,div[role=button]')].forEach(x=>{if(/^(kabul|izin ver|t[üu]m[üu]n[üu] kabul|accept)/i.test((x.innerText||'').trim()))x.click()});let v=document.querySelector('video');if(v)v.play()}")
+                            except Exception:pass
+                    if any('m3u8' in u for u in f) and i>6:break
+                html=g.content();f+=re.findall(r'https?:[^"\'\s<>]+?\.(?:m3u8|mp4)[^"\'\s<>]*',html.replace('\\/','/'))
+            except Exception as e:p(nr,'Fehler',str(e)[:80]);g.close();continue
+            g.close();f=[u for u in dict.fromkeys(f) if 'ads' not in u.lower() and 'fragman' not in u];f.sort(key=lambda u:'m3u8' not in u);ts=time.time()-t;ok=False
+            for u in f[:4]:
+                t=time.time();r=subprocess.run(['timeout','90','ffmpeg','-loglevel','error','-user_agent',UA,'-headers','Referer: https://www.kanald.com.tr/\r\n','-i',u,'-map','0:a:0','-t','720','-ac','1','-ar',str(SR),'-f','s16le','-'],capture_output=True);x=np.frombuffer(r.stdout[:len(r.stdout)//2*2],np.int16).astype(np.float32)
+                if len(x)<SR*120:p(nr,'kurz',len(x)//SR,re.sub(r'\?.*','',u)[-70:],r.stderr[-90:]);continue
+                a,e=abdruck(x);np.savez_compressed('uit/%s-%d.npz'%(slug,nr),a=a,e=e.astype(np.float32));p(nr,'ok',len(x)//SR,'s  suchen %.0f s laden %.0f s'%(ts,time.time()-t),re.sub(r'\?.*','',u)[-60:]);ok=True;break
+            if not ok:p(nr,'nichts',len(f))
