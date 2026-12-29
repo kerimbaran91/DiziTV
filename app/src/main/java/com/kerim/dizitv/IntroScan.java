@@ -3,7 +3,7 @@ import android.content.Context; import androidx.media3.common.C; import androidx
 import java.io.*; import java.nio.*; import java.util.*; import java.util.concurrent.*; import org.json.*;
 /** Intro-Scan: hoert beim Anschauen mit, lernt das gemeinsame Stueck zweier Folgen und findet es in den naechsten wieder. Gespeichert werden nur Kennzahlen, kein Ton; alles bleibt auf dem Geraet. */
 class IntroScan {
-  interface Fund { void da(Ep e, int ab, int bis); void gelernt(int ms); }
+  interface Fund { void da(Ep e, int ab, int bis); void gelernt(int ms); void sponsor(Ep e, int ab, int bis); void sponsorGelernt(); }
   static final int BIS = 15 * 60 * Abdruck.PRO_S, MINDEST = 60 * Abdruck.PRO_S;
   private static final ExecutorService EX = Executors.newSingleThreadExecutor(r -> { Thread t = new Thread(() -> { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND); r.run(); }, "IntroScan"); return t; });
   // ---------------- Gemerktes je Serie ----------------
@@ -26,27 +26,39 @@ class IntroScan {
   /** Schon bekannte Zeiten dieser Folge: {ab, bis} oder null. */
   static int[] zeiten(Context c, Series s, Ep e) { JSONObject z = lies(ordner(c, s)).optJSONObject("z"); JSONArray a = z == null ? null : z.optJSONArray(e.url); return a == null ? null : new int[]{a.optInt(0), a.optInt(1)}; }
   private static void merkeZeit(File d, String url, int ab, int bis) { JSONObject o = lies(d); try { JSONObject z = o.optJSONObject("z"); if (z == null) o.put("z", z = new JSONObject()); z.put(url, new JSONArray().put(ab).put(bis)); schreib(d, o); } catch (JSONException e) { } }
+  /** Sponsor-Stellen dieser Folge, je {ab, bis}. */
+  static List<int[]> sponsoren(Context c, Series s, Ep e) { List<int[]> r = new ArrayList<int[]>(); JSONObject z = lies(ordner(c, s)).optJSONObject("sz"); JSONArray a = z == null ? null : z.optJSONArray(e.url); if (a != null) for (int i = 0; i + 1 < a.length(); i += 2) r.add(new int[]{a.optInt(i), a.optInt(i + 1)}); return r; }
+  private static void merkeSponsor(File d, String url, int ab, int bis) { JSONObject o = lies(d); try { JSONObject z = o.optJSONObject("sz"); if (z == null) o.put("sz", z = new JSONObject()); JSONArray a = z.optJSONArray(url); if (a == null) z.put(url, a = new JSONArray()); for (int i = 0; i + 1 < a.length(); i += 2) if (Math.abs(a.optInt(i) - ab) < 3000) return; a.put(ab).put(bis); schreib(d, o); } catch (JSONException e) { } }
+  static int[] ozet(Context c, Series s, Ep e) { JSONObject z = lies(ordner(c, s)).optJSONObject("oz"); JSONArray a = z == null ? null : z.optJSONArray(e.url); return a == null ? null : new int[]{a.optInt(0), a.optInt(1)}; }
+  static void merkeOzet(Context c, Series s, Ep e, int ab, int bis) { final File d = ordner(c, s); final String u = e.url; EX.execute(() -> { JSONObject o = lies(d); try { JSONObject z = o.optJSONObject("oz"); if (z == null) o.put("oz", z = new JSONObject()); z.put(u, new JSONArray().put(ab).put(bis)); schreib(d, o); } catch (JSONException x) { } }); }
+  /** So lange steht die Hinweistafel bei dieser Serie, 0 = noch nicht gemessen. */
+  static int karte(Context c, Series s) { return lies(ordner(c, s)).optInt("kl"); }
+  static void merkeKarte(Context c, Series s, int ms) { if (ms < 2000 || ms > 20000) return; final File d = ordner(c, s); EX.execute(() -> { JSONObject o = lies(d); try { schreib(d, o.put("kl", ms)); android.util.Log.i("DiziTV", "Hinweistafel: " + ms + " ms"); } catch (JSONException x) { } }); }
+  static String standSponsor(Context c, Series s) { return dateien(ordner(c, s), "s").isEmpty() ? "Der Sponsor wird aus zwei Folgen gelernt. Den Anfang dabei ganz laufen lassen." : "Sponsor erkannt."; }
   private static void merke(File d, String was) { EX.execute(() -> { JSONObject o = lies(d); if (o.optBoolean(was)) return; try { schreib(d, o.put(was, true)); } catch (JSONException e) { } }); }
   static void web(Context c, Series s) { merke(ordner(c, s), "web"); }
 
   // ---------------- Eine Folge ----------------
-  final Ep e; private final File d; private final Fund fund; private final int[] auf = new int[BIS]; private final List<int[]> muster = new ArrayList<int[]>(); private final List<Abdruck.Sucher> sucher = new ArrayList<Abdruck.Sucher>(); private final Abdruck ab; private volatile boolean gefunden, bereit, kennt; private boolean gesichert; volatile boolean zu; private int gehoert;
-  IntroScan(Context c, Series s, Ep ep, boolean bekannt, Fund f) { e = ep; d = ordner(c, s); fund = f; gefunden = bekannt; ab = new Abdruck(this::zahl);
-    EX.execute(() -> { for (File x : dateien(d, "m")) try { int[] m = zahlen(x); muster.add(m); sucher.add(new Abdruck.Sucher(m)); } catch (IOException q) { } kennt = !muster.isEmpty(); bereit = true; android.util.Log.i("DiziTV", "Intro-Scan: S" + e.season + " F" + e.num + ", gelernt " + muster.size() + (gefunden ? ", Zeit bekannt" : "")); }); }
+  final Ep e; private final File d; private final Fund fund; private final int[] auf = new int[BIS]; private final List<int[]> muster = new ArrayList<int[]>(); private final List<Abdruck.Sucher> sucher = new ArrayList<Abdruck.Sucher>(); private final Abdruck ab; private volatile boolean gefunden, bereit, kennt; private boolean gesichert; volatile boolean zu; private int gehoert; private final boolean mitSponsor; private volatile boolean sGefunden, sKennt; private volatile int iBis; private volatile double vStand; private final List<int[]> sMuster = new ArrayList<int[]>(); private final List<Abdruck.Sucher> sSucher = new ArrayList<Abdruck.Sucher>();
+  IntroScan(Context c, Series s, Ep ep, int introBis, boolean sponsor, boolean sBekannt, Fund f) { final boolean bekannt = introBis > 0; iBis = introBis; mitSponsor = sponsor; sGefunden = sBekannt; e = ep; d = ordner(c, s); fund = f; gefunden = bekannt; ab = new Abdruck(this::zahl);
+    EX.execute(() -> { for (File x : dateien(d, "m")) try { int[] m = zahlen(x); muster.add(m); sucher.add(new Abdruck.Sucher(m)); } catch (IOException q) { } kennt = !muster.isEmpty(); if (mitSponsor) for (File x : dateien(d, "s")) try { int[] m = zahlen(x); sMuster.add(m); sSucher.add(new Abdruck.Sucher(m)); } catch (IOException q) { } sKennt = !sMuster.isEmpty(); bereit = true; android.util.Log.i("DiziTV", "Intro-Scan: S" + e.season + " F" + e.num + ", gelernt " + muster.size() + (gefunden ? ", Zeit bekannt" : "")); }); }
   private void zahl(double ms, int w) {
     int i = (int) Math.round(ms * Abdruck.PRO_S / 1000); if (i < 0) return; if (i < BIS) { if (auf[i] == 0) gehoert++; auf[i] = w == 0 ? 1 : w; } else if (!gesichert) sichern();
-    if (!gefunden && i <= BIS + 6000) suche(sucher, ms, w, "erkannt");
+    if (!gefunden && i <= BIS + 6000) suche(sucher, ms, w, "erkannt"); if (i <= BIS + 6000) sponsor(sSucher, ms, w);
   }
+  private void sponsor(List<Abdruck.Sucher> l, double ms, int w) { if (sGefunden) return; for (int k = 0; k < l.size(); k++) { int p = l.get(k).zahl(w); if (p < 0) continue; sGefunden = true; final int von = Math.max(0, (int) (ms - (p - 1) * 1000.0 / Abdruck.PRO_S)), bis = von + sMuster.get(k).length * 1000 / Abdruck.PRO_S + 200; android.util.Log.i("DiziTV", "Sponsor erkannt: " + von + " bis " + bis + ", bei " + (int) ms); merkeSponsor(d, e.url, von, bis); Net.UI.post(() -> fund.sponsor(e, von, bis)); return; } }
   private void suche(List<Abdruck.Sucher> l, double ms, int w, String wie) {
-    for (int k = 0; k < l.size(); k++) { int p = l.get(k).zahl(w); if (p < 0) continue; gefunden = true; final int von = Math.max(0, (int) (ms - (p - 1) * 1000.0 / Abdruck.PRO_S)), bis = von + muster.get(k).length * 1000 / Abdruck.PRO_S + 200; android.util.Log.i("DiziTV", "Intro " + wie + ": " + von + " bis " + bis + ", bei " + (int) ms); merkeZeit(d, e.url, von, bis); Net.UI.post(() -> fund.da(e, von, bis)); return; }
+    for (int k = 0; k < l.size(); k++) { int p = l.get(k).zahl(w); if (p < 0) continue; gefunden = true; final int von = Math.max(0, (int) (ms - (p - 1) * 1000.0 / Abdruck.PRO_S)), bis = von + muster.get(k).length * 1000 / Abdruck.PRO_S + 200; android.util.Log.i("DiziTV", "Intro " + wie + ": " + von + " bis " + bis + ", bei " + (int) ms); iBis = bis; merkeZeit(d, e.url, von, bis); Net.UI.post(() -> fund.da(e, von, bis)); return; }
   }
   private void sichern() {
-    if (gesichert) return; gesichert = true; if (gefunden || gehoert < MINDEST) return;
+    if (gesichert) return; gesichert = true; boolean wI = !gefunden, wS = mitSponsor && !sGefunden; if (!wI && !wS || gehoert < MINDEST) return;
     try { File f = new File(d, "f" + Integer.toHexString(e.url.hashCode()) + ".bin"); int n = BIS; while (n > 0 && auf[n - 1] == 0) n--; if (f.exists() && f.length() / 4 > n) return; roh(f, bytes(auf, 0, n)); JSONObject o = lies(d); JSONObject u = o.optJSONObject("u"); if (u == null) o.put("u", u = new JSONObject()); u.put(f.getName(), e.url); schreib(d, o); int[] neu = Arrays.copyOf(auf, n); long t = android.os.SystemClock.elapsedRealtime(); List<File> l = dateien(d, "f"); android.util.Log.i("DiziTV", "Intro-Scan: " + n / Abdruck.PRO_S + " s gemerkt, " + l.size() + " Folgen");
-      for (int i = l.size() - 1; i >= 0; i--) { File g = l.get(i); if (g.getName().equals(f.getName())) continue; int[] alt = zahlen(g), r = Abdruck.gemeinsam(neu, alt); if (r == null) continue;
-        roh(new File(d, "m" + System.currentTimeMillis() + ".bin"), bytes(neu, r[0], r[2])); List<File> m = dateien(d, "m"); while (m.size() > 3) m.remove(0).delete(); int len = r[2] * 1000 / Abdruck.PRO_S; merkeZeit(d, e.url, r[0] * 50, r[0] * 50 + len + 200); String au = u.optString(g.getName()); if (au.length() > 0) merkeZeit(d, au, r[1] * 50, r[1] * 50 + len + 200); f.delete(); g.delete();
-        android.util.Log.i("DiziTV", "Intro gelernt: " + len + " ms, hier ab " + r[0] * 50 + ", vorher ab " + r[1] * 50 + ", Vergleich " + (android.os.SystemClock.elapsedRealtime() - t) + " ms"); Net.UI.post(() -> fund.gelernt(len)); return; }
-      android.util.Log.i("DiziTV", "Intro-Scan: nichts Gemeinsames, Vergleich " + (android.os.SystemClock.elapsedRealtime() - t) + " ms"); while (l.size() > 4) l.remove(0).delete();
+      for (int i = l.size() - 1; i >= 0; i--) { File g = l.get(i); if (g.getName().equals(f.getName())) continue; int[] alt = zahlen(g), r = Abdruck.gemeinsam(neu, alt); String au = u.optString(g.getName());
+        if (wS) { int[] q = Abdruck.weitere(neu, alt, r); if (q != null) { wS = false; int len = q[2] * 1000 / Abdruck.PRO_S; roh(new File(d, "s" + System.currentTimeMillis() + ".bin"), bytes(neu, q[0], q[2])); List<File> m = dateien(d, "s"); while (m.size() > 5) m.remove(0).delete(); merkeSponsor(d, e.url, q[0] * 50, q[0] * 50 + len + 200); if (au.length() > 0) merkeSponsor(d, au, q[1] * 50, q[1] * 50 + len + 200); android.util.Log.i("DiziTV", "Sponsor gelernt: " + len + " ms, hier ab " + q[0] * 50 + ", vorher ab " + q[1] * 50); Net.UI.post(fund::sponsorGelernt); } }
+        if (r == null || !wI) { if (!wI && !wS) { f.delete(); g.delete(); return; } continue; } wI = false;
+        roh(new File(d, "m" + System.currentTimeMillis() + ".bin"), bytes(neu, r[0], r[2])); List<File> m = dateien(d, "m"); while (m.size() > 3) m.remove(0).delete(); int len = r[2] * 1000 / Abdruck.PRO_S; merkeZeit(d, e.url, r[0] * 50, r[0] * 50 + len + 200); if (au.length() > 0) merkeZeit(d, au, r[1] * 50, r[1] * 50 + len + 200); if (!wS) { f.delete(); g.delete(); }
+        android.util.Log.i("DiziTV", "Intro gelernt: " + len + " ms, hier ab " + r[0] * 50 + ", vorher ab " + r[1] * 50 + ", Vergleich " + (android.os.SystemClock.elapsedRealtime() - t) + " ms"); Net.UI.post(() -> fund.gelernt(len)); if (!wS) return; }
+      android.util.Log.i("DiziTV", (wI ? "Intro-Scan: nichts Gemeinsames, Vergleich " : "Intro-Scan: noch kein Sponsor, Vergleich ") + (android.os.SystemClock.elapsedRealtime() - t) + " ms"); while (l.size() > 4) l.remove(0).delete();
     } catch (Exception x) { android.util.Log.w("DiziTV", "Intro-Scan: " + x); }
   }
   /** Folge verlassen: Gehoertes sichern und vergleichen. */
@@ -67,11 +79,11 @@ class IntroScan {
     private void raus() { final float[] p = puffer; final boolean f = frisch; final double t = start; puffer = new float[2400]; n = 0; frisch = false; if (warte.get() > 100) { soll = Long.MIN_VALUE; return; } warte.incrementAndGet(); EX.execute(() -> { warte.decrementAndGet(); stueck(p, f, t); }); }
     abstract void stueck(float[] p, boolean neu, double ms);
   }
-  private final Fluss fluss = new Fluss() { void stueck(float[] p, boolean neu, double t) { if (neu) { ab.neu(t); for (Abdruck.Sucher s : sucher) s.neu(); android.util.Log.i("DiziTV", "Intro-Scan: Ton ab " + (int) t + " ms"); } for (float x : p) ab.ton(x); } };
+  private final Fluss fluss = new Fluss() { void stueck(float[] p, boolean neu, double t) { if (neu) { ab.neu(t); for (Abdruck.Sucher s : sucher) s.neu(); for (Abdruck.Sucher s : sSucher) s.neu(); android.util.Log.i("DiziTV", "Intro-Scan: Ton ab " + (int) t + " ms"); } for (float x : p) ab.ton(x); } };
   /** Zweites Ohr fuer das Vorauslauschen, sucht nur und zeichnet nichts auf. */
-  Fluss vorausFluss() { return new Fluss() { private List<Abdruck.Sucher> s; private final Abdruck a = new Abdruck((ms, w) -> { if (!gefunden) suche(s, ms, w, "voraus erkannt"); }); void stueck(float[] p, boolean neu, double t) { if (gefunden || zu) return; if (s == null) { s = new ArrayList<Abdruck.Sucher>(); for (int[] m : muster) s.add(new Abdruck.Sucher(m)); } if (neu) { a.neu(t); for (Abdruck.Sucher x : s) x.neu(); } for (float x : p) a.ton(x); } }; }
+  Fluss vorausFluss() { return new Fluss() { private List<Abdruck.Sucher> s; private final Abdruck a = new Abdruck((ms, w) -> { vStand = ms; if (!gefunden) suche(s, ms, w, "voraus erkannt"); sponsor(s2, ms, w); }); private List<Abdruck.Sucher> s2 = new ArrayList<Abdruck.Sucher>(); void stueck(float[] p, boolean neu, double t) { if (!suchtNoch()) return; if (s == null) { s = new ArrayList<Abdruck.Sucher>(); for (int[] m : muster) s.add(new Abdruck.Sucher(m)); for (int[] m : sMuster) s2.add(new Abdruck.Sucher(m)); } if (neu) { a.neu(t); for (Abdruck.Sucher x : s) x.neu(); for (Abdruck.Sucher x : s2) x.neu(); } for (float x : p) a.ton(x); } }; }
   /** Etwas gelernt, aber in dieser Folge noch nicht gefunden. */
-  boolean suchtNoch() { return bereit && kennt && !gefunden && !zu; }
+  boolean suchtNoch() { return bereit && !zu && (kennt && !gefunden || mitSponsor && sKennt && !sGefunden && !(gefunden && iBis > 0 && vStand > iBis + 60000)); }
   private class Ohr extends ForwardingAudioSink {
     private boolean offen;
     Ohr(AudioSink s) { super(s); }

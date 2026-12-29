@@ -110,6 +110,14 @@ Auf Wunsch des Nutzers. Schalter in der Quellenliste, dazu „Ohne Werbeblocker 
 - Nicht möglich im Player der Webseite, bei Kopierschutz und bei Ton, den erst der Fernseher entschlüsselt (Durchleitung).
 - Gemessen an 8 Folgen Küçük Ağa mit künstlich verschobenem Anfang: 168 von 168 erkannt, kein Fehlalarm.
 
+## Sponsor, Hinweistafel, Özet (seit 2.12)
+
+- Nur mit Haken. Teile mit höchstens 3 Sekunden Abstand werden zusammen übersprungen.
+- Sponsor: gleicher Ton in zwei Folgen, 5 bis 60 Sekunden, im gleichen Abstand zum Intro oder in der ersten Minute.
+- Hinweistafel („Genel İzleyici“) und „Özet“ werden im Bild gelesen (ML Kit, auf dem Gerät, Versand von Nutzungsdaten ausgebaut). Ab Android 7, nicht im Player der Webseite und nicht bei Kopierschutz.
+- Özet: Das Ende wird erst beim Überspringen gesucht, indem der Player verdeckt vorspringt, bis der Schriftzug weg ist. Steht er nur kurz am Anfang, passt die Stelle nicht.
+- 2.12 wurde auf Wunsch ohne Testläufe herausgegeben.
+
 ## Technische Grenzen
 
 - **DRM** (Widevine, PlayReady, FairPlay): Die Quelle wird angezeigt, aber nicht abgespielt.

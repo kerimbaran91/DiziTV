@@ -30,7 +30,7 @@ import java.util.*;
       // Liste ohne Endmarke, aber kein Livestream: vorne beginnen statt am Ende
       private boolean front; @Override public void onTimelineChanged(Timeline t, int r) { if (site && startMs <= 0 && !front && !t.isEmpty() && p.isCurrentMediaItemLive() && !t.getWindow(p.getCurrentMediaItemIndex(), new Timeline.Window()).isPlaceholder) { front = true; if (!isLive()) p.seekTo(0); } }
       @Override public void onTracksChanged(Tracks t) { if (site && cb != null && t.containsType(C.TRACK_TYPE_VIDEO) && !t.isTypeSupported(C.TRACK_TYPE_VIDEO, true)) cb.error("Dieses Ger\u00e4t kann das Videoformat nicht wiedergeben."); }
-      @Override public void onRenderedFirstFrame() { if (cb != null) cb.picture(); }
+      @Override public void onRenderedFirstFrame() { Runnable r = beimBild; if (r != null) { beimBild = null; r.run(); } if (cb != null) cb.picture(); }
       @Override public void onPlayerError(PlaybackException e) { if (cb != null) { android.util.Log.w("DiziTV", "Player: " + e.getErrorCodeName(), e); String m = text(e.errorCode); cb.error((m.length() > 0 ? m : "Fehler beim Abspielen.\n") + "Technisch: " + e.getErrorCodeName().replace("ERROR_CODE_", "") + code(e)); } }
     });
     MediaItem.Builder b = new MediaItem.Builder().setUri(Uri.parse(url)); if (kind == Probe.HLS) b.setMimeType(MimeTypes.APPLICATION_M3U8); else if (kind == Probe.DASH) b.setMimeType(MimeTypes.APPLICATION_MPD); if (startMs > 0) p.setMediaItem(b.build(), startMs); else p.setMediaItem(b.build());     if (au.length() > 0) { // Bild und Ton kommen getrennt: zusammen abspielen
@@ -61,6 +61,8 @@ import java.util.*;
   }
   @Override String size() { VideoSize v = p.getVideoSize(); return v.width > 0 ? v.width + "x" + v.height : ""; }
   /** Nur beim Intro-Scan: Tonquelle zum Vorauslauschen. */ String tonUrl; int tonArt; Map<String,String> tonKopf;
+  /** Einmalig, sobald nach dem Spulen das neue Bild da ist. */ Runnable beimBild;
+  android.view.SurfaceView flaeche() { android.view.View x = view.getVideoSurfaceView(); return x instanceof android.view.SurfaceView ? (android.view.SurfaceView) x : null; }
   long puffer() { return p.getTotalBufferedDuration(); } boolean laedt() { return p.getPlaybackState() == androidx.media3.common.Player.STATE_BUFFERING; }
   int tracks() { Tracks t = p.getCurrentTracks(); return (t.isTypeSelected(C.TRACK_TYPE_VIDEO) ? 1 : 0) | (t.isTypeSelected(C.TRACK_TYPE_AUDIO) ? 2 : 0); }
   private static String code(Throwable e) { for (Throwable t = e; t != null; t = t.getCause()) if (t instanceof HttpDataSource.InvalidResponseCodeException) return " HTTP " + ((HttpDataSource.InvalidResponseCodeException) t).responseCode; return ""; }

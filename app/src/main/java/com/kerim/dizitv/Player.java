@@ -155,7 +155,7 @@ class Player extends FrameLayout {
   void resume() { paused = false; video.start(); overlay(true); }
   void toggle() { if (!prepared) return; if (video.isPlaying()) { video.pause(); paused = true; save(false); overlay(true); } else resume(); }
   void go(int i) { if (i < 0 || i >= s.eps.size()) return; save(false); start(i, act.store.startPos(s.eps.get(i))); }
-  void save(boolean end) { if (test) return; if (video != null && prepared && load.getVisibility() != VISIBLE) { int p = video.getCurrentPosition(); if (video.isLive()) { act.store.touch(s, ep()); return; } if (p > 0) { lastPos = p; act.store.setPos(s, ep(), p, video.getDuration(), end); } } }
+  void save(boolean end) { if (test || intro.sucht()) return; if (video != null && prepared && load.getVisibility() != VISIBLE) { int p = video.getCurrentPosition(); if (video.isLive()) { act.store.touch(s, ep()); return; } if (p > 0) { lastPos = p; act.store.setPos(s, ep(), p, video.getDuration(), end); } } }
   String now() { return new SimpleDateFormat("EE, d. MMM  HH:mm", Locale.GERMANY).format(new Date()); }
   String label(int p) { return video != null && video.isLive() ? "LIVE" : Ui.time(p) + " / " + Ui.time(video == null ? 0 : video.getDuration()); }
   void refresh() { if (video == null || !prepared) return; int d = video.getDuration(), p = wanted >= 0 ? wanted : video.getCurrentPosition(); bar.setProgress(d > 0 ? (int) ((long) p * 1000 / d) : 0); time.setText(label(p)); bPlay.setText(video.isPlaying() ? "Pause" : "Abspielen"); }
@@ -164,6 +164,7 @@ class Player extends FrameLayout {
   void step(int dir, int rep) { if (!prepared || video.getDuration() <= 0 || !video.canSeek()) return; int st = rep < 3 ? 10000 : rep < 10 ? 30000 : rep < 25 ? 60000 : 300000, from = wanted >= 0 ? wanted : video.getCurrentPosition(); wanted = Math.max(0, Math.min(from + dir * st, video.getDuration() - 5000)); if (over.getVisibility() != VISIBLE) overlay(true); refresh(); h.removeCallbacks(commit); h.postDelayed(commit, 700); poke(); }
   boolean inButtons() { return buttons.hasFocus(); }
   boolean key(KeyEvent e) {
+    if (intro.sucht()) return e.getKeyCode() != KeyEvent.KEYCODE_BACK;
     if (test) return false; // hier zaehlen nur die drei Knoepfe
     int k = e.getKeyCode(); boolean dn = e.getAction() == KeyEvent.ACTION_DOWN, first = dn && e.getRepeatCount() == 0; if (k == KeyEvent.KEYCODE_BACK || !prepared) return k == KeyEvent.KEYCODE_DPAD_CENTER; poke(); if (vor != null && vor.offen && k >= KeyEvent.KEYCODE_DPAD_UP && k <= KeyEvent.KEYCODE_DPAD_CENTER || vor != null && vor.offen && k == KeyEvent.KEYCODE_ENTER) return vor.key(k, dn);
     switch (k) {
@@ -181,7 +182,7 @@ class Player extends FrameLayout {
     } return false;
   }
   /** true = nur die Einblendung geschlossen */
-  boolean back() { if (test) return false; if (vor != null && vor.offen) { vor.zu(false); return true; } if (prepared && over.getVisibility() == VISIBLE && video.isPlaying()) { overlay(false); return true; } return false; }
+  boolean back() { if (intro.zurueck()) return true; if (test) return false; if (vor != null && vor.offen) { vor.zu(false); return true; } if (prepared && over.getVisibility() == VISIBLE && video.isPlaying()) { overlay(false); return true; } return false; }
   void stopVideo() { intro.stop(); if (taps != null) taps.stop(); prepared = false; wanted = -1; h.removeCallbacks(commit); if (video != null) { Bild v = video; video = null; try { v.stopPlayback(); } catch (Exception e) { } removeView(v); } }
   void close() { save(false); intro.ende(); closed = true; h.removeCallbacksAndMessages(null); if (picAt == 0 && tr.name.length() > 0) tr.at("Abgebrochen"); tr.save(act); if (vor != null) vor.stop(); if (web != null) { web.close(); web = null; } if (rescan != null) { rescan.stop(); rescan = null; } stopVideo(); }
 }
