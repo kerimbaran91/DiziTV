@@ -46,6 +46,8 @@ jobs:
           - { zweig: ci-format, skript: format, ziel: android-tv, arch: x86, profil: tv_1080p }
           - { zweig: ci-intro, skript: intro, ziel: android-tv, arch: x86, profil: tv_1080p }
           - { zweig: ci-scan, skript: scan, ziel: android-tv, arch: x86, profil: tv_1080p }
+          - { zweig: ci-scan2, skript: scan, arg: echt, ziel: android-tv, arch: x86, profil: tv_1080p }
+          - { zweig: ci-scan3, skript: scan, arg: aus, ziel: android-tv, arch: x86, profil: tv_1080p }
           - { zweig: ci-intro2, skript: introhandy, ziel: google_apis, arch: x86_64, profil: pixel_6 }
           - { zweig: ci-bild, skript: bilder, ziel: android-tv, arch: x86, profil: tv_1080p }
     steps:
