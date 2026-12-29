@@ -1,0 +1,15 @@
+/a.mp4 -> MP4 ok=true  0.0s live=false 13 MB video/mp4 
+/b.webm -> WebM ok=true  0.0s live=false 6 MB video/webm 
+/api/strom -> HLS ok=true 1280x720, 640x360 40.0s live=false 1 KB application/vnd.apple.mpegurl 
+/dash/m.mpd -> DASH ok=true 854x480 40.0s live=false 2 KB application/dash+xml 
+/dash/drm.mpd -> DASH ok=false 854x480 40.0s live=false 3 KB application/dash+xml Kopierschutz (DRM): Die Quelle ist verschlüsselt und wird nicht abgespielt.
+/verboten.mp4 -> Video ok=false  0.0s live=false   Zugriff verweigert (HTTP 403): Der Server gibt die Datei nicht frei
+/versteckt -> MP4 ok=true  0.0s live=false 13 MB video/mp4 
+/leer -> Video ok=false  0.0s live=false  text/html Unter dieser Adresse liegt eine Webseite, kein Video
+/nur/b.webm -> Video ok=false  0.0s live=false  text/html Unter dieser Adresse liegt eine Webseite, kein Video
+/nur/dash/drm.mpd -> DASH ok=false  0.0s live=false  text/html Unter dieser Adresse liegt eine Webseite, kein Video
+/kurz.mp4 -> MP4 ok=true  0.0s live=false 135 KB video/mp4 
+/hls/live.m3u8 -> HLS ok=true  0.0s live=true 1 KB application/vnd.apple.mpegurl 
+/umleitung -> Video ok=false  0.0s live=false  text/html Unter dieser Adresse liegt eine Webseite, kein Video
+http://127.0.0.1:9/x.mp4 -> Video ok=false  0.0s live=false   Verbindungsfehler: ConnectException Connection refused
+Alle Pruefungen ok

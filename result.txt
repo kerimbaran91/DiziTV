@@ -1,0 +1,11 @@
+OK Vollbild waehlbar
+OK Strecken waehlbar
+OK Umschalten ohne Neuladen
+OK Staerker vergroessern waehlbar
+OK Naechste Folge spielt
+OK Auch im Webseiten-Player waehlbar
+OK Startseite ohne Verlauf
+OK Serie: Fortsetzen steht oben
+OK Serie: Fortsetzen spielt
+OK Video: Fortsetzen im Menue
+OK Video: Fortsetzen spielt
