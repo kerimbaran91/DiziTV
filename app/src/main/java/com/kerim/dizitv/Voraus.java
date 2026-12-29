@@ -4,9 +4,9 @@ import java.nio.ByteBuffer; import java.util.*;
 /** Vorauslauschen: liest nur den Ton derselben Quelle bis zu 30 Sekunden im Voraus, ohne ihn abzuspielen. Eigener kleiner Leser, das Video bleibt unberuehrt. Jeder Fehler beendet nur das Lauschen. */
 @UnstableApi class Voraus {
   static final int VORSPRUNG = 30000, GRENZE = 20 * 60000;
-  private ExoPlayer p; private final IntroScan.Fluss fluss; private volatile int video; private volatile boolean halt; private volatile long stand; private int ab; private long sprung; private int alt; private long altT;
+  private ExoPlayer p; private final IntroScan.Fluss fluss; private volatile int video; private volatile boolean halt; private volatile long stand; private int ab; private long sprung, neuT; private int alt; private long altT;
   Voraus(Context c, String url, int kind, Map<String,String> headers, int ms, IntroScan scan) {
-    ab = ms; stand = ms; alt = video = ms; altT = sprung = android.os.SystemClock.elapsedRealtime(); fluss = scan.vorausFluss();
+    ab = ms; stand = ms; alt = video = ms; altT = sprung = neuT = android.os.SystemClock.elapsedRealtime(); fluss = scan.vorausFluss();
     Map<String,String> h = new HashMap<String,String>(headers); String ua = h.remove("User-Agent"); DefaultHttpDataSource.Factory http = new DefaultHttpDataSource.Factory().setAllowCrossProtocolRedirects(true).setConnectTimeoutMs(8000).setReadTimeoutMs(15000).setDefaultRequestProperties(h); if (ua != null) http.setUserAgent(ua);
     DefaultRenderersFactory r = new DefaultRenderersFactory(c) {
       @Override protected AudioSink buildAudioSink(Context x, boolean f, boolean q) { AudioSink s = super.buildAudioSink(x, false, false); return s == null ? null : new Stumm(s); }
@@ -22,7 +22,8 @@ import java.nio.ByteBuffer; import java.util.*;
     // Video stockt, ohne dass gespult wurde: Internet oder Geraet zu langsam
     if (laedt && t - sprung > 8000) { android.util.Log.i("DiziTV", "Vorauslauschen aus: Video hat Vorrang"); ende(); return false; }
     halt = laedt || puffer < 5000 && t - sprung > 15000; video = ms; long s = stand; if (s > GRENZE || ms > GRENZE) { android.util.Log.i("DiziTV", "Vorauslauschen fertig, nichts gefunden"); ende(); return false; }
-    if (ms > s + 1500 || ms < ab - 1500) { ab = Math.max(0, ms - 4000); stand = ab; fluss.sprung(); p.seekTo(ab); android.util.Log.i("DiziTV", "Vorauslauschen neu ab " + ab); } return true;
+    // Erst laden lassen: nach einem Neubeginn 8 Sekunden Zeit zum Aufholen, ausser es wurde wieder gespult
+    if ((ms > s + 1500 || ms < ab - 1500) && (t - neuT > 8000 || sprung > neuT)) { neuT = t; ab = Math.max(0, ms - 1000); stand = ab; fluss.sprung(); p.seekTo(ab); android.util.Log.i("DiziTV", "Vorauslauschen neu ab " + ab); } return true;
   }
   void ende() { ExoPlayer x = p; p = null; if (x != null) x.release(); }
   /** Nimmt den Ton sofort an und spielt ihn nicht. Ist der Vorsprung gross genug, wartet er. */
