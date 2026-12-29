@@ -1,0 +1,18 @@
+--------- beginning of main
+12-29 21:55:17.805  3015  3015 I DiziTV  : Messung 20 ms  (+20)  Seitenaufruf
+12-29 21:55:17.926  3015  3015 I DiziTV  : Messung 140 ms  (+120)  Seite antwortet
+12-29 21:55:17.930  3015  3309 I DiziTV  : Werbung blockiert: https://googleads.g.doubleclick.net/pagead/x.js
+12-29 21:55:17.939  3015  3015 I DiziTV  : Messung 153 ms  (+13)  Erster Player: Videoelement
+12-29 21:55:17.939  3015  3015 I DiziTV  : Messung 154 ms  (+1)  Erste Medienquelle: Video, Videoelement
+12-29 21:55:17.950  3015  3015 I DiziTV  : Messung 164 ms  (+10)  Seitengerüst fertig
+12-29 21:55:17.953  3015  3015 I DiziTV  : Unsichtbare Werbeflaeche entfernt
+12-29 21:55:18.191  3015  3015 I DiziTV  : Messung 406 ms  (+242)  Seite vollständig geladen
+12-29 21:55:18.459  3015  3015 I DiziTV  : Messung 673 ms  (+267)  Quelle geprüft in 18 ms: Nicht mehr vorhanden (HTTP 404)
+12-29 21:55:18.459  3015  3015 I DiziTV  : Quelle nicht nutzbar: Nicht mehr vorhanden (HTTP 404) [Videoelement, Netzwerk] https://ad.doubleclick.net/spot.mp4
+12-29 21:55:19.505  3015  3015 I DiziTV  : Messung 1720 ms  (+1047)  Seite wird durchsucht
+12-29 21:55:20.943  3015  3015 I DiziTV  : Werbefenster blockiert: https://popads.net/weg
+12-29 21:55:36.113  3015  3015 I DiziTV  : Seite wird angezeigt
+12-29 21:55:39.209  3015  3015 I DiziTV  : Quelle: MP4 [Videoelement, Netzwerk] 320x240 http://10.0.2.2:8000/kurz.mp4
+12-29 21:55:39.209  3015  3015 I DiziTV  : Messung 21424 ms  (+19704)  Quelle abspielbar ohne eigene Anfrage: MP4
+12-29 21:55:39.219  3015  3015 I DiziTV  : Inhalt: MP4 320x240 Bild und Ton http://10.0.2.2:8000/kurz.mp4
+12-29 21:55:39.421  3015  3015 I DiziTV  : Messung 21636 ms  (+212)  Video läuft in der Seite

@@ -1,0 +1,6 @@
+--------- beginning of main
+12-29 21:51:14.424  3015  3015 I DiziTV  : Seite wird geöffnet [Seite antwortet nicht, Player fehlt, 0 Klicks, 0 Adressen, ] 20 ms
+12-29 21:51:15.038  3015  3015 I DiziTV  : Video wird gesucht [Seite ok, Player fehlt, 0 Klicks, 0 Adressen, visible, 7 B/s, 77 Skripte, Fenster: Arama muhteşem ikili ARAMA SONUÇLARI Sonuç bulunamadı... DİĞ] 634 ms
+12-29 21:51:21.310  3015  3015 I DiziTV  : Video wird geprüft [Seite ok, Player fehlt, 0 Klicks, 1 Adressen, visible, 18 B/s, 108 Skripte, Fenster: Arama muhteşem ikili ARAMA SONUÇLARI Sonuç bulunamadı... DİĞ] 6905 ms
+12-29 21:51:22.529  3015  3015 I DiziTV  : erstes Bild nach 8124 ms, Stelle 0
+12-29 21:51:22.529  3015  3015 I DiziTV  : bereit nach 8125 ms, Laenge 5767480

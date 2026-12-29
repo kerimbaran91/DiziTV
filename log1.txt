@@ -1,0 +1,3 @@
+--------- beginning of main
+12-29 21:50:40.039  3015  3015 I DiziTV  : erstes Bild nach 1370 ms, Stelle 0
+12-29 21:50:40.040  3015  3015 I DiziTV  : bereit nach 1371 ms, Laenge 6563680

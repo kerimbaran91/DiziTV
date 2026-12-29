@@ -1,0 +1,51 @@
+OK Fortsetzen-Knopf (vorbereitet)
+OK Folge aus der Liste (kalt)
+OK Fortsetzen (gemerkte Adresse)
+OK Naechste Folge
+OK gefunden: MP4 .*a.mp4
+OK gefunden: WebM .*b.webm
+OK gefunden: HLS .*api/strom
+OK gefunden: DASH .*m.mpd
+OK gefunden: DASH DRM .*drm.mpd
+OK gefunden: Blob-Adresse
+OK gefunden: .*versteckt
+OK gefunden: 403.*verboten
+OK Quelle aus der Liste spielt
+OK spielt: a.mp4
+OK spielt: b.webm
+OK spielt: hls/master.m3u8
+OK spielt: dash/m.mpd
+OK spielt: kurz.mp4
+OK spielt: hls/live.m3u8
+OK Weiterleitung auf andere Domain
+OK Klick mit Zeiger laedt Video
+OK Werbeserver blockiert
+OK Umleitung zu Werbung verhindert
+OK Unsichtbare Flaeche entfernt
+OK Klick trifft das Video statt der Werbung
+OK Nachfrage bei fremder Seite
+OK Werbeblocker laesst sich ausschalten
+OK Karten, 2 Staffeln, Seiten: 45 Folgen
+OK Folge getestet und gewaehlt (iFrame im iFrame)
+OK Naechste Folge
+OK Richtige Folge 2
+OK Nur Zahlen: 50 Folgen
+OK Knoepfe ohne Adresse: 6 Folgen
+OK Knopf-Folge getestet
+OK Knopf fuehrt zur richtigen Folge
+OK Staffelknoepfe: 9 Folgen
+OK Folge aus Staffel 2 getestet
+OK Richtige Staffel und Folge
+OK Staffel 1 2 3 4 und Episoden (Links): 16 Folgen
+OK Staffel 1 2 3 4 und Episoden (Text davor): 16 Folgen
+OK Staffel 1 2 3 4 und Episoden (Knoepfe): 16 Folgen
+OK Staffeln untereinander mit Zahlen: 16 Folgen
+OK Staffelleiste ohne Beschriftung: 19 Folgen
+OK Startseite fuehrt zur Uebersicht: 50 Folgen
+OK Staffelbloecke: 10 Folgen
+OK Unklare Liste nicht automatisch
+OK Auswahl von Hand: 4 Folgen
+OK Portal nicht automatisch
+OK Blog ohne Fehlalarm
+OK Folgen ohne Video: 3 Folgen
+OK Nochmal einlesen: 45 Folgen

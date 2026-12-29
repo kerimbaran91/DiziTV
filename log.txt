@@ -1,0 +1,7 @@
+--------- beginning of main
+12-29 21:49:55.649  3015  3035 I DiziTV  : Werbeblocker: 40 Regeln, 40 Werbeserver
+12-29 21:50:22.654  3015  3015 I DiziTV  : Seite wird geöffnet [Seite antwortet nicht, Player fehlt, 0 Klicks, 0 Adressen, ] 139 ms
+12-29 21:50:23.437  3015  3015 I DiziTV  : Video wird gesucht [Seite ok, Player fehlt, 0 Klicks, 0 Adressen, visible, 1000 B/s, 0 Skripte] 922 ms
+12-29 21:50:32.482  3015  3035 I DiziTV  : Werbeblocker: 80861 Regeln, 55097 Werbeserver
+12-29 21:50:35.926  3015  3015 I DiziTV  : Video wird geprüft [Seite ok, Player fehlt, 0 Klicks, 1 Adressen, visible, 6 B/s, 114 Skripte, Fenster: Arama muhteşem ikili ARAMA SONUÇLARI Sonuç bulunamadı... DİĞ] 13410 ms
+12-29 21:50:37.214  3015  3015 I DiziTV  : vorbereitet: Folge 1
