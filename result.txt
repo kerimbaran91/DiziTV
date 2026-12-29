@@ -1,0 +1,16 @@
+Knopf nicht gefunden: 
+OK Einzelnes Video getestet und gewaehlt
+OK Rechts doppelt = +10
+OK Vier Tipps = +30
+OK Links doppelt = -10
+OK Nicht vor den Anfang
+OK Einfacher Tipp spult nicht
+Drehen klappt nicht: hoch 2400x1080
+FEHLT: Doppeltipp im Hochformat
+OK Drehen und Spulen ohne Neuladen
+OK Webseiten-Player gewaehlt
+OK Doppeltipp im Webseiten-Player
+OK Intervall 30 gilt auch nach Neustart
+OK Hochwischen zeigt Vorschlaege
+OK Runterwischen schliesst
+OK Vorschlag antippen spielt

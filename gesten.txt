@@ -1,0 +1,24 @@
+12-29 21:51:15.032  6829  6829 I DiziTV  : Doppeltipp +10 Sekunden -> 84543 ms von 160070
+12-29 21:51:15.233  6829  6829 I DiziTV  : Doppeltipp +20 Sekunden -> 94543 ms von 160070
+12-29 21:51:15.450  6829  6829 I DiziTV  : Doppeltipp +30 Sekunden -> 104543 ms von 160070
+12-29 21:51:19.582  6829  6829 I DiziTV  : Doppeltipp −10 Sekunden -> 97150 ms von 160070
+12-29 21:51:24.640  6829  6829 I DiziTV  : Doppeltipp −10 Sekunden -> 90738 ms von 160070
+12-29 21:51:24.919  6829  6829 I DiziTV  : Doppeltipp −20 Sekunden -> 80738 ms von 160070
+12-29 21:51:25.210  6829  6829 I DiziTV  : Doppeltipp −30 Sekunden -> 70738 ms von 160070
+12-29 21:51:25.458  6829  6829 I DiziTV  : Doppeltipp −40 Sekunden -> 60738 ms von 160070
+12-29 21:51:25.631  6829  6829 I DiziTV  : Doppeltipp −50 Sekunden -> 50738 ms von 160070
+12-29 21:51:25.897  6829  6829 I DiziTV  : Doppeltipp −60 Sekunden -> 40738 ms von 160070
+12-29 21:51:26.146  6829  6829 I DiziTV  : Doppeltipp −70 Sekunden -> 30738 ms von 160070
+12-29 21:51:26.339  6829  6829 I DiziTV  : Doppeltipp −80 Sekunden -> 20738 ms von 160070
+12-29 21:51:26.491  6829  6829 I DiziTV  : Doppeltipp −90 Sekunden -> 10738 ms von 160070
+12-29 21:51:26.679  6829  6829 I DiziTV  : Doppeltipp −100 Sekunden -> 738 ms von 160070
+12-29 21:51:26.899  6829  6829 I DiziTV  : Doppeltipp −101 Sekunden -> 0 ms von 160070
+12-29 21:51:27.077  6829  6829 I DiziTV  : Doppeltipp −101 Sekunden -> 0 ms von 160070
+12-29 21:51:27.255  6829  6829 I DiziTV  : Doppeltipp −101 Sekunden -> 0 ms von 160070
+12-29 21:51:34.926  6829  6829 I DiziTV  : Doppeltipp +158 Sekunden -> 159070 ms von 160070
+12-29 21:51:35.166  6829  6829 I DiziTV  : Doppeltipp +158 Sekunden -> 159070 ms von 160070
+Bildschirm 2400x1080
+12-29 21:52:24.909  6829  6829 I DiziTV  : Doppeltipp +2 Sekunden -> 39000 ms von 40000
+12-29 21:52:57.178  6829  6829 I DiziTV  : Doppeltipp +10 Sekunden -> 33139 ms von 40007
+Tipp gesendet 21:53:47
+12-29 21:53:47.454  7842  7842 I DiziTV  : Doppeltipp +30 Sekunden -> 40382 ms von 160070

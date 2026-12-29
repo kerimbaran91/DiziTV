@@ -1,0 +1,160 @@
+  bash arg: -f
+  bash arg: /data/local/tmp/tipp.txt
+  bash arg: 1
+args: [-f, /data/local/tmp/tipp.txt, 1]
+ arg: "-f"
+ arg: "/data/local/tmp/tipp.txt"
+ arg: "1"
+data="/data/local/tmp/tipp.txt"
+Events injected: 8
+## Network stats: elapsed time=701ms (0ms mobile, 0ms wifi, 701ms not connected)
+  bash arg: -f
+  bash arg: /data/local/tmp/tipp.txt
+  bash arg: 1
+args: [-f, /data/local/tmp/tipp.txt, 1]
+ arg: "-f"
+ arg: "/data/local/tmp/tipp.txt"
+ arg: "1"
+data="/data/local/tmp/tipp.txt"
+Events injected: 8
+## Network stats: elapsed time=536ms (0ms mobile, 0ms wifi, 536ms not connected)
+  bash arg: -f
+  bash arg: /data/local/tmp/tipp.txt
+  bash arg: 1
+args: [-f, /data/local/tmp/tipp.txt, 1]
+ arg: "-f"
+ arg: "/data/local/tmp/tipp.txt"
+ arg: "1"
+data="/data/local/tmp/tipp.txt"
+Events injected: 8
+## Network stats: elapsed time=420ms (0ms mobile, 0ms wifi, 420ms not connected)
+  bash arg: -f
+  bash arg: /data/local/tmp/tipp.txt
+  bash arg: 1
+args: [-f, /data/local/tmp/tipp.txt, 1]
+ arg: "-f"
+ arg: "/data/local/tmp/tipp.txt"
+ arg: "1"
+data="/data/local/tmp/tipp.txt"
+Events injected: 8
+## Network stats: elapsed time=428ms (0ms mobile, 0ms wifi, 428ms not connected)
+  bash arg: -f
+  bash arg: /data/local/tmp/tipp.txt
+  bash arg: 1
+args: [-f, /data/local/tmp/tipp.txt, 1]
+ arg: "-f"
+ arg: "/data/local/tmp/tipp.txt"
+ arg: "1"
+data="/data/local/tmp/tipp.txt"
+Events injected: 16
+## Network stats: elapsed time=924ms (0ms mobile, 0ms wifi, 924ms not connected)
+  bash arg: -f
+  bash arg: /data/local/tmp/tipp.txt
+  bash arg: 1
+args: [-f, /data/local/tmp/tipp.txt, 1]
+ arg: "-f"
+ arg: "/data/local/tmp/tipp.txt"
+ arg: "1"
+data="/data/local/tmp/tipp.txt"
+Events injected: 8
+## Network stats: elapsed time=472ms (0ms mobile, 0ms wifi, 472ms not connected)
+  bash arg: -f
+  bash arg: /data/local/tmp/tipp.txt
+  bash arg: 1
+args: [-f, /data/local/tmp/tipp.txt, 1]
+ arg: "-f"
+ arg: "/data/local/tmp/tipp.txt"
+ arg: "1"
+data="/data/local/tmp/tipp.txt"
+Events injected: 56
+## Network stats: elapsed time=3027ms (0ms mobile, 0ms wifi, 3027ms not connected)
+  bash arg: -f
+  bash arg: /data/local/tmp/tipp.txt
+  bash arg: 1
+args: [-f, /data/local/tmp/tipp.txt, 1]
+ arg: "-f"
+ arg: "/data/local/tmp/tipp.txt"
+ arg: "1"
+data="/data/local/tmp/tipp.txt"
+Events injected: 72
+## Network stats: elapsed time=4215ms (0ms mobile, 0ms wifi, 4215ms not connected)
+  bash arg: -f
+  bash arg: /data/local/tmp/tipp.txt
+  bash arg: 1
+args: [-f, /data/local/tmp/tipp.txt, 1]
+ arg: "-f"
+ arg: "/data/local/tmp/tipp.txt"
+ arg: "1"
+data="/data/local/tmp/tipp.txt"
+Events injected: 36
+## Network stats: elapsed time=1855ms (0ms mobile, 0ms wifi, 1855ms not connected)
+  bash arg: -f
+  bash arg: /data/local/tmp/tipp.txt
+  bash arg: 1
+args: [-f, /data/local/tmp/tipp.txt, 1]
+ arg: "-f"
+ arg: "/data/local/tmp/tipp.txt"
+ arg: "1"
+data="/data/local/tmp/tipp.txt"
+Events injected: 4
+## Network stats: elapsed time=187ms (0ms mobile, 0ms wifi, 187ms not connected)
+  bash arg: -f
+  bash arg: /data/local/tmp/tipp.txt
+  bash arg: 1
+args: [-f, /data/local/tmp/tipp.txt, 1]
+ arg: "-f"
+ arg: "/data/local/tmp/tipp.txt"
+ arg: "1"
+data="/data/local/tmp/tipp.txt"
+Events injected: 4
+## Network stats: elapsed time=188ms (0ms mobile, 0ms wifi, 188ms not connected)
+  bash arg: -f
+  bash arg: /data/local/tmp/tipp.txt
+  bash arg: 1
+args: [-f, /data/local/tmp/tipp.txt, 1]
+ arg: "-f"
+ arg: "/data/local/tmp/tipp.txt"
+ arg: "1"
+data="/data/local/tmp/tipp.txt"
+Events injected: 12
+## Network stats: elapsed time=552ms (0ms mobile, 0ms wifi, 552ms not connected)
+  bash arg: -f
+  bash arg: /data/local/tmp/tipp.txt
+  bash arg: 1
+args: [-f, /data/local/tmp/tipp.txt, 1]
+ arg: "-f"
+ arg: "/data/local/tmp/tipp.txt"
+ arg: "1"
+data="/data/local/tmp/tipp.txt"
+Events injected: 4
+## Network stats: elapsed time=187ms (0ms mobile, 0ms wifi, 187ms not connected)
+  bash arg: -f
+  bash arg: /data/local/tmp/tipp.txt
+  bash arg: 1
+args: [-f, /data/local/tmp/tipp.txt, 1]
+ arg: "-f"
+ arg: "/data/local/tmp/tipp.txt"
+ arg: "1"
+data="/data/local/tmp/tipp.txt"
+Events injected: 8
+## Network stats: elapsed time=469ms (0ms mobile, 0ms wifi, 469ms not connected)
+  bash arg: -f
+  bash arg: /data/local/tmp/tipp.txt
+  bash arg: 1
+args: [-f, /data/local/tmp/tipp.txt, 1]
+ arg: "-f"
+ arg: "/data/local/tmp/tipp.txt"
+ arg: "1"
+data="/data/local/tmp/tipp.txt"
+Events injected: 8
+## Network stats: elapsed time=434ms (0ms mobile, 0ms wifi, 434ms not connected)
+  bash arg: -f
+  bash arg: /data/local/tmp/tipp.txt
+  bash arg: 1
+args: [-f, /data/local/tmp/tipp.txt, 1]
+ arg: "-f"
+ arg: "/data/local/tmp/tipp.txt"
+ arg: "1"
+data="/data/local/tmp/tipp.txt"
+Events injected: 8
+## Network stats: elapsed time=487ms (0ms mobile, 0ms wifi, 487ms not connected)
