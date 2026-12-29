@@ -115,7 +115,7 @@ Auf Wunsch des Nutzers. Schalter in der Quellenliste, dazu „Ohne Werbeblocker 
 - Nur mit Haken. Teile mit höchstens 3 Sekunden Abstand werden zusammen übersprungen.
 - Sponsor: gleicher Ton in zwei Folgen, 2 bis 60 Sekunden (seit 2.12.1, vorher ab 5; geprüft mit dem Tims-Logo bei Kavak Yelleri), im gleichen Abstand zum Intro oder in der ersten Minute.
 - Hinweistafel („Genel İzleyici“) und „Özet“ werden im Bild gelesen (ML Kit, auf dem Gerät, Versand von Nutzungsdaten ausgebaut). Ab Android 7, nicht im Player der Webseite und nicht bei Kopierschutz.
-- Özet: Das Ende wird erst beim Überspringen gesucht, indem der Player verdeckt vorspringt, bis der Schriftzug weg ist. Steht er nur kurz am Anfang, passt die Stelle nicht.
+- Özet: Seit 2.12.2 sucht ein zweiter, stummer Leser das Ende im Hintergrund, sobald das Intro-Ende bekannt oder der Schriftzug zu sehen ist. Nur wenn das Gerät das nicht schafft, springt der Player verdeckt vor, bis der Schriftzug weg ist. Steht er nur kurz am Anfang, passt die Stelle nicht.
 - 2.12 wurde auf Wunsch ohne Testläufe herausgegeben.
 
 ## Technische Grenzen

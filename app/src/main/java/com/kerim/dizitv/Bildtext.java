@@ -8,10 +8,13 @@ class Bildtext {
   static boolean geht(Vid v) { return Build.VERSION.SDK_INT >= 24 && v.flaeche() != null; }
   void lies(Vid v, final Da da) {
     try {
-      SurfaceView f = v.flaeche(); if (zu || Build.VERSION.SDK_INT < 24 || f == null || !f.getHolder().getSurface().isValid()) { da.was(FEHLER); return; } if (r == null) r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
-      final Bitmap b = Bitmap.createBitmap(960, 540, Bitmap.Config.ARGB_8888);
-      PixelCopy.request(f, b, e -> { if (zu || e != PixelCopy.SUCCESS) { b.recycle(); da.was(FEHLER); return; } try { r.process(InputImage.fromBitmap(b, 0)).addOnSuccessListener(t -> { b.recycle(); da.was(zu ? FEHLER : deute(t)); }).addOnFailureListener(x -> { b.recycle(); android.util.Log.w("DiziTV", "Schrift: " + x); da.was(FEHLER); }); } catch (Throwable x) { android.util.Log.w("DiziTV", "Schrift: " + x); da.was(FEHLER); } }, h);
+      SurfaceView f = v.flaeche(); if (zu || Build.VERSION.SDK_INT < 24 || f == null || !f.getHolder().getSurface().isValid()) { da.was(FEHLER); return; }       final Bitmap b = Bitmap.createBitmap(960, 540, Bitmap.Config.ARGB_8888);
+      PixelCopy.request(f, b, e -> { if (zu || e != PixelCopy.SUCCESS) { b.recycle(); da.was(FEHLER); return; } lies(b, da); }, h);
     } catch (Throwable x) { android.util.Log.w("DiziTV", "Schrift: " + x); da.was(FEHLER); }
+  }
+  /** Liest ein fertiges Bild und gibt es danach frei. */
+  void lies(final Bitmap b, final Da da) {
+    if (zu) { b.recycle(); da.was(FEHLER); return; } try { if (r == null) r = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS); r.process(InputImage.fromBitmap(b, 0)).addOnSuccessListener(t -> { b.recycle(); da.was(zu ? FEHLER : deute(t)); }).addOnFailureListener(x -> { b.recycle(); android.util.Log.w("DiziTV", "Schrift: " + x); da.was(FEHLER); }); } catch (Throwable x) { android.util.Log.w("DiziTV", "Schrift: " + x); da.was(FEHLER); }
   }
   static String glatt(String s) { StringBuilder o = new StringBuilder(); for (char c : java.text.Normalizer.normalize(s.replace('\u0131', 'i').replace('\u0130', 'I'), java.text.Normalizer.Form.NFD).toCharArray()) if (Character.getType(c) != Character.NON_SPACING_MARK) o.append(c == '0' ? 'o' : Character.toLowerCase(c)); return o.toString(); }
   private static int deute(Text t) {

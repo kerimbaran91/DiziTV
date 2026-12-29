@@ -10,7 +10,7 @@ import java.util.*;
   long silent() { return android.os.SystemClock.elapsedRealtime() - moved; }
   private final ExoPlayer p; private final PlayerView view; private Cb cb; private boolean ready;
   Vid(Context c, String url, int kind, Map<String,String> headers, int startMs, boolean site, final int need, String au, int akind, Map<String,String> ahead, String cap, IntroScan hoerer, Cb callback) {
-    super(c); web = site; cb = callback; setFocusable(false); if (hoerer != null) { boolean g = au.length() > 0; tonUrl = g ? au : url; tonArt = g ? akind : kind; tonKopf = new HashMap<String,String>(g ? ahead : headers); }
+    super(c); web = site; cb = callback; setFocusable(false); bildUrl = url; bildArt = kind; bildKopf = new HashMap<String,String>(headers); if (hoerer != null) { boolean g = au.length() > 0; tonUrl = g ? au : url; tonArt = g ? akind : kind; tonKopf = new HashMap<String,String>(g ? ahead : headers); }
     view = new PlayerView(c); view.setUseController(false); view.setShutterBackgroundColor(0xFF000000); view.setFocusable(false); view.setClickable(false); view.setDescendantFocusability(FOCUS_BLOCK_DESCENDANTS); addView(view, -1, -1);
     Map<String,String> h = new HashMap<String,String>(headers); String ua = h.remove("User-Agent");
     TransferListener flow = new TransferListener() { public void onTransferInitializing(DataSource s, DataSpec d, boolean n) { } public void onTransferStart(DataSource s, DataSpec d, boolean n) { moved = android.os.SystemClock.elapsedRealtime(); } public void onBytesTransferred(DataSource s, DataSpec d, boolean n, int b) { moved = android.os.SystemClock.elapsedRealtime(); } public void onTransferEnd(DataSource s, DataSpec d, boolean n) { } };
@@ -60,7 +60,7 @@ import java.util.*;
     if (best != null) p.setTrackSelectionParameters(b.clearVideoSizeConstraints().setOverrideForType(new TrackSelectionOverride(best, at)).build());
   }
   @Override String size() { VideoSize v = p.getVideoSize(); return v.width > 0 ? v.width + "x" + v.height : ""; }
-  /** Nur beim Intro-Scan: Tonquelle zum Vorauslauschen. */ String tonUrl; int tonArt; Map<String,String> tonKopf;
+  /** Nur beim Intro-Scan: Tonquelle zum Vorauslauschen. */ String tonUrl, bildUrl; int tonArt, bildArt; Map<String,String> bildKopf; Map<String,String> tonKopf;
   /** Einmalig, sobald nach dem Spulen das neue Bild da ist. */ Runnable beimBild;
   android.view.SurfaceView flaeche() { android.view.View x = view.getVideoSurfaceView(); return x instanceof android.view.SurfaceView ? (android.view.SurfaceView) x : null; }
   long puffer() { return p.getTotalBufferedDuration(); } boolean laedt() { return p.getPlaybackState() == androidx.media3.common.Player.STATE_BUFFERING; }

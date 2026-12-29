@@ -13,11 +13,12 @@ class Intro {
   private int von, ende; private IntroScan scan; private Schrift schrift; private Voraus voraus; private boolean vorausAus, liste, ozetSchon; private int schonBis, gezeigtBis, kette = -1; private long ketteZeit; private String name = "Intro";
   private static class Teil { String n; int a, b; Teil(String x, int v, int e) { n = x; a = v; b = e; } } private final java.util.List<Teil> teile = new java.util.ArrayList<Teil>();
   private boolean an() { return (ende > 0 || ozetLive()) && !p.s.introDirekt && !p.s.video(); }
-  private boolean ozetLive() { return schrift != null && schrift.live; }
+  private boolean ozetLive() { return schrift != null && schrift.live && !schrift.leise(); }
   boolean sucht() { return schrift != null && schrift.sucht(); }
   boolean zurueck() { if (!sucht()) return false; schrift.abbruch(""); return true; }
   /** Teil dieser Folge eintragen oder verlaengern. */
   void teil(String n, int a, int b) { boolean da = false; for (Teil x : teile) if (x.n.equals(n) && a <= x.b + 1000 && b >= x.a - 1000) { x.a = a; x.b = b; da = true; } if (!da) { teile.add(new Teil(n, a, b)); android.util.Log.i("DiziTV", n.replace('\u00d6', 'O') + " da: " + a + " bis " + b); } if (!p.closed && p.video != null) { p.h.removeCallbacks(wache); p.h.post(wache); } }
+  private int introBis() { for (Teil x : teile) if (x.n.equals("Intro")) return x.b; return -1; }
   int introAb() { for (Teil x : teile) if (x.n.equals("Intro")) return x.a; return -1; }
   void ozetDa() { ozetSchon = false; if (p.s.introDirekt) { p.h.removeCallbacks(wache); p.h.post(wache); } else zeigen(15000); }
   void gelandet(int ms) { kette = ms; ketteZeit = SystemClock.elapsedRealtime(); }
@@ -48,13 +49,13 @@ class Intro {
   private void still() { if (voraus != null) { voraus.ende(); voraus = null; } }
   /** Vorauslauschen starten, begleiten und beenden. Erst wenn das Bild laeuft. */
   private void lausche() {
-    if (scan == null || sucht() || vorausAus || p.test || !(p.video instanceof Vid) || !p.prepared || p.picAt == 0) return; if (!scan.suchtNoch()) { still(); return; } Vid v = (Vid) p.video; if (v.tonUrl == null || v.isLive() || p.wanted >= 0) return; int t = v.getCurrentPosition();
+    if (scan == null || sucht() || schrift != null && schrift.leise() || vorausAus || p.test || !(p.video instanceof Vid) || !p.prepared || p.picAt == 0) return; if (!scan.suchtNoch()) { still(); return; } Vid v = (Vid) p.video; if (v.tonUrl == null || v.isLive() || p.wanted >= 0) return; int t = v.getCurrentPosition();
     try { if (voraus == null) { if (t > IntroScan.BIS * 50) return; voraus = new Voraus(p.act.getApplicationContext(), v.tonUrl, v.tonArt, v.tonKopf, t < 20000 ? 0 : t - 4000, scan); } if (!voraus.tick(t, v.puffer(), v.laedt(), v.isPlaying())) { vorausAus = true; still(); } } catch (Throwable x) { vorausAus = true; still(); android.util.Log.w("DiziTV", "Vorauslauschen: " + x); }
   }
   void ende() { if (schrift != null) { schrift.zu(); schrift = null; } still(); vorausAus = false; p.h.removeCallbacks(wache); if (scan != null) { scan.ende(); scan = null; } }
   /** Merkt, wann ein erkannter Teil laeuft, und zeigt den Knopf oder springt. */
   private final Runnable wache = new Runnable() { public void run() {
-    p.h.removeCallbacks(this); if (p.closed || !liste) return; p.h.postDelayed(this, 500); if (sucht()) return; lausche(); if (p.test || p.video == null || !p.prepared || p.picAt == 0 || p.wanted >= 0) return; int t = p.video.getCurrentPosition(); if (schrift != null) schrift.tick(t);
+    p.h.removeCallbacks(this); if (p.closed || !liste) return; p.h.postDelayed(this, 500); if (sucht()) return; lausche(); if (p.test || p.video == null || !p.prepared || p.picAt == 0 || p.wanted >= 0) return; int t = p.video.getCurrentPosition(); if (schrift != null) { int e = introBis(); if (e > 0) schrift.nachsehen(e, t); schrift.tick(t); }
     if (ozetLive() && p.s.introDirekt && !ozetSchon && p.video.isPlaying()) { ozetSchon = true; if (schrift.suche()) { knopf.setVisibility(View.GONE); p.overlay(false); return; } }
     waehle(t); if (ende <= 0) return; if (t < von) { if (t < von - 2000) schonBis = gezeigtBis = 0; if (von - t < 550) { p.h.removeCallbacks(this); p.h.postDelayed(this, Math.max(20, von - t)); } return; } if (t >= ende - 1000) return;
     // Mit Haken von selbst; ohne Haken nur, wenn direkt nach einem Druck der naechste Teil folgt
